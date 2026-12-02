@@ -74,5 +74,25 @@ class IndexacionL5(unittest.TestCase):
         self.assertEqual(r["vacaciones"], Decimal("50000.00"))
 
 
+class ContratoRealidadL7(unittest.TestCase):
+    def test_un_anio_con_indexacion_10_por_ciento(self):
+        r = n.contrato_realidad_privado([{"salario_mensual": 1000000, "meses": 12, "ipc_inicial": 100, "ipc_final": 110}])
+        t = r["totales"]
+        self.assertEqual(t["cesantias"], Decimal("1100000.00"))
+        self.assertEqual(t["intereses"], Decimal("132000.00"))
+        self.assertEqual(t["prima"], Decimal("1100000.00"))
+        self.assertEqual(t["vacaciones"], Decimal("550000.00"))
+        self.assertEqual(t["aporte_salud"], Decimal("1122000.00"))
+        self.assertEqual(t["aporte_pension"], Decimal("1584000.00"))
+
+    def test_cada_anio_usa_su_propio_salario(self):
+        # Caso que la plantilla L7 calculaba mal en la fila del año 2 (usaba el salario del año anterior).
+        r = n.contrato_realidad_privado([
+            {"salario_mensual": 1000000, "meses": 12, "ipc_inicial": 100, "ipc_final": 100},
+            {"salario_mensual": 2000000, "meses": 12, "ipc_inicial": 100, "ipc_final": 100}])
+        self.assertEqual(r["filas"][1]["cesantias_indexadas"], Decimal("2000000.00"))
+        self.assertEqual(r["totales"]["cesantias"], Decimal("3000000.00"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

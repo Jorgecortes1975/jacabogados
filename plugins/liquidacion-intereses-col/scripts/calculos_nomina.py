@@ -160,6 +160,49 @@ def prestaciones_indexadas(salario_anual, anios=1):
             "estado_verificacion": "Fórmulas de la plantilla L5 (intereses = 12 % de cesantías, como el sistema mensual de la plantilla)."}
 
 
+# ---------------------------------------------------------------- L6 y L7 contrato realidad privado
+def contrato_realidad_privado(periodos):
+    """Prestaciones indexadas de un contrato realidad del sector privado (L7).
+
+    periodos: lista de dicts con salario_mensual, meses, ipc_inicial, ipc_final (índices del DANE del
+    año). Cada año usa su propio salario; la plantilla L7 tenía un error en la fila del año 2 (usaba el
+    salario del año anterior), que aquí no ocurre.
+
+    Cesantías y prima: salario/12 por mes. Intereses: 12 % anual de las cesantías indexadas (meses/100).
+    Vacaciones: prima/2. Aportes del empleador: salud 8,5 % y pensión 12 % sobre el salario indexado.
+    Estado: fórmulas de la plantilla; pendiente verificar la convención de índices (diciembre del año anterior).
+    """
+    filas = []
+    totales = {"cesantias": Decimal("0"), "intereses": Decimal("0"), "prima": Decimal("0"),
+               "vacaciones": Decimal("0"), "aporte_salud": Decimal("0"), "aporte_pension": Decimal("0")}
+    for p in periodos:
+        sal = Decimal(p["salario_mensual"])
+        meses = int(p["meses"])
+        factor = Decimal(str(p["ipc_final"])) / Decimal(str(p["ipc_inicial"]))
+        total_anual = sal * meses
+        ces = sal / 12 * meses
+        ces_ix = ces * factor
+        interes = ces_ix * meses / 100
+        prima = ces
+        prima_ix = prima * factor
+        vac = prima / 2
+        vac_ix = vac * factor
+        salud = total_anual * factor * Decimal("0.085")
+        pension = total_anual * factor * Decimal("0.12")
+        fila = {"cesantias_indexadas": _m(ces_ix), "intereses_indexados": _m(interes),
+                "prima_indexada": _m(prima_ix), "vacaciones_indexadas": _m(vac_ix),
+                "aporte_salud": _m(salud), "aporte_pension": _m(pension)}
+        filas.append(fila)
+        totales["cesantias"] += ces_ix
+        totales["intereses"] += interes
+        totales["prima"] += prima_ix
+        totales["vacaciones"] += vac_ix
+        totales["aporte_salud"] += salud
+        totales["aporte_pension"] += pension
+    return {"filas": filas, "totales": {k: _m(v) for k, v in totales.items()},
+            "estado_verificacion": "Fórmulas de la plantilla L7; convención de índices pendiente de confirmación."}
+
+
 if __name__ == "__main__":
     print(comprobante_nomina(2000000, 30, 200000))
     print(prestaciones(1000000, 0, date(2026, 1, 1), date(2026, 12, 31)))
