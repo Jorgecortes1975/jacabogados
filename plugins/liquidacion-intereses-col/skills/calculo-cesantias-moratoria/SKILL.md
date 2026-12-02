@@ -34,3 +34,9 @@ Calcula dos conceptos con días de retardo y salario diario, usando `scripts/cal
 ## Salida obligatoria
 
 Concepto, salario diario, días, valor, parámetros usados y estado de verificación. Si el estado es PENDIENTE, la cifra es provisional.
+
+## Caso de referencia verificado contra sentencia
+
+La Sentencia de Segunda Instancia del Tribunal Superior de Medellín (30/10/2026, radicado 050013105008202200355 01) fija: cesantías 642.117, intereses a cesantías 27.396, sanción por intereses 27.396, prima 642.117, vacaciones 321.058 y moratoria del artículo 65 de 43.342.892. Estas seis cifras las reproduce `scripts/caso_sentencia_medellin_2026.py` con el método deducido de la propia sentencia (salario diario = total devengado / días laborados; 720 días de moratoria; redondeo al peso más cercano; intereses truncados). Detalle en `casos/sentencia_tribunal_medellin_2026.md`.
+
+Diferencia con la regla general de este módulo: `indemnizacion_moratoria_art65` usa por defecto el último salario dividido entre 30 y no aplica tope. Para reproducir la sentencia hay que usar el método del script del caso.
