@@ -31,3 +31,14 @@ Las plantillas de intereses no siguen la decisión de conversión adoptada. El m
 2. Cargar oct. y nov. de 2026 solo desde la publicación oficial.
 3. Confirmar la regla de la DIAN (i4, i4A) con el texto oficial antes de usarla.
 4. Reconstruir como .xlsx con fórmulas, sin macros, con la regla elegida y la alternativa.
+
+## Segunda tanda: i5, i5A, i6, i7, i8 (analizadas 2 de diciembre de 2026)
+
+1. i5 (mora con tasa mensual legal vigente, tracto sucesivo). Mismo cálculo que i1: tasa = TNA/12 (columna E de la tabla) y capital × tasa/100 / 30 × días. Mora = EA × 1,5 convertida a TNA con exponente 0,08333. Mismo defecto de base y de conversión que i1.
+2. i5A (mora con tasa pactada, tracto sucesivo). La macro calcula igual que i5, pero las columnas de la tabla son incoherentes: la columna "Efect Anual" de mora es H × 1,5, es decir, 1,5 veces la TNA y no la TEA; la columna "Anual" usa G × 12. Error severo: la tasa de mora queda subestimada. Hay que corregirla antes de usar la plantilla.
+3. i6 (intereses de mora en cuotas de administración de propiedad horizontal). Hoja PH con macros AjustarLiquidacion, Normalizar y Restablecer; IPC oculto. No es una tabla de tasas de intereses. Sin análisis de la fórmula de tasa en esta pasada: pendiente.
+4. i7 (intereses civiles al 6 % anual, art. 2232 C.C., según el manual). La tasa de la tabla es 6 % EA, pero la columna mensual se calcula con TNA = ((6/100+1)^0,08333 − 1) × 12 × 100 = 5,84 %, y el cálculo es igual que i1 (TNA/12 sobre base 30). La plantilla liquida menos que el 6 % efectivo anual que ella misma cita. Corregirla según la decisión de conversión.
+5. i8 (actualización anual de cuotas de alimentos e intereses de mora). Hojas PH, IMP, Entrada de Datos, Tabla Intereses, Liquidación, IPC e INCR. Incremento anual con IPC o SMLMV según tabla INCR (2003-1000 en U14 indica una tabla de incrementos). Macros AjusteLiquidacion y Normalizar. Pendiente: verificar la tabla INCR y la fórmula de incremento.
+
+## Resumen de la tanda
+Las cinco comparten la conversión TNA/12 con base 30 o la aproximación 0,08333. La decisión adoptada (interés simple con TEA × días / divisor) no coincide con ninguna de ellas. i5A tiene un error de columna (mora sobre TNA). i8 y i6 requieren revisión de sus tablas de incremento y de sus hojas auxiliares.
