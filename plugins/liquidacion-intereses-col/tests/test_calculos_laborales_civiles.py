@@ -1,0 +1,71 @@
+"""Pruebas con valores calculados a mano y con suma directa de flujos."""
+import sys, os, unittest
+from datetime import date
+from decimal import Decimal
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+import calculos_laborales_civiles as c
+
+
+class IndemnizacionArt65(unittest.TestCase):
+    def test_99_dias_salario_900000(self):
+        # 31/01/2024 -> 09/05/2024: 29 + 31 + 30 + 9 = 99 días. Diario 30.000.
+        r = c.indemnizacion_moratoria_art65(900000, date(2024, 1, 31), date(2024, 5, 9))
+        self.assertEqual(r["dias_de_retardo"], 99)
+        self.assertEqual(r["valor"], Decimal("2970000.00"))
+
+    def test_tope_aplicado(self):
+        r = c.indemnizacion_moratoria_art65(900000, date(2024, 1, 31), date(2024, 5, 9), tope_dias=30)
+        self.assertEqual(r["dias_liquidados"], 30)
+        self.assertEqual(r["valor"], Decimal("900000.00"))
+
+    def test_fecha_pago_anterior_falla(self):
+        with self.assertRaises(ValueError):
+            c.indemnizacion_moratoria_art65(900000, date(2024, 5, 9), date(2024, 1, 31))
+
+
+class SancionCesantias(unittest.TestCase):
+    def test_14_dias_desde_15_feb(self):
+        # 15/02/2025 -> 01/03/2025 = 14 días. Salario diario 33.333,33 (redondeo a centavos).
+        r = c.sancion_cesantias_ley50_num3(1000000, date(2025, 3, 1), 2024)
+        self.assertEqual(r["fecha_limite"], date(2025, 2, 15))
+        self.assertEqual(r["dias_de_retardo"], 14)
+        self.assertEqual(r["salario_diario"], Decimal("33333.33"))
+        self.assertEqual(r["valor"], Decimal("466666.62"))
+
+
+class ValorPresente(unittest.TestCase):
+    def test_contra_suma_directa(self):
+        R, n, i = 1000000.0, 12, 0.005
+        suma = sum(R / (1 + i) ** k for k in range(1, n + 1))
+        self.assertAlmostEqual(float(c.valor_presente_renta_mensual(R, n, i)), suma, delta=0.05)
+
+    def test_con_crecimiento_contra_suma_directa(self):
+        R, n, i, g = 1000000.0, 24, 0.006, 0.002
+        suma = sum(R * (1 + g) ** (k - 1) / (1 + i) ** k for k in range(1, n + 1))
+        self.assertAlmostEqual(float(c.valor_presente_renta_mensual(R, n, i, g)), suma, delta=0.05)
+
+    def test_i_igual_g(self):
+        r = c.valor_presente_renta_mensual(1000, 10, 0.01, 0.01)
+        self.assertEqual(r, Decimal(str(round(1000 * 10 / 1.01, 2))))
+
+    def test_lucro_futuro_marca_pendiente(self):
+        r = c.lucro_cesante_futuro(1000000, 12, 0.005)
+        self.assertTrue(r["estado_verificacion"].startswith("PENDIENTE"))
+
+
+class LucroPasadoYAlimentos(unittest.TestCase):
+    def test_pasado_sin_factor(self):
+        self.assertEqual(c.lucro_cesante_pasado(1500000, 8)["valor"], Decimal("12000000.00"))
+
+    def test_pasado_con_factor(self):
+        self.assertEqual(c.lucro_cesante_pasado(1000000, 10, 1.2)["valor"], Decimal("12000000.00"))
+
+    def test_alimentos_porcentaje(self):
+        self.assertEqual(c.cuota_alimentaria(2000000, 0.25)["valor"], Decimal("500000.00"))
+
+    def test_alimentos_piso(self):
+        self.assertEqual(c.cuota_alimentaria(2000000, 0.25, 600000)["valor"], Decimal("600000.00"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

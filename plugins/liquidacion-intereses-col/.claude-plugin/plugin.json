@@ -1,7 +1,18 @@
 {
   "name": "liquidacion-intereses-col",
-  "version": "0.1.0",
-  "description": "Liquidación jurídica y financiera de créditos e intereses en Colombia: libro Excel con fórmulas vivas, régimen jurídico con estado de verificación, y auditoría automática. Sin cifras ni tasas inventadas.",
-  "author": { "name": "Abogados Asociados JAC" },
-  "keywords": ["liquidacion", "intereses", "colombia", "credito", "usura", "excel", "IBC", "superfinanciera"]
+  "version": "0.2.0",
+  "description": "Liquidación jurídica y financiera de créditos e intereses en Colombia: libro Excel con fórmulas vivas, régimen jurídico con estado de verificación, y auditoría automática. Sin cifras ni tasas inventadas. Fase 1: cesantías y moratoria, lucro cesante y cuota alimentaria, con parámetros explícitos.",
+  "author": {
+    "name": "Abogados Asociados JAC"
+  },
+  "keywords": [
+    "liquidacion",
+    "intereses",
+    "colombia",
+    "credito",
+    "usura",
+    "excel",
+    "IBC",
+    "superfinanciera"
+  ]
 }
