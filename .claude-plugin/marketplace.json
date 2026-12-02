@@ -9,6 +9,11 @@
       "name": "jac-legal-os",
       "source": "./",
       "description": "Agente jurídico JAC: verificación de citas y normas, control Gauntlet de escritos e inventario documental para derecho colombiano."
+    },
+    {
+      "name": "liquidacion-intereses-col",
+      "source": "./plugins/liquidacion-intereses-col",
+      "description": "Liquidación de créditos e intereses en Colombia con libro Excel de fórmulas vivas, régimen jurídico verificable y auditoría automática."
     }
   ]
 }

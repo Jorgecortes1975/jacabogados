@@ -1,0 +1,18 @@
+{
+  "name": "liquidacion-intereses-col",
+  "version": "0.3.0",
+  "description": "Liquidación jurídica y financiera de créditos e intereses en Colombia: libro Excel con fórmulas, skills de cálculo laboral y civil con estado de verificación, y caso de referencia contra sentencia del Tribunal Superior de Medellín (2026).",
+  "author": {
+    "name": "Abogados Asociados JAC"
+  },
+  "keywords": [
+    "liquidacion",
+    "intereses",
+    "colombia",
+    "credito",
+    "usura",
+    "excel",
+    "IBC",
+    "superfinanciera"
+  ]
+}
