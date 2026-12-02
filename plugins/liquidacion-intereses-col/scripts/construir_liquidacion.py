@@ -600,8 +600,8 @@ def _fundamentos(ws):
         (15, "Tratamiento del día inicial y final", "Vacío = se incluye. Duración = días inclusivos menos exclusiones.", "Criterio; no fijado en esta plantilla.", "CRITERIO A JUSTIFICAR", "Confirmar en la providencia."),
         (16, "Suspensión de intereses", "Un periodo de suspensión; días sin interés. Se cuentan en días pero el interés es cero.", "Según providencia.", "CRITERIO A JUSTIFICAR", "Confirmar fundamento de la suspensión."),
         (17, "Indexación", "Factor IPC final / IPC inicial en INDEXACION; no se suma automáticamente a moratorios.", "Fórmula del encargo; fuente de IPC: DANE.", "PENDIENTE. Fundamento jurídico no verificado.", "Verificar si procede en el caso y su compatibilidad con intereses moratorios. No se cita jurisprudencia en esta versión."),
-        (19, "Día del pago y capital que devenga intereses", "El abono se aplica al inicio del día de pago: los intereses de ese día se causan sobre el capital ya reducido.", "Criterio de cálculo; no fijado por norma en esta versión.", "CRITERIO A JUSTIFICAR", "Confirmar con la providencia si el día de pago devenga interés sobre el capital anterior o el reducido."),
         (18, "Jurisprudencia aplicable", "No se incluye ninguna sentencia.", "Corte Constitucional, Corte Suprema de Justicia y Consejo de Estado.", "PENDIENTE. Se encontraron referencias de la Corte Constitucional (sentencias C-367 de 1995 y C-485 de 1995) cuyo contenido no fue leído.", "Buscar en relatoría oficial. No citar ninguna sentencia sin número, fecha y texto verificados."),
+        (19, "Día del pago y capital que devenga intereses", "El abono se aplica al inicio del día de pago: los intereses de ese día se causan sobre el capital ya reducido.", "Criterio de cálculo; no fijado por norma en esta versión.", "CRITERIO A JUSTIFICAR", "Confirmar con la providencia si el día de pago devenga interés sobre el capital anterior o el reducido."),
     ]
     r = 5
     for fila in F:
