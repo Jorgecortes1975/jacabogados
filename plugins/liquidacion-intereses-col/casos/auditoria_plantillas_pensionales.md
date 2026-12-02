@@ -1,10 +1,12 @@
-# Auditoría de plantillas pensionales P1 a P10
+# Auditoría de plantillas pensionales P1 a P10-MC
+
+Nota de nomenclatura (confirmada el 2 de diciembre de 2026): la P10 de intereses de mora en cotizaciones se denomina P10-MC. La plantilla de cotizaciones omisas es P10-OM. La plantilla de salario básico deflactado es P10B y su lógica se consolida con P4. Ver casos/auditoria_plantillas_bonos_rai_y_ibl.md.
 
 Fecha de corte: 2 de diciembre de 2026. Estado: revisión estática; no se modificó ninguna plantilla ni fórmula en esta ronda.
 
 ## 1. Alcance y método
 
-1. Plantillas recibidas: P1, P1A, P2, P3, P4, P5, P6, P7, P9 y P10. No se recibió la P8.
+1. Plantillas recibidas: P1, P1A, P2, P3, P4, P5, P6, P7, P9 y P10-MC. No se recibió la P8.
 2. Método: lectura de fórmulas y valores con openpyxl, extracción de módulos VBA con oletools (análisis estático). No se ejecutaron macros ni se abrieron en Excel.
 3. Advertencia de titularidad: todas las plantillas llevan aviso de propiedad de un tercero (editor) y prohibición de reproducción. El repositorio no debe contener copias de los archivos .xlsm ni del código VBA. Cualquier versión que se entregue debe ser obra original construida con fórmulas y con las fuentes oficiales citadas en este documento.
 4. Estándar de cita: solo se marca como verificada una norma cuyo texto se leyó en fuente oficial (Gestor Normativo de Función Pública, relatoría de la Corte Constitucional, Senado o DAPRE). Lo que se leyó solo en fuente secundaria aparece como pendiente.
@@ -22,7 +24,7 @@ Fecha de corte: 2 de diciembre de 2026. Estado: revisión estática; no se modif
 | P6 | Indemnización sustitutiva de pensión | CALCULO-IPC, IPC, Hoja3 | 4 | Pendiente de texto del art. 37 Ley 100 |
 | P7 | Retroactivo de diferencias en reliquidación | PH, IMP, IPC, INCR | 8 | Hallazgos registrados |
 | P9 | Tasa de reemplazo Ley 797 de 2003 | Hoja1 | 4 | Fórmula verificada; condiciones pendientes |
-| P10 | Intereses de mora en cotizaciones | Entrada de Datos, Tabla Intereses, Liquidación | 8 | Hallazgos con fórmulas erróneas |
+| P10-MC | Intereses de mora en cotizaciones | Entrada de Datos, Tabla Intereses, Liquidación | 8 | Hallazgos con fórmulas erróneas |
 
 ## 3. Parámetros legales verificados en texto oficial
 
@@ -104,7 +106,7 @@ Fecha de corte: 2 de diciembre de 2026. Estado: revisión estática; no se modif
 4. La cabecera (B2) cita la "sentencia 3501/2022 de la Corte Suprema, que ordena contabilizar las semanas por encima de las 1.800 y hasta un tope del 80 %". No se verificó. Pendiente y de alto impacto, porque cambia el cálculo para afiliados con más de 1.800 semanas.
 5. La constante 65,5 está fijada en la fórmula (G13). Aceptable si se documenta, pero no debe estar oculta en la fórmula.
 
-### P10. Intereses de mora en cotizaciones
+### P10-MC. Intereses de mora en cotizaciones
 
 1. Tabla Intereses, fila abril de 2021: I = 23,965 (EA) y J = 0,06566 % diario. La hoja Liquidación muestra una tasa diaria de 0,11682 % para ese mismo mes. Los valores no son reproducibles desde la tabla de la misma plantilla. Riesgo alto de error en el resultado.
 2. La tasa de mora se calcula como I = 1,5 × corriente − 2 (columna I). El factor 1,5 es el tope de usura (art. 884 C. Co.), pero el "−2" no aparece en fuente verificada. Pendiente de la norma que lo fije.
@@ -124,23 +126,23 @@ Fecha de corte: 2 de diciembre de 2026. Estado: revisión estática; no se modif
 8. Salarios mínimos de 1992 a 2023 de las tablas de las plantillas: los decretos no se verificaron uno a uno.
 9. Serie IPC del DANE anterior a 2003. El repositorio solo tiene 2003–2026 verificada.
 10. Fuente de la columna de incrementos anuales desde 1950 (P4) y del factor 0,5 y del valor 4 (P7 y P3).
-11. Art. 884 y 886 del Código de Comercio y Decreto 1833 de 2016, art. 2.2.3.3.1, para intereses de mora en cotizaciones y la composición de la tasa, P10.
+11. Art. 884 y 886 del Código de Comercio y Decreto 1833 de 2016, art. 2.2.3.3.1, para intereses de mora en cotizaciones y la composición de la tasa, P10-MC.
 12. Convención de conteo de meses de mora (mes de inicio incluido o no), que decide la corrección de P2, P5 y P7.
 
 ## 6. Decisiones y riesgos
 
 1. Riesgo de titularidad (alto): las plantillas son obra de un tercero con reserva de derechos. Mantener fuera del repositorio los .xlsm y el código VBA. Verificar que no existan copias en el historial de git antes de publicar el repositorio.
 2. Riesgo de cálculo (alto): P1, P1A y P7 aplican el salario mínimo del año final a todos los meses (P1) o usan un factor fijo sin fuente (P7). No deben usarse en un expediente hasta cerrar el pendiente 3 de la sección 5.
-3. Riesgo de tasa (alto): P5 y P10 dependen de la unidad de la tasa y de la conversión. Una tasa anual usada como mensual multiplica el resultado por 12. No usar sin revisar la tabla.
+3. Riesgo de tasa (alto): P5 y P10-MC dependen de la unidad de la tasa y de la conversión. Una tasa anual usada como mensual multiplica el resultado por 12. No usar sin revisar la tabla.
 4. Riesgo de conteo (medio): el error de meses en P2, P5 y P7 subestima o sobrestima la mora según el caso (ejemplo verificado: 83 frente a 78 meses).
 5. Riesgo de vigencia (medio): el salario mínimo de 2026 es transitorio y puede ser objeto de demanda. Confirmar antes de cada liquidación que use 2026.
-6. Opción recomendada: reconstruir solo las plantillas con parámetros verificados (P9 primero, porque su fórmula ya está confirmada; luego P3 con el control de 10 años) y dejar P1, P1A, P2, P5, P6, P7 y P10 en estado "pendiente de verificación" hasta cerrar los pendientes.
+6. Opción recomendada: reconstruir solo las plantillas con parámetros verificados (P9 primero, porque su fórmula ya está confirmada; luego P3 con el control de 10 años) y dejar P1, P1A, P2, P5, P6, P7 y P10-MC en estado "pendiente de verificación" hasta cerrar los pendientes.
 
 ## 7. Acciones en orden
 
 1. Obtener el texto del Decreto 0159 de 2026 y confirmar el salario mínimo de 2026.
 2. Leer el art. 37 de la Ley 100 (P6) y los arts. 142 de la Ley 100 y del Acto Legislativo 01 de 2005 (P1, P1A, P7).
-3. Confirmar la tasa de referencia de Superfinanciera (unidad anual o mensual) para P5 y la tabla de P10.
+3. Confirmar la tasa de referencia de Superfinanciera (unidad anual o mensual) para P5 y la tabla de P10-MC.
 4. Acordar con el abogado responsable la convención de conteo de meses de mora (sección 5, numeral 12).
 5. Con esas confirmaciones, construir versiones de fórmulas (sin macros) y pruebas con casos sintéticos, empezando por P9 y P3.
 6. Documentar en cada versión la fuente de cada parámetro y la fecha de verificación.
@@ -151,4 +153,4 @@ Fecha de corte: 2 de diciembre de 2026. Estado: revisión estática; no se modif
 2. Historia laboral y certificación de IBC por periodo (P3, P4).
 3. Certificación de la mesada pagada y de la fecha efectiva de pago (P2, P5, P7).
 4. Sentencia o acto administrativo que ordena el reajuste o el incremento (P1A, P7).
-5. Certificación de la tasa de interés bancario corriente de la Superfinanciera por mes (P5, P10).
+5. Certificación de la tasa de interés bancario corriente de la Superfinanciera por mes (P5, P10-MC).

@@ -36,3 +36,9 @@ Regla de trabajo: un cambio en plantilla o código solo se hace con una referenc
 
 ## Pendientes de esta ronda
 Véase casos/auditoria_plantillas_pensionales.md, sección 5 (12 pendientes), incluido el art. 37 Ley 100 (indemnización sustitutiva), que no llegó completo.
+
+## Verificadas o confirmadas como existentes (2 de diciembre de 2026): bonos pensionales y reservas
+17. Decreto 1748 de 1995 (Gestor Normativo, norma.php?i=1300): regula bonos tipo A del Decreto 1299 de 1994; el interés se liquida a la DTF pensional del art. 10 del Decreto 1299 de 1994. Verificado en extracto.
+18. Decreto 1296 de 2022 (Gestor Normativo, norma.php?i=190486): existencia confirmada; contenido de comisión y factores pendiente de lectura.
+19. Decreto 1833 de 2016 (Gestor Normativo, norma.php?i=85319): compilación del régimen pensional; existencia confirmada.
+20. Decreto 1225 de 2024, art. 20: búsqueda sin resultados; no verificado.
