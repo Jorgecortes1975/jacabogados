@@ -36,3 +36,11 @@ Revisión de las originales sin ejecutar macros. Cálculos de referencia en scri
 - Dos defectos reales en las originales: conteo de días de 31 (L2) y años negativos (L4). Ambos corregidos en el módulo.
 - Ninguna plantilla puede declararse válida sin confirmar: jornada legal (L3), recargos de la Ley 2466 de 2025 (L3), IBC y auxilio (L1), texto de las normas (todas).
 - Integración: las funciones de nómina quedan en scripts/calculos_nomina.py para uso del ecosistema, con pruebas. Los libros .xlsx de L1 a L5 quedan para la siguiente tanda, después de decidir la jornada y el tratamiento de la Ley 2466.
+
+## Actualización de L3 con texto oficial (2 de diciembre de 2026)
+- Jornada máxima de 42 horas: Ley 2101 de 2021, arts. 2 y 3 (Gestor Normativo). Vigente desde el 15/07/2026. Calendario: 47 h (2023), 46 h (2024), 44 h (2025), 42 h (2026).
+- Recargo dominical y festivo: Ley 2466 de 2025, art. 14, parágrafo transitorio. Valor general 100 %; gradual a elección del empleador: 80 % desde 1/07/2025, 90 % desde 1/07/2026, 100 % desde 1/07/2027. La plantilla original usa 75 %, que ya no corresponde a ninguna etapa vigente: DEFECTO CONFIRMADO. El módulo toma la fecha y acepta la elección del 100 %.
+- Recargos de la hora: CST art. 168 (leyes.co, actualizado 01/12/2026): nocturno 35 %, extra diurno 25 %, extra nocturno 75 %. Coinciden con la plantilla.
+- Pendiente de jurisprudencia: si el recargo dominical se acumula con la hora extra (la plantilla suma ambos). El art. 168 solo regula la exclusividad de sus propios recargos.
+- Pendiente: convención de horas mensuales (42 × 30 / 7 = 180). No es un mandato legal.
+- Pruebas: 49 en total, en verde.

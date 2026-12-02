@@ -73,37 +73,81 @@ def prestaciones(salario_mensual, auxilio_transporte_mensual, inicio, fin, pct_i
 
 
 # ---------------------------------------------------------------- L3 horas extras y recargos
-FACTORES_HORA = {                 # valor de la hora (×) según la plantilla L3
-    "extra_diurna": Decimal("1.25"),
-    "extra_nocturna": Decimal("1.75"),
-    "recargo_nocturno": Decimal("0.35"),
-    "extra_festiva_diurna": Decimal("2"),
-    "extra_festiva_nocturna": Decimal("2.5"),
-    "recargo_festivo_diurno": Decimal("0.75"),
-    "recargo_festivo_nocturno": Decimal("1.1"),
-}
+# Fuentes verificadas en texto oficial (2 de diciembre de 2026):
+#  - CST art. 168 (leyes.co, vigente con modificaciones, actualizado 01/12/2026): nocturno 35 %,
+#    extra diurno 25 %, extra nocturno 75 %.
+#  - Ley 2466 de 2025, art. 14 (Gestor Normativo, Función Pública): recargo dominical y festivo del
+#    100 %; parágrafo transitorio: 80 % desde 1/07/2025, 90 % desde 1/07/2026, 100 % desde 1/07/2027;
+#    el empleador puede aplicar el 100 % desde la entrada en vigencia.
+#  - Ley 2101 de 2021, arts. 2 y 3 (Gestor Normativo): jornada máxima de 42 horas semanales; calendario
+#    de reducción 47 h (2023), 46 h (2024), 44 h (2025), 42 h (2026).
+# Pendiente de validación jurisprudencial: acumulación del recargo dominical con la hora extra (la
+# plantilla suma ambos). La regla de exclusividad del art. 168 no regula esa acumulación.
+RECARGO_NOCTURNO = Decimal("0.35")
+EXTRA_DIURNA = Decimal("0.25")
+EXTRA_NOCTURNA = Decimal("0.75")
 
 
-def horas_extras(salario_mensual, horas_mes, cantidades):
-    """cantidades: dict concepto -> horas. Devuelve valor por concepto y total.
+def jornada_maxima_semanal(fecha):
+    """Jornada máxima semanal vigente en una fecha (Ley 2101 de 2021, arts. 2 y 3)."""
+    if fecha >= date(2026, 7, 15):
+        return 42
+    if fecha >= date(2025, 7, 15):
+        return 44
+    if fecha >= date(2024, 7, 15):
+        return 46
+    if fecha >= date(2023, 7, 15):
+        return 47
+    return 48
 
-    horas_mes: divisor de horas mensuales (dato del usuario; la jornada máxima vigente debe verificarse).
-    Estado: factores de la plantilla. Pendiente verificar si la Ley 2466 de 2025 cambia el recargo
-    dominical o festivo para la fecha de liquidación.
+
+def recargo_dominical_festivo(fecha, empleador_aplica_100=False):
+    """Recargo dominical y festivo vigente (Ley 2466 de 2025, art. 14, parágrafo transitorio)."""
+    if empleador_aplica_100 or fecha >= date(2027, 7, 1):
+        return Decimal("1.00")
+    if fecha >= date(2026, 7, 1):
+        return Decimal("0.90")
+    if fecha >= date(2025, 7, 1):
+        return Decimal("0.80")
+    return Decimal("0.75")  # antes de 1/07/2025: recargo de la plantilla original (CST art. 179 previo)
+
+
+def factores_horas(recargo_dom_fes):
+    """Factores por hora según el recargo dominical y festivo que se aplique."""
+    r = Decimal(recargo_dom_fes)
+    return {
+        "extra_diurna": 1 + EXTRA_DIURNA,
+        "extra_nocturna": 1 + EXTRA_NOCTURNA,
+        "recargo_nocturno": RECARGO_NOCTURNO,
+        "extra_festiva_diurna": 1 + r + EXTRA_DIURNA,
+        "extra_festiva_nocturna": 1 + r + EXTRA_NOCTURNA,
+        "recargo_festivo_diurno": r,
+        "recargo_festivo_nocturno": r + RECARGO_NOCTURNO,
+    }
+
+
+def horas_extras(salario_mensual, horas_mes, cantidades, recargo_dom_fes=Decimal("0.90")):
+    """Valor de horas extras y recargos (L3).
+
+    horas_mes: divisor de horas mensuales. Con jornada de 42 h, la convención 42 × 30 / 7 da 180;
+    es una convención de cálculo, no un mandato legal: el usuario debe confirmarla.
+    recargo_dom_fes: 0,90 (etapa de 2026) o 1,00 (100 % desde la entrada en vigencia o desde 2027).
     """
     if not horas_mes or horas_mes <= 0:
         raise ValueError("El número de horas mensuales debe ser positivo")
+    factores = factores_horas(recargo_dom_fes)
     valor_hora = Decimal(salario_mensual) / Decimal(horas_mes)
     detalle = {}
     total = Decimal("0")
     for concepto, horas in cantidades.items():
-        if concepto not in FACTORES_HORA:
+        if concepto not in factores:
             raise ValueError(f"Concepto no reconocido: {concepto}")
-        v = _m(valor_hora * FACTORES_HORA[concepto] * Decimal(horas))
+        v = _m(valor_hora * factores[concepto] * Decimal(horas))
         detalle[concepto] = v
         total += v
-    return {"valor_hora": _m(valor_hora), "detalle": detalle, "total": _m(total),
-            "estado_verificacion": "Factores de la plantilla; pendiente verificación de la jornada y de la Ley 2466 de 2025."}
+    return {"valor_hora": _m(valor_hora), "factores": factores, "detalle": detalle, "total": _m(total),
+            "estado_verificacion": ("Validado: CST art. 168; Ley 2466 de 2025 art. 14. Pendiente: acumulación "
+                                    "del recargo dominical con la hora extra y convención de horas mensuales.")}
 
 
 # ---------------------------------------------------------------- L4 indemnización por despido

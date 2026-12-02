@@ -47,6 +47,40 @@ class HorasExtrasL3(unittest.TestCase):
             n.horas_extras(2000000, 240, {"inventado": 1})
 
 
+class L3Verificado(unittest.TestCase):
+    """Valores validados contra texto oficial: CST art. 168, Ley 2101 de 2021 arts. 2-3, Ley 2466 de 2025 art. 14."""
+    def test_jornada_por_fecha(self):
+        self.assertEqual(n.jornada_maxima_semanal(date(2026, 12, 2)), 42)
+        self.assertEqual(n.jornada_maxima_semanal(date(2026, 7, 14)), 44)
+        self.assertEqual(n.jornada_maxima_semanal(date(2025, 8, 1)), 44)
+        self.assertEqual(n.jornada_maxima_semanal(date(2024, 8, 1)), 46)
+        self.assertEqual(n.jornada_maxima_semanal(date(2023, 8, 1)), 47)
+
+    def test_recargo_dominical_por_fecha(self):
+        self.assertEqual(n.recargo_dominical_festivo(date(2026, 12, 2)), Decimal("0.90"))
+        self.assertEqual(n.recargo_dominical_festivo(date(2026, 6, 30)), Decimal("0.80"))
+        self.assertEqual(n.recargo_dominical_festivo(date(2025, 8, 1)), Decimal("0.80"))
+        self.assertEqual(n.recargo_dominical_festivo(date(2027, 7, 1)), Decimal("1.00"))
+        self.assertEqual(n.recargo_dominical_festivo(date(2026, 12, 2), empleador_aplica_100=True), Decimal("1.00"))
+
+    def test_factores_con_recargo_90(self):
+        f = n.factores_horas(Decimal("0.90"))
+        self.assertEqual(f["extra_festiva_diurna"], Decimal("2.15"))
+        self.assertEqual(f["extra_festiva_nocturna"], Decimal("2.65"))
+        self.assertEqual(f["recargo_festivo_diurno"], Decimal("0.90"))
+        self.assertEqual(f["recargo_festivo_nocturno"], Decimal("1.25"))
+
+    def test_factores_con_75_coinciden_con_la_plantilla_original(self):
+        f = n.factores_horas(Decimal("0.75"))
+        self.assertEqual(f["extra_festiva_diurna"], Decimal("2.0"))
+        self.assertEqual(f["extra_festiva_nocturna"], Decimal("2.5"))
+        self.assertEqual(f["recargo_festivo_nocturno"], Decimal("1.1"))
+
+    def test_extra_festiva_diurna_con_recargo_vigente(self):
+        r = n.horas_extras(2000000, 180, {"extra_festiva_diurna": 1})
+        self.assertEqual(r["detalle"]["extra_festiva_diurna"], Decimal("23888.89"))
+
+
 class IndemnizacionL4(unittest.TestCase):
     def test_ley789_tres_anios(self):
         r = n.indemnizacion_despido(2000000, date(2020, 1, 1), date(2022, 12, 31), "ley789")
