@@ -118,7 +118,7 @@ def construir(ruta):
     ent = "'2 DATOS DE ENTRADA'!"
     par = "'3 PARÁMETROS NORMATIVOS'!"
     m = [
-        ("Días de servicio (convención 30/360)", f"=DAYS360({ent}B7,{ent}B8)"),
+        ("Días de servicio (convención 30/360)", f"=(YEAR({ent}B8)-YEAR({ent}B7))*360+(MONTH({ent}B8)-MONTH({ent}B7))*30+(MIN(DAY({ent}B8),30)-MIN(DAY({ent}B7),30)+1)"),
         ("Años de servicio", f"=B3/{par}$B$8"),
         ("Umbral en pesos (10 SMMLV)", f"={par}$B$2*{ent}B6"),
         ("Régimen de salario", f"=IF({ent}B5<B5,\"MENOR\",\"MAYOR\")"),
