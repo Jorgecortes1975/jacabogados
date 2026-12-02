@@ -196,3 +196,32 @@ class IBLPromedio(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IndemnizacionSustitutivaArt37(unittest.TestCase):
+    """Ley 100 de 1993, art. 37 (texto del Senado). Valores calculados a mano.
+
+    Supuesto: promedio de porcentajes ponderado por semanas (pendiente de cotejo con P6 original).
+    """
+
+    def test_promedio_ponderado_por_semanas(self):
+        # semanas: 120 al 16 % y 40 al 10 %. Total 160. Ponderado = (1920 + 400) / 160 = 14,5 %.
+        # IBL semanal 100.000 → 100.000 × 160 × 14,5 % = 2.320.000
+        r = cp.indemnizacion_sustitutiva(100000, [(120, 16), (40, 10)], True, True)
+        self.assertEqual(r["semanas_total"], 160)
+        self.assertEqual(r["porcentaje_ponderado_pct"], Decimal("14.5000"))
+        self.assertEqual(r["valor_indemnizacion"], Decimal("2320000.00"))
+        self.assertTrue(r["condiciones_cumplidas"])
+
+    def test_sin_declaracion_de_imposibilidad_no_cumple(self):
+        r = cp.indemnizacion_sustitutiva(100000, [(100, 16)], True, False)
+        self.assertFalse(r["condiciones_cumplidas"])
+        self.assertEqual(r["valor_indemnizacion"], Decimal("1600000.00"))
+
+    def test_rechaza_datos_invalidos(self):
+        with self.assertRaises(ValueError):
+            cp.indemnizacion_sustitutiva(-1, [(10, 16)], True, True)
+        with self.assertRaises(ValueError):
+            cp.indemnizacion_sustitutiva(100000, [], True, True)
+        with self.assertRaises(ValueError):
+            cp.indemnizacion_sustitutiva(100000, [(10, 120)], True, True)

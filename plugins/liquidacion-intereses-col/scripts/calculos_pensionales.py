@@ -104,3 +104,44 @@ def ibl_promedio(periodos, fecha_fin, ipc, anios=10):
         "ventana_inicio": ventana_ini,
         "filas": filas,
     }
+
+
+def indemnizacion_sustitutiva(ibl_semanal, cotizaciones, edad_cumplida, declara_imposibilidad):
+    """Indemnización sustitutiva de la pensión de vejez (Ley 100 de 1993, art. 37).
+
+    Texto verificado en la fuente oficial del Senado (ver casos/fuentes_verificadas.md, ítem 21):
+    salario base de liquidación promedio semanal × semanas cotizadas, con aplicación del
+    promedio ponderado de los porcentajes sobre los que cotizó el afiliado.
+
+    Supuesto de implementación (PENDIENTE de cotejo con la plantilla P6 original): el promedio
+    se pondera por semanas de cada porcentaje.
+
+    cotizaciones: lista de pares (semanas, porcentaje) con porcentaje en %, p. ej. [(120, 16), (40, 10)].
+    No valida la condición de semanas mínimas: esa comparación depende del régimen aplicable
+    y se deja al abogado (PENDIENTE DE VERIFICACIÓN).
+    """
+    ibl_semanal = Decimal(str(ibl_semanal))
+    if ibl_semanal < 0:
+        raise ValueError("El IBL semanal no puede ser negativo")
+    if not cotizaciones:
+        raise ValueError("Se requiere al menos un periodo de cotización")
+    semanas_total = Decimal(0)
+    suma_ponderada = Decimal(0)
+    for semanas, pct in cotizaciones:
+        s, p = Decimal(str(semanas)), Decimal(str(pct))
+        if s < 0 or p < 0 or p > 100:
+            raise ValueError("Semanas y porcentajes deben ser no negativos y el porcentaje no mayor a 100")
+        semanas_total += s
+        suma_ponderada += s * p
+    if semanas_total <= 0:
+        raise ValueError("Las semanas cotizadas deben ser mayores que cero")
+    pct_ponderado = suma_ponderada / semanas_total
+    valor = ibl_semanal * semanas_total * pct_ponderado / Decimal(100)
+    return {
+        "semanas_total": int(semanas_total),
+        "porcentaje_ponderado_pct": _m(pct_ponderado, "0.0001"),
+        "valor_indemnizacion": _m(valor),
+        "edad_cumplida": bool(edad_cumplida),
+        "declara_imposibilidad": bool(declara_imposibilidad),
+        "condiciones_cumplidas": bool(edad_cumplida) and bool(declara_imposibilidad),
+    }
