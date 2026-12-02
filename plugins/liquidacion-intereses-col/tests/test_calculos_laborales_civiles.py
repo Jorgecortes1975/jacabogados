@@ -53,6 +53,24 @@ class ValorPresente(unittest.TestCase):
         self.assertTrue(r["estado_verificacion"].startswith("PENDIENTE"))
 
 
+class LucroVencidoManual(unittest.TestCase):
+    def test_tasa_mensual_del_6_por_ciento(self):
+        # Manual: 6 % EA convertido a 0,4867 % mensual.
+        self.assertAlmostEqual(c.tasa_mensual_desde_efectiva_anual(0.06) * 100, 0.4868, places=3)
+
+    def test_formula_vencida_contra_suma_directa(self):
+        R, n = 1000000.0, 24
+        i = c.tasa_mensual_desde_efectiva_anual(0.06)
+        suma = sum(R * (1 + i) ** (n - k) for k in range(1, n + 1))
+        self.assertAlmostEqual(float(c.lucro_cesante_vencido(R, n)["valor"]), suma, delta=0.05)
+
+    def test_vencido_mas_futuro_con_misma_tasa(self):
+        # Con g = 0 el valor futuro del manual es el valor presente de la renta futura con la misma i.
+        i = c.tasa_mensual_desde_efectiva_anual(0.06)
+        fut = c.valor_presente_renta_mensual(1000000, 12, i)
+        self.assertAlmostEqual(float(fut), 1000000 * (1 - (1 + i) ** -12) / i, delta=0.05)
+
+
 class LucroPasadoYAlimentos(unittest.TestCase):
     def test_pasado_sin_factor(self):
         self.assertEqual(c.lucro_cesante_pasado(1500000, 8)["valor"], Decimal("12000000.00"))

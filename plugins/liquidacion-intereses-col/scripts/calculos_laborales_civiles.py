@@ -117,6 +117,46 @@ def lucro_cesante_futuro(ingreso_mensual, meses_perdidos, tasa_descuento_mensual
     }
 
 
+def tasa_mensual_desde_efectiva_anual(tea):
+    """Tasa efectiva mensual equivalente a una tasa efectiva anual: (1 + TEA)^(1/12) − 1.
+
+    Manual de liquidación (Carlos Fernando Moreno B.), pág. 14-15: TNA = [(1+TEA)^(1/12) − 1] × 12.
+    Concepto SFC 2006022407-002 (2006): una tasa efectiva anual no se divide entre 12; la conversión
+    debe hacerse por la fórmula exponencial. Para TEA = 6 % devuelve 0,4867 % mensual.
+    """
+    return (1 + float(tea)) ** (1 / 12) - 1
+
+
+TASA_INTERES_JUDICIAL_EA = 0.06   # Art. 2232 C.C., según el manual citado; texto oficial no verificado
+
+
+def lucro_cesante_vencido(ingreso_mensual, meses_vencidos, tasa_mensual=None,
+                          crecimiento_mensual=0.0):
+    """Indemnización vencida (consolidada): S = Ra × [(1+i)^n − 1] / i.
+
+    Fórmula del manual (pág. 41), con i = interés judicial mensual equivalente al 6 % EA
+    (Art. 2232 C.C., según el manual). Si i = 0, la suma tiende a Ra × n.
+    Con crecimiento g > 0 se usa la suma exacta Σ Ra(1+g)^(k−1)(1+i)^(n−k) equivalente a capitalizar.
+    """
+    i = tasa_mensual_desde_efectiva_anual(TASA_INTERES_JUDICIAL_EA) if tasa_mensual is None else float(tasa_mensual)
+    R = float(ingreso_mensual)
+    n = int(meses_vencidos)
+    if n < 0:
+        raise ValueError("Los meses no pueden ser negativos")
+    g = float(crecimiento_mensual)
+    if abs(g) < 1e-12:
+        valor = R * n if i == 0 else R * ((1 + i) ** n - 1) / i
+    else:
+        valor = sum(R * (1 + g) ** (k - 1) * (1 + i) ** (n - k) for k in range(1, n + 1))
+    return {
+        "concepto": "Lucro cesante vencido (consolidado), fórmula del manual",
+        "meses": n,
+        "tasa_mensual_judicial": i,
+        "valor": _m(Decimal(str(valor))),
+        "estado_verificacion": "PENDIENTE: fórmula tomada del manual; interés judicial (art. 2232 C.C.) no verificado en texto oficial.",
+    }
+
+
 def lucro_cesante_pasado(ingreso_mensual, meses_transcurridos, factor_actualizacion=1.0):
     """Lucro cesante consolidado (pasado) sin intereses: ingreso × meses × factor.
 

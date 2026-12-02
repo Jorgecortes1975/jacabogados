@@ -214,10 +214,10 @@ def _tasas(ws):
     celda(ws, "C3", 1.5, fmt="0.00", entrada=True)
     ws["D3"] = "Fuente secundaria (concepto SFC y referencia del art. 884 C.Co., tras Ley 510 de 1999): verificar en norma y en SFC."
     ws["D3"].font = font(False, "595959", 9, italic=True)
-    ws["B4"] = "Constante: interés legal civil (art. 1617 C.C.)"
+    ws["B4"] = "Constante: interés judicial civil 6 % EA (art. 2232 C.C., según manual)"
     ws["B4"].font = font(True)
     celda(ws, "C4", 0.06, fmt=PCT2, entrada=True)
-    ws["D4"] = "Referencia de fuente secundaria. Texto oficial pendiente de confirmación. No se aplica automáticamente."
+    ws["D4"] = "Referencia citada en el manual de liquidación; texto oficial pendiente de confirmación. No se aplica automáticamente."
     ws["D4"].font = font(False, "595959", 9, italic=True)
 
     cab = ["Nº registro", "Fecha inicial de vigencia", "Fecha final de vigencia", "Naturaleza del interés",
@@ -338,7 +338,7 @@ def _tramos(ws):
         p_ = (f'=IF(B{r}="","",IF(N{r}="Sí",0,IF(AND(ISNUMBER(J{r}),ISNUMBER(O{r})),'
               f'ROUND(J{r}*O{r},IF({P("redondeo")}="Entero",0,2)),"PENDIENTE")))')
         s = f'=IF(B{r}="","",IF(AND(ISNUMBER(J{r}),ISNUMBER(R{r})),J{r}+R{r},"PENDIENTE"))'
-        t = f'=IF(B{r}="","","Véase FUNDAMENTOS (criterios 1 a 19)")'
+        t = f'=IF(B{r}="","","Véase FUNDAMENTOS (criterios 1 a 22)")'
         u = (f'=IF(B{r}="","",IF(V{r}=0,"SIN TASA",IF(V{r}>1,"SOLAPAMIENTO",IF(W{r}>0,"TASA PENDIENTE",'
              f'IF(NOT(ISNUMBER(R{r})),"PENDIENTE",IF(J{r}<0,"ABONO EXCEDE SALDO",'
              f'IF(X{r}="SIN IBC","TOPE NO VERIFICABLE",IF(AND(ISNUMBER(X{r}),ISNUMBER(L{r})),'
@@ -602,6 +602,9 @@ def _fundamentos(ws):
         (17, "Indexación", "Factor IPC final / IPC inicial en INDEXACION; no se suma automáticamente a moratorios.", "Fórmula del encargo; fuente de IPC: DANE.", "PENDIENTE. Fundamento jurídico no verificado.", "Verificar si procede en el caso y su compatibilidad con intereses moratorios. No se cita jurisprudencia en esta versión."),
         (18, "Jurisprudencia aplicable", "No se incluye ninguna sentencia.", "Corte Constitucional, Corte Suprema de Justicia y Consejo de Estado.", "PENDIENTE. Se encontraron referencias de la Corte Constitucional (sentencias C-367 de 1995 y C-485 de 1995) cuyo contenido no fue leído.", "Buscar en relatoría oficial. No citar ninguna sentencia sin número, fecha y texto verificados."),
         (19, "Día del pago y capital que devenga intereses", "El abono se aplica al inicio del día de pago: los intereses de ese día se causan sobre el capital ya reducido.", "Criterio de cálculo; no fijado por norma en esta versión.", "CRITERIO A JUSTIFICAR", "Confirmar con la providencia si el día de pago devenga interés sobre el capital anterior o el reducido."),
+        (20, "Conversión de tasas efectivas anuales", "El libro aplica tasa anual × días / divisor (interés simple). Una tasa efectiva anual no se divide entre 12 para obtener una tasa mensual.", "Concepto Superfinanciera 2006022407-002 (8/08/2006), aportado; manual de liquidación pág. 11-15: TNA = [(1+TEA)^(1/12) − 1] × 12.", "VERIFICADO EN DOCUMENTO OFICIAL APORTADO (concepto SFC). Pendiente decidir el método.", "Si la providencia o el despacho exigen tasa mensual nominal, el libro debe cambiar a ese método. Pendiente de decisión del abogado."),
+        (21, "Tope de usura (1,5 veces el interés bancario corriente)", "TASAS H = IBC × 1,5; alerta si la tasa del tramo supera el tope en moratorios.", "Art. 884 C.Co. y art. 305 C.P., transcritos en el manual de liquidación (pág. 13). Certificación mensual de la Superfinanciera.", "TEXTO TRANSCRITO EN MANUAL. Pendiente de verificación en fuente oficial.", "Confirmar texto vigente del art. 884 C.Co. y del art. 305 C.P."),
+        (22, "Interés judicial civil de 6 % efectivo anual", "Constante en TASAS C4 (6 %). Equivale a 0,4867 % mensual.", "Art. 2232 C.C., citado en el manual de liquidación (pág. 41-42). Antes se citaba el art. 1617, sin confirmar.", "CITADO EN MANUAL. Pendiente de verificación en fuente oficial.", "Confirmar si 2232 o 1617 es la norma aplicable y si el interés judicial aplica al caso."),
     ]
     r = 5
     for fila in F:
@@ -648,7 +651,7 @@ def _guia(ws):
         ("", "Los abonos deben registrarse con una fila por fecha. Varios abonos el mismo día deben sumarse."),
         ("", "Las fórmulas usan funciones de Excel 2007 o posteriores. Sin macros ni vínculos externos."),
         ("bold", "6. Nota expresa sobre criterios que requieren confirmación antes de presentar"),
-        ("", "a) Texto vigente y aplicabilidad de los arts. 192, 195, 1608, 1617, 1653 C.C., 884 y 886 C.Co., 446 CGP, 141 Ley 100, 634 y 635 ET, 72 Ley 45 de 1990 y 305 C.P. (véase FUNDAMENTOS)."),
+        ("", "a) Texto vigente y aplicabilidad de los arts. 192, 195, 1608, 1653 y 2232 C.C., 884 y 886 C.Co., 446 CGP, 141 Ley 100, 634 y 635 ET, 72 Ley 45 de 1990 y 305 C.P. (véase FUNDAMENTOS)."),
         ("", "b) Tasa de interés bancario corriente por periodo, modalidad y resolución de la SFC. Ninguna tasa de este libro ha sido cargada como verificada."),
         ("", "c) Divisor anual, inclusión de días inicial y final, criterio de redondeo e imputación de pagos (fijados por la providencia o el título)."),
         ("", "d) Fecha de constitución en mora y su efecto sobre el inicio de la causación."),
