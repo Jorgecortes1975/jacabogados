@@ -104,10 +104,37 @@ def leer_plantilla_ipc(ruta):
     return datos
 
 
+def revisar_formulas(ruta):
+    """Hallazgos estructurales: tasa escrita a mano, búsquedas aproximadas y macros con valores fijos."""
+    hallazgos = {"tasa_mensual_escrita_a_mano": [], "busqueda_aproximada_LOOKUP": 0, "macros": []}
+    wb = openpyxl.load_workbook(ruta, keep_vba=False)
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if isinstance(v, str) and v.startswith("="):
+                    if "0.004867" in v:
+                        hallazgos["tasa_mensual_escrita_a_mano"].append(f"{ws.title}!{c.coordinate}")
+                    if "LOOKUP(" in v.upper():
+                        hallazgos["busqueda_aproximada_LOOKUP"] += 1
+    try:
+        from oletools.olevba import VBA_Parser
+        vp = VBA_Parser(ruta)
+        for (_, _, nombre, codigo) in vp.extract_macros():
+            m = re.findall(r"=\s*(\d{6,})", codigo or "")
+            if m:
+                hallazgos["macros"].append(f"{nombre}: valor fijo {sorted(set(m))[:3]}")
+        vp.close()
+    except ImportError:
+        hallazgos["macros"].append("oletools no instalado: no se revisó VBA")
+    return hallazgos
+
+
 def auditar(ruta, serie):
     tpl_raw = leer_plantilla_ipc(ruta)
+    estructura = revisar_formulas(ruta)
     if tpl_raw is None:
-        return {"archivo": os.path.basename(ruta), "hoja_IPC": "NO EXISTE: la plantilla no tiene IPC interno y debe enlazarse a la serie oficial"}
+        return {"archivo": os.path.basename(ruta), "hoja_IPC": "NO EXISTE: la plantilla no tiene IPC interno y debe enlazarse a la serie oficial", "estructura": estructura}
     tpl = {k: v for k, v in tpl_raw.items() if not isinstance(k[0], str)}
     vacios = sorted(k[1] for k in tpl_raw if isinstance(k, tuple) and k[0] == "vacio")
     ultimo_oficial = max(serie)
@@ -130,6 +157,7 @@ def auditar(ruta, serie):
         "vacios_despues_de_ultimo_oficial": vacios,
         "meses_oficiales_no_presentes": faltan_oficiales,
         "meses_con_valor_posterior_sin_fuente": [f"{y}-{m:02d}" for (y, m) in posteriores],
+        "estructura": estructura,
     }
 
 
