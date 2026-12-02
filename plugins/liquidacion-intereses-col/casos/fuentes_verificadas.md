@@ -24,3 +24,15 @@ Regla de trabajo: un cambio en plantilla o código solo se hace con una referenc
 8. Art. 53 CST (suspensiones que afectan prima y vacaciones): mencionado en comentarios, no verificado.
 9. Normas de intereses (arts. 1617 regla 3 C.C., 886 C.Co., 884 C.Co., 305 C.P., 2232 C.C., 1653 C.C.) y la regla de la DIAN (i4, i4A): texto no leído.
 10. Plantillas pensionales (no recibidas) y plantillas i6, i8 (análisis preliminar).
+
+## Verificadas en esta ronda (2 de diciembre de 2026): pensiones
+10. Ley 100 de 1993, art. 14 (Gestor Normativo, Función Pública): reajuste anual por IPC; pensiones iguales al salario mínimo se reajustan con el mismo porcentaje del salario mínimo.
+11. Ley 100 de 1993, art. 21 (Gestor Normativo): IBL de 10 años, o de toda la vida laboral si es más favorable con mínimo de 1.250 semanas; invalidez y sobrevivencia usan el tiempo inferior si es menor.
+12. Ley 100 de 1993, art. 141 (Gestor Normativo): intereses de mora sobre mesadas a la tasa máxima vigente al momento del pago.
+13. Ley 797 de 2003, art. 10 (Gestor Normativo y Senado): r = 65,50 − 0,50 s; 1,5 % por cada 50 semanas adicionales; tope de 80 % del IBL. Umbral de aplicación pendiente.
+14. Corte Constitucional, C-083 de 2019 (relatoría oficial, extracto): confirma el aumento de 1,5 % por cada 50 semanas.
+15. Decreto 0159 de 19 de febrero de 2026 (DAPRE): existencia y carácter transitorio. El valor de $1.750.905 es de fuente secundaria; pendiente de texto oficial.
+16. SU-140 de 2019 (relatoría oficial, extracto): objeto de unificación sobre incrementos del 14 % y 7 %. Parte resolutiva pendiente.
+
+## Pendientes de esta ronda
+Véase casos/auditoria_plantillas_pensionales.md, sección 5 (12 pendientes), incluido el art. 37 Ley 100 (indemnización sustitutiva), que no llegó completo.
