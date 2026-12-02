@@ -53,6 +53,20 @@ class ValorPresente(unittest.TestCase):
         self.assertTrue(r["estado_verificacion"].startswith("PENDIENTE"))
 
 
+class DecisionConversion(unittest.TestCase):
+    def test_un_ano_de_365_dias_da_la_tea_exacta(self):
+        self.assertEqual(c.interes_credito_simple(1000000, 0.06, 365, 365), Decimal("60000.00"))
+
+    def test_metodo_manual_subestima_la_tea(self):
+        anual_manual = c.tasa_mensual_nominal_rechazada(0.06) * 12
+        self.assertLess(anual_manual, 0.06)
+        self.assertAlmostEqual(anual_manual * 100, 5.84, places=2)
+
+    def test_la_tasa_mensual_de_actualizacion_es_la_efectiva(self):
+        i = c.tasa_mensual_desde_efectiva_anual(0.06)
+        self.assertAlmostEqual((1 + i) ** 12 - 1, 0.06, places=12)
+
+
 class LucroVencidoManual(unittest.TestCase):
     def test_tasa_mensual_del_6_por_ciento(self):
         # Manual: 6 % EA convertido a 0,4867 % mensual.

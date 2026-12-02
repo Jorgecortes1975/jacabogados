@@ -117,6 +117,34 @@ def lucro_cesante_futuro(ingreso_mensual, meses_perdidos, tasa_descuento_mensual
     }
 
 
+# ---------------------------------------------------------------------------
+# DECISIÓN DE CONVERSIÓN DE TASAS (adoptada en esta versión)
+#
+# 1. Intereses sobre capital (créditos, mora, usura, bancario corriente): INTERÉS SIMPLE
+#    con la TEA certificada como tasa anual: interés = capital × TEA × días / divisor.
+#    No se divide la TEA entre 12 ni se usa la TNA = [(1+TEA)^(1/12)−1]×12 / 12, porque
+#    ese método devuelve 5,84 % anual para una TEA de 6 % y subestima lo certificado.
+#    La prohibición de capitalizar (arts. 1617 regla 3 C.C. y 886 C.Co., según el manual;
+#    texto oficial pendiente) impide componer el interés año a año.
+# 2. Actualización de rentas (lucro cesante vencido y futuro, indemnizaciones): i = (1+TEA)^(1/12)−1,
+#    que es la tasa mensual efectiva equivalente a la TEA. Es descuento financiero de flujos
+#    mensuales, no capitalización de una deuda.
+# 3. Tasa diaria: solo para presentación; no se usa para liquidar intereses sobre capital.
+# ---------------------------------------------------------------------------
+
+
+def interes_credito_simple(capital, tea, dias, divisor=365):
+    """Interés simple sobre capital con TEA como tasa anual (decisión 1)."""
+    return _m(Decimal(str(capital)) * Decimal(str(tea)) * Decimal(dias) / Decimal(divisor))
+
+
+def tasa_mensual_nominal_rechazada(tea):
+    """Método del manual (TNA/12). NO se usa para liquidar: subestima la TEA certificada.
+    Se conserva solo para demostrar la diferencia en las pruebas."""
+    tna = ((1 + float(tea)) ** (1 / 12) - 1) * 12
+    return tna / 12
+
+
 def tasa_mensual_desde_efectiva_anual(tea):
     """Tasa efectiva mensual equivalente a una tasa efectiva anual: (1 + TEA)^(1/12) − 1.
 

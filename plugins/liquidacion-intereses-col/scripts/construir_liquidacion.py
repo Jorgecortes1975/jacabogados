@@ -297,7 +297,7 @@ def _tramos(ws):
            "Capital insoluto inicial", "Abonos en la fecha inicial", "Valor imputado a intereses",
            "Valor imputado a capital", "Capital insoluto base de cálculo", "Tipo de interés",
            "Tasa efectiva anual aplicable", "Divisor anual", "Suspensión de intereses",
-           "Tasa equivalente del período", "Interés causado", "Interés acumulado",
+           "Tasa simple del período (TEA × días / divisor)", "Interés causado", "Interés acumulado",
            "Intereses pendientes de pago", "Saldo total de la obligación", "Fundamento normativo",
            "Alerta de control", "Auxiliar: tasas que cubren el tramo", "Auxiliar: tasas pendientes en el tramo",
            "Tope legal de referencia (solo MORATORIO)"]
@@ -338,7 +338,7 @@ def _tramos(ws):
         p_ = (f'=IF(B{r}="","",IF(N{r}="Sí",0,IF(AND(ISNUMBER(J{r}),ISNUMBER(O{r})),'
               f'ROUND(J{r}*O{r},IF({P("redondeo")}="Entero",0,2)),"PENDIENTE")))')
         s = f'=IF(B{r}="","",IF(AND(ISNUMBER(J{r}),ISNUMBER(R{r})),J{r}+R{r},"PENDIENTE"))'
-        t = f'=IF(B{r}="","","Véase FUNDAMENTOS (criterios 1 a 22)")'
+        t = f'=IF(B{r}="","","Véase FUNDAMENTOS (criterios 1 a 23)")'
         u = (f'=IF(B{r}="","",IF(V{r}=0,"SIN TASA",IF(V{r}>1,"SOLAPAMIENTO",IF(W{r}>0,"TASA PENDIENTE",'
              f'IF(NOT(ISNUMBER(R{r})),"PENDIENTE",IF(J{r}<0,"ABONO EXCEDE SALDO",'
              f'IF(X{r}="SIN IBC","TOPE NO VERIFICABLE",IF(AND(ISNUMBER(X{r}),ISNUMBER(L{r})),'
@@ -602,9 +602,10 @@ def _fundamentos(ws):
         (17, "Indexación", "Factor IPC final / IPC inicial en INDEXACION; no se suma automáticamente a moratorios.", "Fórmula del encargo; fuente de IPC: DANE.", "PENDIENTE. Fundamento jurídico no verificado.", "Verificar si procede en el caso y su compatibilidad con intereses moratorios. No se cita jurisprudencia en esta versión."),
         (18, "Jurisprudencia aplicable", "No se incluye ninguna sentencia.", "Corte Constitucional, Corte Suprema de Justicia y Consejo de Estado.", "PENDIENTE. Se encontraron referencias de la Corte Constitucional (sentencias C-367 de 1995 y C-485 de 1995) cuyo contenido no fue leído.", "Buscar en relatoría oficial. No citar ninguna sentencia sin número, fecha y texto verificados."),
         (19, "Día del pago y capital que devenga intereses", "El abono se aplica al inicio del día de pago: los intereses de ese día se causan sobre el capital ya reducido.", "Criterio de cálculo; no fijado por norma en esta versión.", "CRITERIO A JUSTIFICAR", "Confirmar con la providencia si el día de pago devenga interés sobre el capital anterior o el reducido."),
-        (20, "Conversión de tasas efectivas anuales", "El libro aplica tasa anual × días / divisor (interés simple). Una tasa efectiva anual no se divide entre 12 para obtener una tasa mensual.", "Concepto Superfinanciera 2006022407-002 (8/08/2006), aportado; manual de liquidación pág. 11-15: TNA = [(1+TEA)^(1/12) − 1] × 12.", "VERIFICADO EN DOCUMENTO OFICIAL APORTADO (concepto SFC). Pendiente decidir el método.", "Si la providencia o el despacho exigen tasa mensual nominal, el libro debe cambiar a ese método. Pendiente de decisión del abogado."),
+        (20, "DECISIÓN: conversión de tasas efectivas anuales", "Intereses sobre capital: interés simple = capital × TEA × días / divisor. La TEA certificada se usa como tasa anual. No se divide entre 12 ni se usa TNA/12, que devuelve 5,84 % para una TEA de 6 %.", "Concepto Superfinanciera 2006022407-002 (2006), aportado: una TEA no se divide entre 12. Manual de liquidación pág. 11-15. Prohibición de capitalizar: arts. 1617 regla 3 C.C. y 886 C.Co. (texto oficial pendiente).", "DECIDIDO en esta versión. Fundamento de la regla de no capitalización pendiente de texto oficial.", "Si la providencia ordena una tasa mensual nominal distinta, el abogado debe justificarlo y cambiar el método expresamente."),
         (21, "Tope de usura (1,5 veces el interés bancario corriente)", "TASAS H = IBC × 1,5; alerta si la tasa del tramo supera el tope en moratorios.", "Art. 884 C.Co. y art. 305 C.P., transcritos en el manual de liquidación (pág. 13). Certificación mensual de la Superfinanciera.", "TEXTO TRANSCRITO EN MANUAL. Pendiente de verificación en fuente oficial.", "Confirmar texto vigente del art. 884 C.Co. y del art. 305 C.P."),
         (22, "Interés judicial civil de 6 % efectivo anual", "Constante en TASAS C4 (6 %). Equivale a 0,4867 % mensual.", "Art. 2232 C.C., citado en el manual de liquidación (pág. 41-42). Antes se citaba el art. 1617, sin confirmar.", "CITADO EN MANUAL. Pendiente de verificación en fuente oficial.", "Confirmar si 2232 o 1617 es la norma aplicable y si el interés judicial aplica al caso."),
+        (23, "Actualización de rentas (lucro cesante)", "Indemnización vencida y futura: i = (1+TEA)^(1/12) − 1 = 0,4868 % mensual. Es descuento financiero de flujos, no capitalización de una deuda.", "Manual de liquidación pág. 41-42 (fórmulas); plantillas X2 a X10 usan 0,4867 % escrito a mano.", "DECIDIDO. Fórmula exacta en el módulo; las plantillas deben reemplazar el valor escrito.", "Confirmar con la jurisprudencia aplicable el interés técnico del lucro cesante."),
     ]
     r = 5
     for fila in F:
