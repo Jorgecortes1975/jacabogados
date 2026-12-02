@@ -338,7 +338,7 @@ def _tramos(ws):
         p_ = (f'=IF(B{r}="","",IF(N{r}="Sí",0,IF(AND(ISNUMBER(J{r}),ISNUMBER(O{r})),'
               f'ROUND(J{r}*O{r},IF({P("redondeo")}="Entero",0,2)),"PENDIENTE")))')
         s = f'=IF(B{r}="","",IF(AND(ISNUMBER(J{r}),ISNUMBER(R{r})),J{r}+R{r},"PENDIENTE"))'
-        t = f'=IF(B{r}="","","Véase FUNDAMENTOS (criterios 1 a 18)")'
+        t = f'=IF(B{r}="","","Véase FUNDAMENTOS (criterios 1 a 19)")'
         u = (f'=IF(B{r}="","",IF(V{r}=0,"SIN TASA",IF(V{r}>1,"SOLAPAMIENTO",IF(W{r}>0,"TASA PENDIENTE",'
              f'IF(NOT(ISNUMBER(R{r})),"PENDIENTE",IF(J{r}<0,"ABONO EXCEDE SALDO",'
              f'IF(X{r}="SIN IBC","TOPE NO VERIFICABLE",IF(AND(ISNUMBER(X{r}),ISNUMBER(L{r})),'
@@ -444,6 +444,8 @@ def _resumen(ws):
     titulo(ws, "RESUMEN EJECUTIVO DE LA LIQUIDACIÓN",
            "Todos los resultados provienen de las demás hojas. Ninguna cifra de este resumen es definitiva sin revisión del abogado.")
     n = "COUNT(TRAMOS!$A$6:$A$65)"
+    neg = 'COUNTIF(TRAMOS!$J$6:$J$65,"<0")+COUNTIF(TRAMOS!$R$6:$R$65,"<0")'
+    bloq = f'IF({neg}>0,"BLOQUEADO: SALDO NEGATIVO",'
     filas = [
         (4, "Radicado judicial", f'=IF({P("rad")}="","PENDIENTE",{P("rad")})', None),
         (5, "Despacho judicial", f'=IF({P("desp")}="","PENDIENTE",{P("desp")})', None),
@@ -453,14 +455,14 @@ def _resumen(ws):
         (9, "Tipo de interés liquidado", f'=IF({P("tipo")}="","PENDIENTE",{P("tipo")})', None),
         (10, "Régimen jurídico aplicable", '="Véase FUNDAMENTOS. Verificación de normas y tasas pendiente."', None),
         (11, "Capital inicial (COP)", f'=IF(ISNUMBER({P("capital")}),{P("capital")},"PENDIENTE")', COP),
-        (12, "Capital pendiente (COP)", f'=IF({n}=0,"PENDIENTE",INDEX({TRA("J")},{n}))', COP),
+        (12, "Capital pendiente (COP)", f'=IF({n}=0,"PENDIENTE",{bloq}INDEX({TRA("J")},{n})))', COP),
         (13, "Total intereses causados del tipo seleccionado (COP)",
-         f'=IF(OR({n}=0,COUNTIF({TRA("P")},"PENDIENTE")>0),"PENDIENTE",SUM({TRA("P")}))', COP),
+         f'=IF(OR({n}=0,COUNTIF({TRA("P")},"PENDIENTE")>0),"PENDIENTE",{bloq}SUM({TRA("P")})))', COP),
         (14, "Intereses remuneratorios causados (COP)", f'=IF({P("tipo")}="REMUNERATORIO",C13,"NO APLICA")', COP),
         (15, "Intereses moratorios causados (COP)", f'=IF({P("tipo")}="MORATORIO",C13,"NO APLICA")', COP),
-        (16, "Intereses pendientes de pago (COP)", f'=IF({n}=0,"PENDIENTE",INDEX({TRA("R")},{n}))', COP),
+        (16, "Intereses pendientes de pago (COP)", f'=IF({n}=0,"PENDIENTE",{bloq}INDEX({TRA("R")},{n})))', COP),
         (17, "Indexación monetaria, diferencia (COP)", '=IF(PARAMETROS!$C$29="Sí",INDEXACION!$C$12,"NO APLICA")', COP),
-        (18, "Total de abonos realizados (COP)", f"=SUM(PAGOS!$C${PAG_R0}:$C${PAG_R1})", COP),
+        (18, "Total de abonos dentro del periodo liquidado (COP)", f'=SUMIFS(PAGOS!$C${PAG_R0}:$C${PAG_R1},PAGOS!$E${PAG_R0}:$E${PAG_R1},">0")', COP),
         (19, "Costas y agencias en derecho aprobadas (COP)", f'=IF(ISNUMBER({P("costas")}),{P("costas")},"NO INFORMADAS")', COP),
         (20, "Valor total de la obligación pendiente, sin indexación ni costas (COP)",
          '=IF(AND(ISNUMBER(C12),ISNUMBER(C16)),C12+C16,"PENDIENTE")', COP),
@@ -598,6 +600,7 @@ def _fundamentos(ws):
         (15, "Tratamiento del día inicial y final", "Vacío = se incluye. Duración = días inclusivos menos exclusiones.", "Criterio; no fijado en esta plantilla.", "CRITERIO A JUSTIFICAR", "Confirmar en la providencia."),
         (16, "Suspensión de intereses", "Un periodo de suspensión; días sin interés. Se cuentan en días pero el interés es cero.", "Según providencia.", "CRITERIO A JUSTIFICAR", "Confirmar fundamento de la suspensión."),
         (17, "Indexación", "Factor IPC final / IPC inicial en INDEXACION; no se suma automáticamente a moratorios.", "Fórmula del encargo; fuente de IPC: DANE.", "PENDIENTE. Fundamento jurídico no verificado.", "Verificar si procede en el caso y su compatibilidad con intereses moratorios. No se cita jurisprudencia en esta versión."),
+        (19, "Día del pago y capital que devenga intereses", "El abono se aplica al inicio del día de pago: los intereses de ese día se causan sobre el capital ya reducido.", "Criterio de cálculo; no fijado por norma en esta versión.", "CRITERIO A JUSTIFICAR", "Confirmar con la providencia si el día de pago devenga interés sobre el capital anterior o el reducido."),
         (18, "Jurisprudencia aplicable", "No se incluye ninguna sentencia.", "Corte Constitucional, Corte Suprema de Justicia y Consejo de Estado.", "PENDIENTE. Se encontraron referencias de la Corte Constitucional (sentencias C-367 de 1995 y C-485 de 1995) cuyo contenido no fue leído.", "Buscar en relatoría oficial. No citar ninguna sentencia sin número, fecha y texto verificados."),
     ]
     r = 5

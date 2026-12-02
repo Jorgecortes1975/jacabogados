@@ -19,8 +19,9 @@ def _m(x):
 
 
 def salario_diario(salario_mensual):
-    """Salario diario comercial: salario mensual / 30. Criterio a confirmar en la providencia."""
-    return _m(Decimal(salario_mensual) / TREINTA)
+    """Salario diario comercial: salario mensual / 30, SIN redondear (el redondeo se hace solo en el resultado final).
+    Criterio a confirmar en la providencia."""
+    return Decimal(salario_mensual) / TREINTA
 
 
 def dias_entre(inicio, fin):
@@ -45,7 +46,7 @@ def indemnizacion_moratoria_art65(salario_mensual, fecha_terminacion, fecha_pago
     sd = salario_diario(salario_mensual)
     return {
         "concepto": "Indemnización moratoria art. 65 CST",
-        "salario_diario": sd,
+        "salario_diario": _m(sd),
         "dias_de_retardo": dias,
         "dias_liquidados": dias_liquidados,
         "valor": _m(sd * dias_liquidados),
@@ -68,7 +69,7 @@ def sancion_cesantias_ley50_num3(salario_mensual, fecha_pago, anio_causacion,
     return {
         "concepto": "Sanción por no consignar cesantías en el fondo, art. 99 num. 3 Ley 50 de 1990",
         "fecha_limite": limite,
-        "salario_diario": sd,
+        "salario_diario": _m(sd),
         "dias_de_retardo": dias,
         "valor": _m(sd * dias),
         "estado_verificacion": "PENDIENTE: texto oficial no leído. Prescripción no analizada.",

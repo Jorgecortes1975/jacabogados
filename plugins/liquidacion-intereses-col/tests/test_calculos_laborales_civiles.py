@@ -25,12 +25,12 @@ class IndemnizacionArt65(unittest.TestCase):
 
 class SancionCesantias(unittest.TestCase):
     def test_14_dias_desde_15_feb(self):
-        # 15/02/2025 -> 01/03/2025 = 14 días. Salario diario 33.333,33 (redondeo a centavos).
+        # 15/02/2025 -> 01/03/2025 = 14 días. Salario diario 33.333,33 (mostrado); valor sobre diario sin redondear.
         r = c.sancion_cesantias_ley50_num3(1000000, date(2025, 3, 1), 2024)
         self.assertEqual(r["fecha_limite"], date(2025, 2, 15))
         self.assertEqual(r["dias_de_retardo"], 14)
         self.assertEqual(r["salario_diario"], Decimal("33333.33"))
-        self.assertEqual(r["valor"], Decimal("466666.62"))
+        self.assertEqual(r["valor"], Decimal("466666.67"))
 
 
 class ValorPresente(unittest.TestCase):
