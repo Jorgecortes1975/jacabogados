@@ -81,17 +81,6 @@ Un agente autónomo que consulta automáticamente jurisprudencia, leyes, normas,
 
 Las fuentes sin conector local figuran en la configuración como referencia; no se consultan automáticamente. Lo que no tiene conector queda **pendiente de verificación**, nunca "verificado".
 
---------|-----------|--------|
-| **Corte Constitucional** | Jurisprudencia, sentencias, auto-acordos | ✓ Activo |
-| **Consejo de Estado** | Jurisprudencia, sentencias, decisiones | ✓ Activo |
-| **Corte Suprema de Justicia** | Jurisprudencia, sentencias, providencias | ✓ Activo |
-| **Legal Data Hunter** | 38M+ documentos, 230+ jurisdicciones | ✓ Activo |
-| **Diario Oficial** | Decretos, resoluciones, normas, edictos | ✓ Activo |
-| **SUIN** | Leyes, decretos, resoluciones normativas | ✓ Activo |
-| **Congreso de la República** | Proyectos de ley, leyes, actos legislativos | ✓ Activo |
-| **Superintendencia de Sociedades** | Jurisprudencia, circulares, resoluciones | ✓ Activo |
-| **DIAN** | Normas tributarias, conceptos, resoluciones | ✓ Activo |
-
 ---
 
 ## 💻 Comandos de Consulta
@@ -276,6 +265,12 @@ python3 -m gauntlet_jac validar-escrito escrito.docx --radicado <radicado> [--pr
 python3 -m gauntlet_jac inventario ./expediente
 python3 -m normas_col consultar "Ley 1437 de 2011"   # existencia, nunca vigencia
 ```
+
+---
+
+## 🛠️ Mejora del arnés (una vuelta, con datos ficticios)
+
+Cuando el abogado pida "mejora el arnés con esta tarea" para una tarea documental recurrente, usa la skill `mejora-arnes` (`.claude/skills/mejora-arnes/SKILL.md`). Esa skill no cambia contenido jurídico, no usa datos de clientes y no escribe en el proyecto sin aprobación del abogado.
 
 ---
 
