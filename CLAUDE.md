@@ -274,6 +274,26 @@ Cuando el abogado pida "mejora el arnés con esta tarea" para una tarea document
 
 ---
 
+## 🧩 Skills de análisis del despacho: cuándo usarlas
+
+Usa `analisis-empresarial-col-v2` cuando se pida un diagnóstico empresarial, un informe para socios o un análisis de rentabilidad de un cliente o del despacho.
+
+Usa `matriz-estrategica-col-v2` cuando se pida comparar alternativas, un mapa de riesgos o una recomendación de decisión jurídica o empresarial.
+
+Usa `plan-90-dias-col-v2` cuando se pida convertir un diagnóstico o una estrategia en un plan de ejecución de 30, 60 y 90 días.
+
+Estas tres skills no inventan cifras y marcan como POR CONFIRMAR lo que no se conoce. Toda norma o jurisprudencia que mencionen debe pasar por la verificación del protocolo JAC-GAUNTLET-ELITE.
+
+## 🧩 Skills de Spec Kit: cuándo usarlas
+
+Usa `speckit-checklist` cuando se pida una lista de verificación personalizada para la funcionalidad en curso.
+
+Usa `speckit-converge` cuando se pida comparar el código con la especificación, el plan y las tareas, y agregar a `tasks.md` el trabajo pendiente.
+
+Usa `speckit-taskstoissues` cuando se pida convertir las tareas de la funcionalidad en issues de GitHub ordenados por dependencia.
+
+---
+
 ## 🧭 Spec Kit: Desarrollo Guiado por Especificaciones
 
 Este repositorio integra [Spec Kit](https://github.com/github/spec-kit) (GitHub), instalado como
