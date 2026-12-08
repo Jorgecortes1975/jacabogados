@@ -26,16 +26,11 @@ Esta skill confirma que una norma existe y que los datos que el Gestor Normativo
 
 ## Reglas de cita
 
-- La numeración de las normas se reinicia cada año. Un mismo número en otro año es una alerta, no una coincidencia.
-- Una norma ausente del catálogo no está probada como inexistente. Se informa como pendiente.
-- Las normas que el catálogo registra como "decreto único reglamentario" (por ejemplo, Decreto 1082 de 2015 o Decreto 1074 de 2015) deben citarse por el artículo y el libro o título concretos, y revisarse contra el texto consolidado.
-- La cita de una norma debe ser la del documento oficial. Ningún dato de este catálogo se presenta como si fuera la norma misma.
+La numeración de las normas se reinicia cada año. Un mismo número en otro año es una alerta, no una coincidencia. Una norma ausente del catálogo no está probada como inexistente: se informa como pendiente. Las normas que el catálogo registra como decreto único reglamentario (por ejemplo, Decreto 1082 de 2015 o Decreto 1074 de 2015) deben citarse por el artículo, libro o título concretos, y revisarse contra el texto consolidado. La cita debe corresponder al documento oficial; ningún dato de este catálogo se presenta como si fuera la norma misma.
 
 ## Qué no hace esta skill
 
-- No determina vigencia ni aplicabilidad de un artículo.
-- No valida la interpretación jurisprudencial de una norma.
-- No sustituye la revisión del abogado responsable, cuya autorización es necesaria antes de usar cualquier cita en un documento.
+Esta skill no determina vigencia ni aplicabilidad de un artículo, no valida la interpretación jurisprudencial de una norma y no sustituye la revisión del abogado responsable, cuya autorización es necesaria antes de usar cualquier cita en un documento.
 
 ## Formato del resultado
 
