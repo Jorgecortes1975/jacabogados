@@ -2,6 +2,16 @@
 
 Registra fecha, cambio, motivo, aprobación y versión anterior para poder revertir. No contiene datos de clientes.
 
+## 0.7.1: 2026-12-10
+- Cambio: identidad institucional única, ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S., en el encabezado de los informes Word, el manifiesto del plugin y el README.
+- Cambio: scripts/generar_docx.py valida la especificación antes de escribir: formato de fecha_corte, tipos de bloque, campos obligatorios y filas de tabla con tantas celdas como encabezados. Antes, una fila más larga que los encabezados rompía la generación con un error interno.
+- Cambio: el estado del informe se calcula desde los controles (incorporado en d204a5a) y queda documentado en references/esquema-informe.md.
+- Cambio: los ejemplos de las skills usan códigos sintéticos ASU-000 y CLI-000, y los comandos piden el código registrado en la memoria con el formato ASU-001.
+- Pruebas: scripts/test_estado.py pasa de 14 a 21 pruebas, todas en verde.
+- Versión anterior: 0.7.0.
+- Aprobación: pendiente del abogado responsable.
+- Estado de prueba: generador probado con datos sintéticos; sin probar con expediente real.
+
 ## 0.2: 2026-12-10
 - Cambio: renombrado de memoria-despacho a aliado-memoria. Reescritura completa del cuerpo: propósito, reglas de destino y jerarquía, aislamiento por código, prohibición de datos personales, forma de las entradas, control de salida con cinco criterios.
 - Motivo: nombre más corto e identidad ALIADO. Contenido más preciso y verificable.

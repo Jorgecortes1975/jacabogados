@@ -10,6 +10,11 @@ Campos de portada:
 - estado: PASS, CONDITIONAL o BLOCKED.
 - reservado: true en todo informe interno.
 - responsable: quién revisa el informe.
+- controles (opcional): lista de {"id", "descripcion", "severidad", "resultado"}. Severidad: critica, mayor o menor. Resultado: cumple, no_cumple o no_verificado. Si se incluyen, el estado se calcula con ellos: un control crítico que no cumple o no está verificado da BLOCKED; un control mayor en esa situación da CONDITIONAL; los menores no cambian el estado. Un estado declarado distinto del calculado produce error.
+
+Validaciones previas: el generador rechaza la especificación, sin crear el archivo, si fecha_corte no tiene el formato AAAA-MM-DD, si un bloque tiene un tipo desconocido o le falta su texto o sus items, o si una fila de tabla no tiene tantas celdas como encabezados.
+
+Los códigos ASU-000 y CLI-000 de los ejemplos son sintéticos. En un informe real se usa el código registrado en la memoria del despacho, nunca uno inventado.
 
 Bloques, en orden de lectura:
 - {"tipo": "h1", "texto": "1. Conclusión"}: encabezado de sección.

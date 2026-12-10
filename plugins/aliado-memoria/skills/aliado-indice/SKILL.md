@@ -41,7 +41,7 @@ Cada asunto va en su propia carpeta. Nunca se indexan carpetas de dos asuntos en
 
 ## Ejemplo
 
-Bueno: "ASU-031. 14 documentos. Vigente: demanda, versión 3, revisada el 2 de diciembre. Anteriores: versiones 1 y 2, histórico. Falta: poder firmado, según la lista del tipo de asunto. Ruta: asuntos/ASU-031/."
+Bueno: "ASU-000. 14 documentos. Vigente: demanda, versión 3, revisada el 2 de diciembre. Anteriores: versiones 1 y 2, histórico. Falta: poder firmado, según la lista del tipo de asunto. Ruta: asuntos/ASU-000/."
 
 Malo: resumir el contenido de dos asuntos de clientes distintos en una sola tabla. Viola la regla 1.
 

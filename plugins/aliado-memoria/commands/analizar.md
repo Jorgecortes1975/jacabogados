@@ -3,7 +3,7 @@ name: aliado-analizar
 description: Analiza un asunto con IRAC, CREAC o CRAC, lee la memoria del asunto y cierra con validación.
 arguments:
 - name: codigo
-  description: "Código del cliente y del asunto, por ejemplo CLI-014 y ASU-031"
+  description: "Código del cliente y del asunto, registrados en la memoria, con el formato CLI-001 y ASU-001"
   required: true
 ---
 

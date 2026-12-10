@@ -58,7 +58,7 @@ Cada entrada lleva código (DES-nnn, CLI-nnn o ASU-nnn), texto en una línea, fu
 
 Frase corta, en presente. Sin adjetivos valorativos sobre el cliente. Sin mencionar a terceros salvo por su rol.
 
-Correcta: "CLI-014. Trato de usted. Copia obligatoria: dirección financiera en cruces de facturación. Fuente: instrucción del cliente recibida por correo. Pendiente de aprobación."
+Correcta: "CLI-000. Trato de usted. Copia obligatoria: dirección financiera en cruces de facturación. Fuente: instrucción del cliente recibida por correo. Pendiente de aprobación."
 
 ## Verificación de fuentes
 
@@ -70,11 +70,11 @@ Pendiente de dato. No hay conector del gestor de memoria en esta versión. Mient
 
 ## Ejemplos
 
-Bueno (CLIENTE): "CLI-014. Trato de usted. Copia obligatoria a dirección financiera en facturación. Fuente: correo del cliente. Pendiente de aprobación."
+Bueno (CLIENTE): "CLI-000. Trato de usted. Copia obligatoria a dirección financiera en facturación. Fuente: correo del cliente. Pendiente de aprobación."
 
-Bueno (ASUNTO): "ASU-031. Se descarta la excepción de prescripción. Motivo: el cómputo del término favorece a la contraparte. La entrada anterior pasa a histórico. Pendiente de aprobación."
+Bueno (ASUNTO): "ASU-000. Se descarta la excepción de prescripción. Motivo: el cómputo del término favorece a la contraparte. La entrada anterior pasa a histórico. Pendiente de aprobación."
 
-Malo: "Juan Pérez, cédula y celular del cliente, llamar los martes." Viola las reglas 7 y 8. Correcto: "CLI-014. Contacto por canal escrito. No llamar sin aviso previo."
+Malo: "Juan Pérez, cédula y celular del cliente, llamar los martes." Viola las reglas 7 y 8. Correcto: "CLI-000. Contacto por canal escrito. No llamar sin aviso previo."
 
 ## Control de salida
 

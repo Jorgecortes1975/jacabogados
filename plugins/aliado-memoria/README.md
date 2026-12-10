@@ -1,6 +1,6 @@
 # aliado-memoria
 
-Plugin de ALIADO Consultoría y Gobernanza S.A.S. Organiza la memoria del despacho, ubica documentos por asunto, aplica un protocolo de confianza a las salidas y ofrece un método avanzado para analizar, investigar, argumentar, redactar, validar y producir contenido de alto valor.
+Plugin de ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Organiza la memoria del despacho, ubica documentos por asunto, aplica un protocolo de confianza a las salidas y ofrece un método avanzado para analizar, investigar, argumentar, redactar, validar y producir contenido de alto valor.
 
 ## Instalación
 
@@ -61,6 +61,12 @@ scripts/generar_docx.py recibe una especificación JSON y produce el .docx. Ejem
 python3 scripts/generar_docx.py ejemplos/ejemplo-sintetico.json salida.docx
 ```
 
+Pruebas del generador y de la regla de estado (21 pruebas):
+
+```
+python3 scripts/test_estado.py
+```
+
 ## Archivos de integración
 
 1. registro/ecosistema.md: mapa de los skills del ecosistema por función y por su relación con la memoria.
@@ -78,4 +84,4 @@ python3 scripts/generar_docx.py ejemplos/ejemplo-sintetico.json salida.docx
 
 ## Estado
 
-Versión 0.7.0. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Pendiente el almacén de memorias, el nombre institucional unificado y la conexión con el expediente.
+Versión 0.7.1. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Nombre institucional unificado en el plugin: ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Pendiente el almacén de memorias y la conexión con el expediente.

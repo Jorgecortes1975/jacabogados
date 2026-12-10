@@ -3,7 +3,7 @@ name: aliado-argumentar
 description: Construye y somete a prueba la tesis de un asunto con Toulmin, steelman y pre-mortem.
 arguments:
 - name: codigo
-  description: "Código del asunto, por ejemplo ASU-031"
+  description: "Código del asunto, registrado en la memoria, con el formato ASU-001"
   required: true
 ---
 

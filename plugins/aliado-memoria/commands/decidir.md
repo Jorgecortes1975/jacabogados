@@ -3,7 +3,7 @@ name: aliado-decidir
 description: Consolida el expediente de un asunto y genera un memorando de decisión en Word, con conclusión, hechos por nivel, alternativas, pendientes y validación.
 arguments:
 - name: codigo
-  description: "Código del asunto, por ejemplo ASU-031"
+  description: "Código del asunto, registrado en la memoria, con el formato ASU-001"
   required: true
 - name: pregunta
   description: "Decisión que hay que tomar, en una frase"

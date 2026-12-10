@@ -11,7 +11,9 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from generar_docx import estado_desde_controles, generar  # noqa: E402
+from docx import Document  # noqa: E402
+
+from generar_docx import IDENTIDAD, estado_desde_controles, generar  # noqa: E402
 
 
 def ctl(id_, sev, res):
@@ -57,7 +59,7 @@ class ReglaDeEstado(unittest.TestCase):
             estado_desde_controles([ctl("X", "critica", "ok")])
 
 
-class IntegracionConGenerador(unittest.TestCase):
+class BaseGenerador(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.salida = os.path.join(self.tmp, "salida.docx")
@@ -73,6 +75,9 @@ class IntegracionConGenerador(unittest.TestCase):
         }
         spec.update(extra)
         return spec
+
+
+class IntegracionConGenerador(BaseGenerador):
 
     def test_estado_se_calcula_desde_controles(self):
         spec = self._spec(controles=[ctl("C1", "critica", "no_verificado")])
@@ -102,6 +107,37 @@ class IntegracionConGenerador(unittest.TestCase):
             spec = json.load(f)
         generar(spec, self.salida)
         self.assertTrue(os.path.exists(self.salida))
+
+
+class ValidacionDeEspecificacion(BaseGenerador):
+    def _falla(self, **extra):
+        with self.assertRaises(ValueError):
+            generar(self._spec(**extra), self.salida)
+        self.assertFalse(os.path.exists(self.salida))
+
+    def test_fila_con_mas_celdas_que_encabezados_es_error(self):
+        self._falla(bloques=[{"tipo": "tabla", "encabezados": ["A", "B"], "filas": [["1", "2", "3"]]}])
+
+    def test_fila_con_menos_celdas_que_encabezados_es_error(self):
+        self._falla(bloques=[{"tipo": "tabla", "encabezados": ["A", "B"], "filas": [["1"]]}])
+
+    def test_tabla_sin_encabezados_es_error(self):
+        self._falla(bloques=[{"tipo": "tabla", "encabezados": [], "filas": []}])
+
+    def test_tipo_de_bloque_desconocido_es_error(self):
+        self._falla(bloques=[{"tipo": "imagen", "texto": "x"}])
+
+    def test_parrafo_sin_texto_es_error(self):
+        self._falla(bloques=[{"tipo": "p"}])
+
+    def test_fecha_con_formato_invalido_es_error(self):
+        self._falla(fecha_corte="10/12/2026")
+
+    def test_encabezado_usa_la_identidad_institucional(self):
+        generar(self._spec(estado="PASS"), self.salida)
+        encabezado = Document(self.salida).sections[0].header.paragraphs[0].text
+        self.assertTrue(encabezado.startswith(IDENTIDAD))
+        self.assertEqual(IDENTIDAD, "ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S.")
 
 
 if __name__ == "__main__":

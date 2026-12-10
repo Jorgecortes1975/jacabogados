@@ -18,12 +18,16 @@ Formato de la especificación (ver ejemplos/ejemplo-sintetico.json):
     {"tipo": "salto"}
   ]
 }
+Antes de escribir, la especificación se valida: fecha_corte en AAAA-MM-DD,
+tipos de bloque conocidos y filas de tabla con tantas celdas como encabezados.
+
 Si la especificación incluye "controles" (lista de {"id", "descripcion",
 "severidad": critica|mayor|menor, "resultado": cumple|no_cumple|no_verificado}),
 el estado se calcula con ellos. Un estado declarado distinto produce error.
 
 No inventa contenido: solo da formato a lo que recibe.
 """
+import datetime
 import json
 import sys
 
@@ -38,6 +42,8 @@ ESTADOS = {"PASS", "CONDITIONAL", "BLOCKED"}
 SEVERIDADES = {"critica", "mayor", "menor"}
 RESULTADOS = {"cumple", "no_cumple", "no_verificado"}
 COLOR_PRIMARIO = RGBColor(0x1F, 0x3A, 0x5F)
+IDENTIDAD = "ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S."
+TIPOS_BLOQUE = {"h1", "h2", "p", "lista", "numerada", "tabla", "aviso", "salto"}
 
 
 def estado_desde_controles(controles):
@@ -61,6 +67,45 @@ def estado_desde_controles(controles):
     return "PASS"
 
 
+def validar_especificacion(spec):
+    """Revisa la especificación completa antes de crear el documento.
+
+    Así un error de formato nunca deja un .docx a medio escribir.
+    """
+    if not isinstance(spec, dict):
+        raise ValueError("la especificación debe ser un objeto JSON")
+    fecha = spec.get("fecha_corte")
+    if fecha:
+        try:
+            datetime.date.fromisoformat(fecha)
+        except (TypeError, ValueError):
+            raise ValueError(f"fecha_corte debe tener el formato AAAA-MM-DD: {fecha}") from None
+    bloques = spec.get("bloques", [])
+    if not isinstance(bloques, list):
+        raise ValueError("bloques debe ser una lista")
+    for n, b in enumerate(bloques, start=1):
+        tipo = b.get("tipo", "p")
+        if tipo not in TIPOS_BLOQUE:
+            raise ValueError(f"bloque {n}: tipo no soportado: {tipo}")
+        if tipo in {"h1", "h2", "p", "aviso"} and not isinstance(b.get("texto"), str):
+            raise ValueError(f"bloque {n} ({tipo}): falta el campo texto")
+        if tipo in {"lista", "numerada"} and not isinstance(b.get("items"), list):
+            raise ValueError(f"bloque {n} ({tipo}): falta la lista items")
+        if tipo == "tabla":
+            enc = b.get("encabezados")
+            if not isinstance(enc, list) or not enc:
+                raise ValueError(f"bloque {n} (tabla): encabezados vacío o ausente")
+            filas = b.get("filas", [])
+            if not isinstance(filas, list):
+                raise ValueError(f"bloque {n} (tabla): filas debe ser una lista")
+            for i, fila in enumerate(filas, start=1):
+                if not isinstance(fila, list) or len(fila) != len(enc):
+                    raise ValueError(
+                        f"bloque {n} (tabla): la fila {i} tiene {len(fila) if isinstance(fila, list) else 0} "
+                        f"celdas y los encabezados son {len(enc)}"
+                    )
+
+
 def sombrear(celda, color_hex):
     props = celda._tc.get_or_add_tcPr()
     sombra = OxmlElement("w:shd")
@@ -74,7 +119,7 @@ def encabezado_y_pie(doc, spec):
     seccion = doc.sections[0]
     if spec.get("reservado"):
         p = seccion.header.paragraphs[0]
-        p.text = "ALIADO Consultoría y Gobernanza S.A.S. Reservado. No radicar ni entregar."
+        p.text = f"{IDENTIDAD} Reservado. No radicar ni entregar."
         p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         for r in p.runs:
             r.font.size = Pt(8)
@@ -154,7 +199,7 @@ def bloque(doc, b):
                     r.bold = True
                     r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
                     r.font.size = Pt(9)
-        for fila in b["filas"]:
+        for fila in b.get("filas", []):
             celdas = tabla.add_row().cells
             for i, texto in enumerate(fila):
                 celdas[i].text = str(texto)
@@ -211,6 +256,7 @@ def generar(spec, salida):
                 "a partir de los controles"
             )
         spec["estado"] = calculado
+    validar_especificacion(spec)
     doc = Document()
     estilo = doc.styles["Normal"]
     estilo.font.name = "Calibri"

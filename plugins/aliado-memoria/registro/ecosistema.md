@@ -80,4 +80,4 @@ Leyenda de la relación con la memoria:
 
 ## Inconsistencia detectada
 
-Varios skills nombran al despacho de forma distinta: ALIADO Consultoría y Gobernanza S.A.S., Bufete Cortés Cartagena y ABOGADOS ASOCIADOS J.A.C. Antes de integrar, el nombre institucional debe confirmarse y unificarse en todos los skills que lo usan.
+Varios skills del ecosistema nombran al despacho de forma distinta: Bufete Cortés Cartagena y ABOGADOS ASOCIADOS J.A.C. Desde la versión 0.7.1, este plugin usa exclusivamente la identidad institucional ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. en sus skills, en el manifiesto y en el encabezado de los informes Word. Los skills externos al plugin no se modificaron; cuando se integren, deben adoptar esa misma denominación.
