@@ -1,0 +1,42 @@
+{
+  "titulo": "Memorando de decisión",
+  "subtitulo": "Ejemplo sintético generado por aliado-expediente. Sin datos reales.",
+  "codigo_asunto": "ASU-000",
+  "fecha_corte": "2026-01-01",
+  "estado": "CONDITIONAL",
+  "reservado": true,
+  "responsable": "Abogado del asunto (pendiente de asignar)",
+  "bloques": [
+    {"tipo": "h1", "texto": "1. Conclusión"},
+    {"tipo": "p", "texto": "Se recomienda la alternativa A, condicionada a confirmar el hecho 2 antes de la audiencia. Si el hecho 2 no se confirma, la recomendación cambia a la alternativa B."},
+    {"tipo": "aviso", "texto": "Decisión que depende de un hecho informado. No es firme hasta que el hecho 2 tenga prueba documental."},
+    {"tipo": "h1", "texto": "2. Hechos por grupo"},
+    {"tipo": "tabla", "encabezados": ["Hecho", "Grupo", "Medio", "Nivel"],
+     "filas": [
+       ["Contrato firmado el 2 de marzo", "Acreditado", "Documento anexo 1", "B"],
+       ["Pago parcial del 15 de abril", "Informado", "Sin soporte aún", "D"],
+       ["Notificación recibida por la contraparte", "Controvertido", "Constancia pendiente", "D"]
+     ]},
+    {"tipo": "h1", "texto": "3. Alternativas"},
+    {"tipo": "tabla", "encabezados": ["Alternativa", "Costo", "Plazo", "Riesgo probatorio", "Riesgo reputacional"],
+     "filas": [
+       ["A. Negociar con soporte del pago", "Bajo", "Corto", "Medio", "Bajo"],
+       ["B. Litigar el cobro", "Alto", "Largo", "Alto", "Medio"]
+     ]},
+    {"tipo": "h1", "texto": "4. Pendientes que cambian la conclusión"},
+    {"tipo": "tabla", "encabezados": ["Pendiente", "Responsable", "Fecha límite", "Efecto si no se resuelve"],
+     "filas": [
+       ["Soporte del pago parcial", "Abogado del asunto", "Por definir", "La alternativa A queda sin base"],
+       ["Constancia de notificación", "Asistente del asunto", "Por definir", "Riesgo de nulidad no evaluado"]
+     ]},
+    {"tipo": "h1", "texto": "5. Control de validación"},
+    {"tipo": "lista", "items": [
+      "Comprobaciones críticas: sin fallas.",
+      "Comprobaciones mayores: una falla, el responsable de los pendientes no estaba asignado (corregido en esta versión).",
+      "Citas normativas: ninguna verificada en fuente oficial en esta versión. Nivel B como máximo."
+    ]},
+    {"tipo": "salto"},
+    {"tipo": "h1", "texto": "6. Fuentes y límites"},
+    {"tipo": "p", "texto": "Documento de trabajo. No sustituye la revisión del abogado responsable. Ninguna decisión se ejecuta, radica ni envía sin su aprobación."}
+  ]
+}

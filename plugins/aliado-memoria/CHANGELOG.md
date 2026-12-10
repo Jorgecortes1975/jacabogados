@@ -15,6 +15,17 @@ Registra fecha, cambio, motivo, aprobación y versión anterior para poder rever
 - Aprobación: no registrada en esta versión.
 - Estado de prueba: sin probar.
 
+## 0.7: 2026-12-10
+- Cambio: nuevo skill aliado-expediente, que consolida un expediente completo: inventario, hechos por grupo y nivel, contradicciones, vacíos, alternativas, validación y memorando de decisión.
+- Cambio: nuevo generador scripts/generar_docx.py, que produce un Word con encabezado reservado, estado de validación en el pie y tablas. Probado con ejemplos/ejemplo-sintetico.json.
+- Cambio: nuevo comando /aliado-decidir (codigo, pregunta, fuente).
+- Cambio: el procedimiento de aliado-expediente funciona sin las skills del ecosistema. Si están, se usan; si no, el informe dice qué no se usó.
+- Motivo: la versión 0.6 solo tenía instrucciones y no producía un entregable.
+- Versión anterior: 0.6.0.
+- Límites: no se probó con un expediente real. Los informes se guardan fuera del repositorio.
+- Aprobación: pendiente del abogado responsable.
+- Estado de prueba: el generador, sin probar con expediente real. El procedimiento, sin probar.
+
 ## 0.6: 2026-12-10
 - Cambio: aliado-indice registra las fuentes de expedientes: Google Drive (conector disponible), OneDrive (sin conector en esta sesión) y carpetas subidas por el abogado, una por asunto.
 - Motivo: el abogado confirmó dónde viven los expedientes.

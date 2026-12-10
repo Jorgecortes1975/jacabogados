@@ -44,6 +44,7 @@ Cada skill busca primero la skill existente del ecosistema y añade la capa de A
 | /aliado-redactar | tipo, codigo | Redacta un concepto, memorando, informe o nota |
 | /aliado-validar | texto | Valida un texto con el estado PASS, CONDITIONAL o BLOCKED |
 | /aliado-generar-contenido | canal, tema | Genera una pieza de contenido público |
+| /aliado-decidir | codigo, pregunta, fuente | Consolida el expediente y genera un memorando de decisión en Word |
 
 ## Flujo recomendado
 
@@ -51,6 +52,14 @@ Cada skill busca primero la skill existente del ecosistema y añade la capa de A
 2. Argumentar la tesis principal y sus subsidiarias.
 3. Redactar el texto con la firmeza de su nivel de certeza.
 4. Validar. Solo una salida con estado PASS pasa a revisión del abogado responsable.
+
+## Generación de Word
+
+scripts/generar_docx.py recibe una especificación JSON y produce el .docx. Ejemplo sintético: ejemplos/ejemplo-sintetico.json. Requiere python-docx.
+
+```
+python3 scripts/generar_docx.py ejemplos/ejemplo-sintetico.json salida.docx
+```
 
 ## Archivos de integración
 
@@ -69,4 +78,4 @@ Cada skill busca primero la skill existente del ecosistema y añade la capa de A
 
 ## Estado
 
-Versión 0.5.0. Todos los skills están sin probar con un caso real. Pendiente el almacén de memorias, el nombre institucional unificado y la conexión con el expediente.
+Versión 0.7.0. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Pendiente el almacén de memorias, el nombre institucional unificado y la conexión con el expediente.
