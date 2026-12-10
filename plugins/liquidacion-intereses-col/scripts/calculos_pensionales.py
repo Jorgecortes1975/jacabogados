@@ -145,3 +145,121 @@ def indemnizacion_sustitutiva(ibl_semanal, cotizaciones, edad_cumplida, declara_
         "declara_imposibilidad": bool(declara_imposibilidad),
         "condiciones_cumplidas": bool(edad_cumplida) and bool(declara_imposibilidad),
     }
+
+
+# ---------------------------------------------------------------- PEN07 (corrige riesgos 1 a 3 de P6)
+FECHA_INICIO_SERIE_PORCENTAJES = date(1967, 1, 1)   # dato de la serie de P6, no regla normativa
+
+
+def fecha_estricta(anio, mes, dia):
+    """Fecha a partir de año, mes y día numéricos, sin desbordes ni texto.
+
+    Corrige los riesgos 1 y 2 de la auditoría de P6: la plantilla original armaba la fecha como
+    texto y la pasaba a DAYS() dentro de IFERROR, de modo que un error se volvía 0 días sin aviso,
+    y un mes escrito "6" en lugar de "06" podía casar con otro mes. Aquí cada componente debe ser
+    un entero (no texto, no booleano), el mes debe estar entre 1 y 12 y el día debe existir en
+    ese mes. Equivale en Excel a DATE(a; m; d) con la comprobación de que YEAR, MONTH y DAY del
+    resultado devuelven los mismos valores.
+    """
+    for nombre, v in (("año", anio), ("mes", mes), ("día", dia)):
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise ValueError(f"El {nombre} debe ser un número entero, no {v!r}")
+    if not 1 <= mes <= 12:
+        raise ValueError(f"Mes fuera de rango: {mes}")
+    if not 1900 <= anio <= 2100:
+        raise ValueError(f"Año fuera de rango: {anio}")
+    try:
+        return date(anio, mes, dia)
+    except ValueError as exc:
+        raise ValueError(f"Día inexistente: {anio}-{mes:02d}-{dia:02d}") from exc
+
+
+def indemnizacion_sustitutiva_periodos(periodos, fecha_reclamacion, indice, porcentajes):
+    """Indemnización sustitutiva por periodos, con la estructura de P6 y los riesgos 1 a 3 corregidos.
+
+    Fórmula (Decreto 1730 de 2001, art. 3, Gestor Normativo norma.php?i=6186): I = SBC × SC × PPC.
+    SC: semanas cotizadas; semana = 7 días calendario (Ley 797 de 2003, art. 9, ítem 22 de
+    casos/fuentes_verificadas.md). PPC: promedio ponderado de los porcentajes sobre los cuales
+    cotizó el afiliado. SBC semanal = salario indexado promedio ponderado por semanas / 30 × 7
+    (estructura leída en P6).
+
+    periodos: lista de tuplas (año_i, mes_i, día_i, año_f, mes_f, día_f, salario) o con un octavo
+      elemento: motivo de exclusión (texto no vacío para excluir el periodo de forma expresa).
+    fecha_reclamacion: date; su mes da el índice final.
+    indice: {(año, mes): índice}. porcentajes: {(año, mes): porcentaje en puntos (16 = 16 %)}.
+
+    Riesgo 3 (periodos sin porcentaje, p. ej. anteriores a 1967): el art. 3 define SC y PPC sobre
+    las semanas efectivamente cotizadas y el art. 2 exige contar la totalidad de semanas
+    cotizadas, aun las anteriores a la Ley 100. Por eso un periodo sin porcentaje no se cuenta con
+    0 % (diluiría el PPC) ni se descarta en silencio: el cálculo queda BLOQUEADO hasta que el
+    abogado cargue el porcentaje certificado o excluya el periodo con motivo escrito.
+    El porcentaje debe existir para el mes inicial y el mes final del periodo; se aplica el del
+    mes final (convención de P6). Convención de indexación con el mes final: PENDIENTE (riesgo 4).
+    """
+    errores, filas, excluidos = [], [], []
+    idx_final = indice.get((fecha_reclamacion.year, fecha_reclamacion.month))
+    if idx_final is None:
+        errores.append(f"Sin índice para el mes de reclamación {fecha_reclamacion:%Y-%m}")
+    if not periodos:
+        errores.append("Se requiere al menos un periodo")
+    for n, p in enumerate(periodos, start=1):
+        motivo = p[7] if len(p) > 7 else None
+        try:
+            ini = fecha_estricta(*p[0:3])
+            fin = fecha_estricta(*p[3:6])
+        except ValueError as exc:
+            errores.append(f"Periodo {n}: {exc}")
+            continue
+        if motivo is not None:
+            if not str(motivo).strip():
+                errores.append(f"Periodo {n}: exclusión sin motivo")
+            else:
+                excluidos.append((n, ini, fin, str(motivo).strip()))
+            continue
+        if fin < ini:
+            errores.append(f"Periodo {n}: fin {fin} anterior al inicio {ini}")
+            continue
+        if fin > fecha_reclamacion:
+            errores.append(f"Periodo {n}: fin {fin} posterior a la fecha de reclamación")
+            continue
+        salario = Decimal(str(p[6]))
+        if salario <= 0:
+            errores.append(f"Periodo {n}: salario no positivo")
+            continue
+        pct_ini = porcentajes.get((ini.year, ini.month))
+        pct = porcentajes.get((fin.year, fin.month))
+        if pct_ini is None or pct is None:
+            mes = f"{ini:%Y-%m}" if pct_ini is None else f"{fin:%Y-%m}"
+            nota = " (anterior a la serie de 1967)" if ini < FECHA_INICIO_SERIE_PORCENTAJES else ""
+            errores.append(f"Periodo {n}: sin porcentaje de cotización para {mes}{nota}")
+            continue
+        pct = Decimal(str(pct))
+        if not 0 < pct <= 100:
+            errores.append(f"Periodo {n}: porcentaje fuera de rango ({pct})")
+            continue
+        idx_ini = indice.get((fin.year, fin.month))
+        if idx_ini is None:
+            errores.append(f"Periodo {n}: sin índice para {fin:%Y-%m}")
+            continue
+        dias = (fin - ini).days + 1
+        semanas = Decimal(dias) / 7
+        indexado = salario * Decimal(str(idx_final)) / Decimal(str(idx_ini)) if idx_final else None
+        filas.append({"periodo": n, "inicio": ini, "fin": fin, "dias": dias, "semanas": semanas,
+                      "porcentaje": pct, "salario_indexado": indexado})
+    if not filas and not errores:
+        errores.append("Ningún periodo queda para liquidar")
+    if errores:
+        return {"estado": "BLOQUEADO", "errores": errores, "filas": filas, "excluidos": excluidos}
+    sc = sum(f["semanas"] for f in filas)
+    salario_prom = sum(f["semanas"] * f["salario_indexado"] for f in filas) / sc
+    sbc = salario_prom / 30 * 7
+    ppc = sum(f["semanas"] * f["porcentaje"] for f in filas) / sc
+    valor = sbc * sc * ppc / 100
+    return {
+        "estado": "OK", "errores": [], "filas": filas, "excluidos": excluidos,
+        "dias_total": sum(f["dias"] for f in filas),
+        "semanas_total": _m(sc, "0.0001"),
+        "sbc_semanal": _m(sbc),
+        "ppc_pct": _m(ppc, "0.0001"),
+        "valor_indemnizacion": _m(valor),
+    }
