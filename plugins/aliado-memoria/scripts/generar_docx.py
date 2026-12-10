@@ -18,6 +18,10 @@ Formato de la especificación (ver ejemplos/ejemplo-sintetico.json):
     {"tipo": "salto"}
   ]
 }
+Si la especificación incluye "controles" (lista de {"id", "descripcion",
+"severidad": critica|mayor|menor, "resultado": cumple|no_cumple|no_verificado}),
+el estado se calcula con ellos. Un estado declarado distinto produce error.
+
 No inventa contenido: solo da formato a lo que recibe.
 """
 import json
@@ -31,7 +35,30 @@ from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
 ESTADOS = {"PASS", "CONDITIONAL", "BLOCKED"}
+SEVERIDADES = {"critica", "mayor", "menor"}
+RESULTADOS = {"cumple", "no_cumple", "no_verificado"}
 COLOR_PRIMARIO = RGBColor(0x1F, 0x3A, 0x5F)
+
+
+def estado_desde_controles(controles):
+    """Calcula el estado a partir de los controles de validación.
+
+    Regla (aliado-validacion): cualquier control crítico que no cumpla o no
+    esté verificado deja el informe en BLOCKED. Un control mayor que no cumpla
+    deja CONDITIONAL. Los controles menores no cambian el estado.
+    """
+    if not controles:
+        raise ValueError("controles vacío: sin controles no hay base para calcular el estado")
+    for c in controles:
+        if c.get("severidad") not in SEVERIDADES:
+            raise ValueError(f"severidad inválida en el control {c.get('id')}: {c.get('severidad')}")
+        if c.get("resultado") not in RESULTADOS:
+            raise ValueError(f"resultado inválido en el control {c.get('id')}: {c.get('resultado')}")
+    if any(c["resultado"] != "cumple" for c in controles if c["severidad"] == "critica"):
+        return "BLOCKED"
+    if any(c["resultado"] != "cumple" for c in controles if c["severidad"] == "mayor"):
+        return "CONDITIONAL"
+    return "PASS"
 
 
 def sombrear(celda, color_hex):
@@ -148,9 +175,42 @@ def bloque(doc, b):
         raise ValueError(f"Tipo de bloque no soportado: {tipo}")
 
 
+def tabla_controles(doc, controles):
+    doc.add_heading("Controles que determinan el estado", level=1)
+    tabla = doc.add_table(rows=1, cols=4)
+    tabla.style = "Table Grid"
+    for i, texto in enumerate(["Control", "Descripción", "Severidad", "Resultado"]):
+        celda = tabla.rows[0].cells[i]
+        celda.text = texto
+        sombrear(celda, "1F3A5F")
+        for p in celda.paragraphs:
+            for r in p.runs:
+                r.bold = True
+                r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                r.font.size = Pt(9)
+    for c in controles:
+        celdas = tabla.add_row().cells
+        valores = [c.get("id", ""), c.get("descripcion", ""), c["severidad"], c["resultado"]]
+        for i, texto in enumerate(valores):
+            celdas[i].text = str(texto)
+            for p in celdas[i].paragraphs:
+                for r in p.runs:
+                    r.font.size = Pt(9)
+    doc.add_paragraph()
+
+
 def generar(spec, salida):
     if spec.get("estado") and spec["estado"] not in ESTADOS:
         raise ValueError("estado debe ser PASS, CONDITIONAL o BLOCKED")
+    controles = spec.get("controles")
+    if controles is not None:
+        calculado = estado_desde_controles(controles)
+        if spec.get("estado") and spec["estado"] != calculado:
+            raise ValueError(
+                f"estado declarado {spec['estado']} no coincide con el calculado {calculado} "
+                "a partir de los controles"
+            )
+        spec["estado"] = calculado
     doc = Document()
     estilo = doc.styles["Normal"]
     estilo.font.name = "Calibri"
@@ -159,6 +219,8 @@ def generar(spec, salida):
     portada(doc, spec)
     for b in spec.get("bloques", []):
         bloque(doc, b)
+    if controles is not None:
+        tabla_controles(doc, controles)
     doc.save(salida)
 
 
