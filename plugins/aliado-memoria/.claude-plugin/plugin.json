@@ -1,0 +1,9 @@
+{
+  "name": "aliado-memoria",
+  "version": "0.3.0",
+  "description": "Memoria y organización de ALIADO Consultoría y Gobernanza S.A.S.: tres memorias (DESPACHO, CLIENTE, ASUNTO), índice por asunto y protocolo de confianza para las salidas de estudio, análisis, investigación, extracción, revisión y contenido.",
+  "author": {
+    "name": "ALIADO Consultoría y Gobernanza S.A.S."
+  },
+  "keywords": ["memoria", "despacho", "expediente", "confianza", "revisión", "contenido", "ALIADO"]
+}

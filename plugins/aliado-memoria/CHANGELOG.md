@@ -14,3 +14,11 @@ Registra fecha, cambio, motivo, aprobación y versión anterior para poder rever
 - Versión anterior: ninguna.
 - Aprobación: no registrada en esta versión.
 - Estado de prueba: sin probar.
+
+## 0.3: 2026-12-10
+- Cambio: el skill pasa a ser el plugin aliado-memoria, con tres skills: aliado-memoria, aliado-indice y aliado-confianza. Se agregan registro del ecosistema y bloque de contexto para los skills vecinos. Se retira la copia en .claude/skills/.
+- Motivo: integrar la memoria con estudio, análisis, investigación, extracción, revisión y contenido, con trazabilidad y niveles de certeza.
+- Versión anterior: 0.2 (skill suelto en .claude/skills/aliado-memoria).
+- Aprobación: aprobado por el abogado responsable en la sesión del 10 de diciembre de 2026.
+- Pendiente: los skills de claude.ai y de plugins sincronizados no están en este repositorio. El bloque de contexto debe pegarse a mano en cada uno.
+- Estado de prueba: sin probar.

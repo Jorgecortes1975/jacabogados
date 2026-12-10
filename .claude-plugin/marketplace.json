@@ -9,6 +9,11 @@
       "name": "jac-legal-os",
       "source": "./",
       "description": "Agente jurídico JAC: verificación de citas y normas, control Gauntlet de escritos e inventario documental para derecho colombiano."
+    },
+    {
+      "name": "aliado-memoria",
+      "source": "./plugins/aliado-memoria",
+      "description": "Memoria y organización de ALIADO: memorias DESPACHO, CLIENTE y ASUNTO, índice por asunto y protocolo de confianza para estudio, análisis, investigación, extracción, revisión y contenido."
     }
   ]
 }
