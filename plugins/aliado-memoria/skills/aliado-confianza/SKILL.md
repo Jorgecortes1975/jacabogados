@@ -1,6 +1,6 @@
 ---
 name: aliado-confianza
-description: Aplica el protocolo de confianza de ALIADO a cualquier salida de estudio, análisis, investigación, extracción, revisión o contenido, y entrega la salida con nivel de certeza por afirmación, fuentes trazables y una estructura de decisión tipo sentencia. Úsalo cuando el abogado pida un dictamen, un concepto, un análisis que vaya a decidir algo, una revisión final, o un contenido que afirme hechos o normas. No usar cuando: la salida sea solo un borrador de trabajo interno sin afirmaciones (no requiere protocolo), se pida la verificación de una cita concreta (control-calidad-citas-col), o se pida la revisión de un escrito antes de radicar (auditoria-pre-radicacion-col). No sustituye la revisión del abogado responsable.
+description: "Aplica el protocolo de confianza de ALIADO a cualquier salida de estudio, análisis, investigación, extracción, revisión o contenido, y entrega la salida con nivel de certeza por afirmación, fuentes trazables y una estructura de decisión tipo sentencia. Úsalo cuando el abogado pida un dictamen, un concepto, un análisis que vaya a decidir algo, una revisión final, o un contenido que afirme hechos o normas. No usar cuando: la salida sea solo un borrador de trabajo interno sin afirmaciones (no requiere protocolo), se pida la verificación de una cita concreta (control-calidad-citas-col), o se pida la revisión de un escrito antes de radicar (auditoria-pre-radicacion-col). No sustituye la revisión del abogado responsable."
 ---
 
 # Aliado Confianza

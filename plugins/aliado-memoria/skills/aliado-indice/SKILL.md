@@ -1,6 +1,6 @@
 ---
 name: aliado-indice
-description: Ubica y organiza los documentos, notas, decisiones y entregables de un asunto o de un contenido del despacho, y devuelve un mapa con su ruta, fecha y estado. Úsalo cuando el abogado pida dónde está un documento de un caso, qué hay en el expediente, qué versiones existen de un escrito o de un contenido, qué decisiones y entregables tiene un asunto, o un inventario de lo producido sobre un tema dentro de un mismo asunto. No usar cuando: se busque contenido jurisprudencial o normativo en fuentes oficiales (investigacion-juridica-col, jurisprudencia-csj), se extraiga o normalice el contenido de un documento (analisis-documental-col, normalizador-datos-col), o se pidan plazos (plazos-vencimientos-col).
+description: "Ubica y organiza los documentos, notas, decisiones y entregables de un asunto o de un contenido del despacho, y devuelve un mapa con su ruta, fecha y estado. Úsalo cuando el abogado pida dónde está un documento de un caso, qué hay en el expediente, qué versiones existen de un escrito o de un contenido, qué decisiones y entregables tiene un asunto, o un inventario de lo producido sobre un tema dentro de un mismo asunto. No usar cuando: se busque contenido jurisprudencial o normativo en fuentes oficiales (investigacion-juridica-col, jurisprudencia-csj), se extraiga o normalice el contenido de un documento (analisis-documental-col, normalizador-datos-col), o se pidan plazos (plazos-vencimientos-col)."
 ---
 
 # Aliado Índice
