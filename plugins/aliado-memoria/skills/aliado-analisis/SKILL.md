@@ -1,48 +1,34 @@
 ---
 name: aliado-analisis
-description: "Analiza un asunto con método IRAC, CREAC o CRAC según su naturaleza: detecta cuestiones jurídicas, separa hechos acreditados de informados, construye la regla aplicable, aplica hecho por hecho y produce una matriz de decisión con riesgos. Úsalo cuando el abogado pida analizar un caso, evaluar una situación, decidir entre alternativas o identificar riesgos antes de actuar. No usar cuando: la tarea sea solo buscar fuentes (aliado-investigacion), argumentar una tesis ya fijada (aliado-argumentacion), o validar un texto terminado (aliado-validacion)."
+description: "Enruta el análisis de un asunto a la skill existente del ecosistema y añade la capa de ALIADO: lectura de la memoria del asunto, grupos de hechos y niveles de certeza. Úsalo cuando el abogado pida analizar un caso o evaluar alternativas. No usar cuando: la tarea sea buscar fuentes (aliado-investigacion), argumentar una tesis ya fijada (aliado-argumentacion) o validar un texto terminado (aliado-validacion)."
 ---
 
 # Aliado Análisis
 
-Versión 0.4. Estado de prueba: sin probar.
+Versión 0.5. Estado de prueba: sin probar.
 
-## Método
+## Regla de integración
 
-Elegir la metodología según la naturaleza de la cuestión:
-1. IRAC (Issue, Rule, Application, Conclusion): cuestión concreta con una regla clara.
-2. CREAC (Conclusión, Regla, Explicación, Aplicación, Conclusión): cuando el lector necesita la decisión antes del razonamiento.
-3. CRAC (Conclusión, Regla, Aplicación, Conclusión): asuntos de trámite y de decisión rápida.
+Antes de analizar, buscar lo existente. No crear un método nuevo si una skill del ecosistema ya lo cubre.
 
-## Pasos
-
-1. Identificar el código del asunto y leer la memoria del asunto con aliado-memoria.
-2. Delimitar las cuestiones. Una cuestión por línea, en forma de pregunta.
-3. Clasificar los hechos en tres grupos: acreditados (con prueba), informados (sin prueba aún), controvertidos (la contraparte los niega).
-4. Para cada cuestión, fijar la regla aplicable. La regla se verifica con aliado-investigacion antes de citarla. Si no está verificada, queda como nivel D.
-5. Aplicar hecho por hecho. Cada aplicación indica qué hecho acreditado la sostiene.
-6. Construir la matriz de decisión: alternativas, costo, probabilidad cualitativa, plazo, riesgo reputacional y riesgo probatorio.
-7. Señalar qué información cambiaría la conclusión. Esa es la lista de pendientes de mayor valor.
-8. Entregar la conclusión en una frase, seguida del análisis, y terminar con aliado-validacion.
+1. Skill principal: subsuncion-juridica-col para el silogismo y la aplicación de la regla a los hechos. concepto-juridico si la salida es un concepto. lexa-lab:lexa-router si la materia no está clara.
+2. Capa ALIADO, propia de este plugin:
+   a. Leer la memoria del asunto con aliado-memoria, por su código.
+   b. Separar los hechos en acreditados, informados y controvertidos antes de aplicar la regla.
+   c. Asignar a cada conclusión su nivel A a D, según aliado-confianza.
+   d. Listar los pendientes que cambiarían la conclusión.
+3. Cierre: aliado-validacion.
 
 ## Reglas
 
-1. Separar siempre obligación legal, recomendación estratégica y criterio discutible.
-2. No estimar probabilidades numéricas sin base documental. Usar niveles: alta, media, baja, con su motivo.
-3. Un hecho informado no sostiene una conclusión firme. Si el análisis depende de él, la conclusión queda condicionada.
-4. No calcular plazos. Remitir a plazos-vencimientos-col y mostrar solo el método si se pide.
-5. El análisis de dos clientes no se mezcla. Cada análisis lleva un solo código.
-
-## Ejemplo
-
-Bueno: "Cuestión 1: ¿procede la excepción de pago? Regla: pendiente de verificación (nivel D). Hecho acreditado: recibo de consignación, fecha verificable (nivel B). Conclusión condicionada a la verificación de la regla."
-
-Malo: "La excepción prospera porque es evidente." Sin regla, sin hecho, sin nivel.
+1. No calcular plazos. Remitir a plazos-vencimientos-col.
+2. No estimar probabilidades numéricas sin base documental. Usar alta, media o baja, con su motivo.
+3. Un hecho informado no sostiene una conclusión firme.
+4. El análisis de un cliente no se mezcla con el de otro.
 
 ## Control de salida
 
-1. Cada cuestión tiene regla, aplicación y conclusión.
+1. Cada cuestión tiene regla, aplicación y conclusión, con su nivel.
 2. Cada hecho indica su grupo.
-3. La matriz de decisión tiene al menos dos alternativas.
-4. Los pendientes que cambian la conclusión están listados.
-5. La salida termina con la validación de aliado-validacion.
+3. Hay al menos dos alternativas cuando hay decisión.
+4. Termina con aliado-validacion.

@@ -15,6 +15,14 @@ Registra fecha, cambio, motivo, aprobación y versión anterior para poder rever
 - Aprobación: no registrada en esta versión.
 - Estado de prueba: sin probar.
 
+## 0.5: 2026-12-10
+- Cambio: las seis skills de método (aliado-analisis, aliado-investigacion, aliado-argumentacion, aliado-redaccion, aliado-validacion, aliado-contenido) dejan de tener método propio. Ahora buscan primero la skill existente del ecosistema y solo añaden la capa de ALIADO: memoria, niveles A a D y la compuerta PASS, CONDITIONAL o BLOCKED.
+- Motivo: búsqueda previa del ecosistema. Ya existían skills para análisis (subsuncion-juridica-col, concepto-juridico), investigación (investigacion-juridica-col, jurisprudencia-csj), argumentación (lexa-lab-argumentation-chamber, croma-steelman, croma-pre-mortem), redacción (estandar-bufete-cortes-cartagena, redactor-juridico-col), validación (cotejo-juridico-col, control-adversarial-jac-col, auditoria-pre-radicacion-col) y contenido (aliado-linkedin-contenido, estrategia-contenido, dream100). Duplicarlas creaba dos fuentes de verdad.
+- Versión anterior: 0.4.0 (método propio, sin integración).
+- Aprobación: pendiente del abogado responsable.
+- Límite: las skills del ecosistema viven fuera de este repositorio. Sus nombres se tomaron de la lista de skills disponibles en la sesión, no de su cuerpo. Antes de usar cada enlace hay que leer su SKILL.md.
+- Estado de prueba: sin probar.
+
 ## 0.4: 2026-12-10
 - Cambio: se agregan seis skills de método (aliado-analisis, aliado-investigacion, aliado-argumentacion, aliado-redaccion, aliado-validacion, aliado-contenido) y seis comandos (/aliado-analizar, /aliado-investigar, /aliado-argumentar, /aliado-redactar, /aliado-validar, /aliado-generar-contenido).
 - Cambio: corrección del frontmatter de todos los skills. Las descripciones tenían dos puntos sin comillas y no eran YAML válido. Ahora van entre comillas. El contenido no cambió.

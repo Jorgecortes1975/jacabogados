@@ -12,6 +12,9 @@ Plugin de ALIADO Consultoría y Gobernanza S.A.S. Organiza la memoria del despac
 
 ## Skills de método
 
+Cada skill busca primero la skill existente del ecosistema y añade la capa de ALIADO (memoria, niveles A a D y compuerta de salida). No duplica métodos.
+
+
 | Skill | Para qué sirve |
 |---|---|
 | aliado-analisis | Análisis con IRAC, CREAC o CRAC, cuestiones, hechos por grupo y matriz de decisión |
@@ -56,4 +59,4 @@ Plugin de ALIADO Consultoría y Gobernanza S.A.S. Organiza la memoria del despac
 
 ## Estado
 
-Versión 0.4.0. Todos los skills están sin probar con un caso real. Pendiente el almacén de memorias, el nombre institucional unificado y la conexión con el expediente.
+Versión 0.5.0. Todos los skills están sin probar con un caso real. Pendiente el almacén de memorias, el nombre institucional unificado y la conexión con el expediente.
