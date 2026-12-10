@@ -5,7 +5,7 @@ description: "Ubica y organiza los documentos, notas, decisiones y entregables d
 
 # Aliado Índice
 
-Versión 0.3. Estado de prueba: sin probar.
+Versión 0.6. Estado de prueba: sin probar.
 
 ## Propósito
 
@@ -19,6 +19,16 @@ Responder dónde está cada cosa de un asunto y qué estado tiene. No lee el con
 4. Cada documento aparece con: código, tipo, fecha, versión, estado (borrador, revisado, radicado, entregado o archivado) y ruta.
 5. Si hay dos versiones de un mismo documento, se marca cuál es la vigente. Ninguna versión se borra.
 6. No inventa documentos. Si algo falta, lo dice.
+
+## Fuentes de expedientes
+
+Los expedientes del despacho están en tres lugares. Se consulta solo el que el abogado indique para el asunto.
+
+1. Google Drive: conector disponible en la sesión (búsqueda, metadatos y lectura de archivos). Se busca por la carpeta del código de asunto.
+2. OneDrive: no hay conector en esta sesión. Mientras no lo haya, el abogado indica la carpeta o sube una copia de su lista de archivos.
+3. Carpetas subidas por el abogado: se trabajan solo con las carpetas que el abogado entrega en la conversación o desde su computador, una por asunto.
+
+Cada asunto va en su propia carpeta. Nunca se indexan carpetas de dos asuntos en la misma tabla.
 
 ## Pasos
 
@@ -45,5 +55,6 @@ Malo: resumir el contenido de dos asuntos de clientes distintos en una sola tabl
 
 ## Pendientes de dato
 
-1. Ruta y estructura de carpetas del gestor de expedientes.
-2. Lista de documentos esperados por tipo de asunto.
+1. Estructura de carpetas por asunto en Google Drive, en OneDrive y en las carpetas subidas.
+2. Conector de OneDrive, si el despacho lo quiere automatizar.
+3. Lista de documentos esperados por tipo de asunto.

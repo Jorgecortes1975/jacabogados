@@ -15,6 +15,14 @@ Registra fecha, cambio, motivo, aprobación y versión anterior para poder rever
 - Aprobación: no registrada en esta versión.
 - Estado de prueba: sin probar.
 
+## 0.6: 2026-12-10
+- Cambio: aliado-indice registra las fuentes de expedientes: Google Drive (conector disponible), OneDrive (sin conector en esta sesión) y carpetas subidas por el abogado, una por asunto.
+- Motivo: el abogado confirmó dónde viven los expedientes.
+- Versión anterior: 0.5.0.
+- Aprobación: pendiente del abogado responsable.
+- Pendiente: estructura de carpetas por asunto, conector de OneDrive y lista de documentos esperados.
+- Estado de prueba: sin probar. No se ha leído ningún expediente real.
+
 ## 0.5: 2026-12-10
 - Cambio: las seis skills de método (aliado-analisis, aliado-investigacion, aliado-argumentacion, aliado-redaccion, aliado-validacion, aliado-contenido) dejan de tener método propio. Ahora buscan primero la skill existente del ecosistema y solo añaden la capa de ALIADO: memoria, niveles A a D y la compuerta PASS, CONDITIONAL o BLOCKED.
 - Motivo: búsqueda previa del ecosistema. Ya existían skills para análisis (subsuncion-juridica-col, concepto-juridico), investigación (investigacion-juridica-col, jurisprudencia-csj), argumentación (lexa-lab-argumentation-chamber, croma-steelman, croma-pre-mortem), redacción (estandar-bufete-cortes-cartagena, redactor-juridico-col), validación (cotejo-juridico-col, control-adversarial-jac-col, auditoria-pre-radicacion-col) y contenido (aliado-linkedin-contenido, estrategia-contenido, dream100). Duplicarlas creaba dos fuentes de verdad.
