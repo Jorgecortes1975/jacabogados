@@ -2,6 +2,16 @@
 
 Plugin de ALIADO Consultoría y Gobernanza S.A.S. Organiza la memoria del despacho, ubica documentos por asunto, aplica un protocolo de confianza a las salidas y ofrece un método avanzado para analizar, investigar, argumentar, redactar, validar y producir contenido de alto valor.
 
+## Instalación
+
+En Claude Code (2.1.275 o posterior):
+
+```
+/plugin install aliado-memoria --marketplace Jorgecortes1975/jacabogados
+```
+
+Verificación: `claude plugin validate plugins/aliado-memoria` debe terminar con "Validation passed".
+
 ## Skills de memoria y organización
 
 | Skill | Para qué sirve |
