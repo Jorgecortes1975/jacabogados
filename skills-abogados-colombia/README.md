@@ -20,6 +20,8 @@ Sentencias: ninguna de las citadas en el original quedó verificada. Ver el skil
 
 Recursos no verificados del original: el archivo recursos/fuentes-oficiales.md afirma que sus enlaces se verificaron en junio de 2026. No los comprobé uno por uno y no los incluyo como fuente sin confirmación.
 
+Integración al plugin jac-legal-os (diciembre de 2026): analisis-contratos y comunicaciones-clientes pasaron a la carpeta skills/ del plugin. Allí su regla de verificación remite al skill jac-verificar y ya no contiene estados de verificación fijados en una fecha. Cada uno lleva la licencia MIT original en LICENSE.txt. Los skills investigacion-juridica y redaccion-escritos quedan en esta carpeta como referencia, porque sus funciones se cruzan con jac-agente y jac-gauntlet.
+
 Uso: cada skill se pega como primer mensaje de la conversación o como instrucciones de un proyecto. Antes de usar cualquier resultado, verifique las normas en SUIN Juriscol y las sentencias en la relatoría oficial.
 
 Responsabilidad: los skills producen borradores de apoyo. La opinión y la firma son del abogado.

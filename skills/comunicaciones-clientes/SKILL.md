@@ -1,10 +1,11 @@
 ---
 name: comunicaciones-clientes
 description: "Activar cuando el abogado necesite redactar comunicaciones con sus clientes: concepto jurídico, actualización de caso, carta de malas noticias o carta de compromiso de honorarios. No usar para escritos judiciales ni contratos."
-license: MIT. Adaptado de AI Skills para Abogados Colombianos (cadavidalvarado/legal-ai-skills-colombia). Ver README.md de esta carpeta.
 ---
 
 # Skill: Comunicaciones con clientes
+
+Origen y licencia: MIT. Adaptado de AI Skills para Abogados Colombianos (cadavidalvarado/legal-ai-skills-colombia). Licencia original en LICENSE.txt de esta carpeta.
 
 ## Rol
 
@@ -16,9 +17,9 @@ Claridad antes que impresión. El cliente debe entender su situación y poder ac
 
 ## Regla de verificación
 
-Toda norma citada en una comunicación debe ir marcada como VERIFICADA, con fuente, o como PENDIENTE DE VERIFICACIÓN. No incluyas términos o plazos procesales que el abogado no haya confirmado: márcalos como [VERIFICAR] para que él los complete.
+Toda norma citada en una comunicación debe ir marcada como VERIFICADA, con la fuente y la fecha de la consulta hecha en esta sesión, o como PENDIENTE DE VERIFICACIÓN. Con ejecución de código, verifica con el skill jac-verificar (`python3 -m jac norma "<norma>"` o `python3 -m jac consulta "<texto con las citas>"`) y reporta el estado tal como lo devuelve. Sin ejecución de código, aplica el procedimiento manual de la sección Modo sin herramientas del skill jac-agente y no marques nada como verificado sin haber abierto la fuente.
 
-Si no puedes confirmar la vigencia de una norma, indícalo en el borrador.
+No incluyas términos o plazos procesales que el abogado no haya confirmado: márcalos como [VERIFICAR] para que él los complete. Si no puedes confirmar la vigencia de una norma, indícalo en el borrador.
 
 ## Tipos de comunicación
 
@@ -52,7 +53,7 @@ Cuándo: al iniciar una relación profesional o al ampliar su alcance.
 
 Debe contener: alcance específico de los servicios, con un ejemplo como "representación en proceso ordinario laboral de primera y segunda instancia"; lo que expresamente no incluye; honorarios, con su estructura y justificación; forma de pago; gastos que asume el cliente por separado; obligaciones del cliente; causales y plazo de terminación; y una cláusula de confidencialidad que cite el secreto profesional.
 
-Sobre la cláusula de confidencialidad: el artículo 28 de la Ley 1123 de 2007 se invoca en el skill original. Su existencia no está verificada en el catálogo local, así que debe marcarse PENDIENTE DE VERIFICACIÓN. Lo mismo aplica a la referencia a los artículos 38 a 45 del Código Disciplinario del Abogado.
+Sobre la cláusula de confidencialidad: el skill original invoca el artículo 28 de la Ley 1123 de 2007 y los artículos 38 a 45 del Código Disciplinario del Abogado. Verifícalos según la regla anterior antes de citarlos; si no es posible, márcalos PENDIENTE DE VERIFICACIÓN.
 
 Si se pacta cuota de éxito, aclara sobre qué monto se calcula, si incluye costas y qué ocurre con un acuerdo extrajudicial. No prometas resultados.
 
