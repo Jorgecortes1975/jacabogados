@@ -39,3 +39,13 @@ El módulo scripts/calculos_pensionales.py, con el SBC redondeado a centavos, da
 3. Sustituir DAYS con texto por DATE() y agregar validaciones de entrada.
 4. Agregar controles de edad y de declaración de imposibilidad.
 5. Verificar en fuente oficial las referencias de la hoja de notas antes de citarlas.
+
+## 5. Estado de corrección (11 de diciembre de 2026)
+
+Los hallazgos 1, 2 y 3 quedan corregidos en la versión institucional nueva ALIADO_PEN07_IndemnizacionSustitutiva v1.0 (biblioteca/plantillas), construida con scripts/construir_pen07_institucional.py y con referencia en scripts/indemnizacion_sustitutiva.py. La función indemnizacion_sustitutiva de scripts/calculos_pensionales.py se conserva sin cambios. Las pruebas de tests/test_pen07_indemnizacion_sustitutiva.py reproducen cada riesgo y su corrección.
+
+1. Hallazgo 1: días por resta de fechas reales; ERROR visible y resultado bloqueado ante texto, periodo invertido o cero días.
+2. Hallazgo 2: entrada por fechas con validación de datos y búsqueda exacta por mes; sin etiquetas AAAA-MM de texto.
+3. Hallazgo 3: periodos anteriores a 1967, o sin porcentaje verificado, bloquean el cálculo en lugar de diluir el promedio. La regla de fondo para esos periodos sigue PENDIENTE de definición normativa.
+4. Hallazgo 7: la plantilla nueva pide la edad cumplida y la declaración de imposibilidad (controles C11 y C12).
+Siguen abiertos los hallazgos 4, 5, 6 y 9 y los pendientes de la sección 4, numerales 1, 2 y 5.
