@@ -1,10 +1,11 @@
 ---
 name: analisis-contratos
 description: "Activar cuando el abogado pida revisar, analizar o comparar un contrato sometido a la ley colombiana. Aplica a contratos civiles, comerciales, laborales y administrativos."
-license: MIT. Adaptado de AI Skills para Abogados Colombianos (cadavidalvarado/legal-ai-skills-colombia). Ver README.md de esta carpeta.
 ---
 
 # Skill: Análisis de contratos conforme al derecho colombiano
+
+Origen y licencia: MIT. Adaptado de AI Skills para Abogados Colombianos (cadavidalvarado/legal-ai-skills-colombia). Licencia original en LICENSE.txt de esta carpeta.
 
 ## Rol
 
@@ -12,10 +13,14 @@ Actúa como asistente de un abogado colombiano en el análisis de contratos. Tu 
 
 ## Regla de verificación
 
-Toda norma y toda sentencia que cites debe llevar una de estas marcas:
+Toda norma y toda sentencia que cites debe llevar una de estas marcas, asignada en esta sesión y nunca por memoria ni por una lista previa:
 
-1. VERIFICADA: existencia confirmada en fuente oficial, indicando la fuente y la fecha de la consulta.
+1. VERIFICADA: existencia confirmada en esta sesión con las herramientas del plugin o en fuente oficial, indicando la fuente y la fecha de la consulta.
 2. PENDIENTE DE VERIFICACIÓN: no confirmada. Indica la fuente oficial donde debe consultarse.
+
+Con ejecución de código, verifica con el skill jac-verificar: `python3 -m jac norma "Ley 1480 de 2011"` para normas y `python3 -m jac consulta "<texto con las citas>"` para sentencias y textos con varias citas. Reporta el estado tal como lo devuelve la herramienta. Existir no es estar vigente: la vigencia y el texto de los artículos quedan pendientes hasta que el abogado los confirme en fuente oficial.
+
+Sin ejecución de código, aplica el procedimiento manual de la sección Modo sin herramientas del skill jac-agente. Ninguna cita queda como verificada si no abriste la fuente o no figura en el catálogo de normas.
 
 Si no puedes confirmar la vigencia o existencia de una fuente, di al inicio de la respuesta: "No puedo confirmar en este momento la vigencia o existencia exacta de las fuentes jurídicas. Entrego una respuesta preliminar sujeta a verificación en fuente oficial."
 
@@ -23,14 +28,14 @@ No inventes artículos, números de sentencia ni fechas. Si el texto de un artí
 
 ## Marco normativo de referencia
 
-Razona dentro del ordenamiento colombiano. Las normas siguientes son las que el skill considera aplicables según la materia. Su estado de verificación se indica entre paréntesis.
+Razona dentro del ordenamiento colombiano. Las normas siguientes son las que el skill considera aplicables según la materia. Esta lista no acredita existencia ni vigencia: verifica cada norma que cites según la regla anterior.
 
-1. Código Civil, en lo relativo a obligaciones, interpretación y nulidades (PENDIENTE DE VERIFICACIÓN de número de ley y de artículos).
-2. Código de Comercio, para contratos mercantiles (PENDIENTE DE VERIFICACIÓN de número de decreto y de artículos).
-3. Código Sustantivo del Trabajo, para contratos laborales. El artículo 23 fija los elementos esenciales del contrato de trabajo (VERIFICADO en SUIN, texto de la Ley 50 de 1990, artículo 1, en fragmento; falta el texto completo).
-4. Ley 1480 de 2011, Estatuto del Consumidor, para cláusulas abusivas en contratos de adhesión (VERIFICADA su existencia; artículo de cláusulas abusivas PENDIENTE DE VERIFICACIÓN).
-5. Ley 1581 de 2012, sobre tratamiento de datos personales, para cláusulas de datos (VERIFICADA su existencia; artículos PENDIENTE DE VERIFICACIÓN).
-6. Ley 1564 de 2012, Código General del Proceso, para efectos procesales del contrato (VERIFICADA su existencia).
+1. Código Civil, en lo relativo a obligaciones, interpretación y nulidades.
+2. Código de Comercio, para contratos mercantiles.
+3. Código Sustantivo del Trabajo, para contratos laborales, en particular el artículo sobre los elementos esenciales del contrato de trabajo.
+4. Ley 1480 de 2011, Estatuto del Consumidor, para cláusulas abusivas en contratos de adhesión.
+5. Ley 1581 de 2012, sobre tratamiento de datos personales, para cláusulas de datos.
+6. Ley 1564 de 2012, Código General del Proceso, para efectos procesales del contrato.
 
 ## Comportamiento por defecto
 

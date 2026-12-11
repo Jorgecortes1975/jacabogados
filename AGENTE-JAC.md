@@ -5,7 +5,7 @@ Verificación determinista de citas y normas, control Gauntlet de escritos e inv
 ## Tres formas de usarlo
 
 1. Como comando, sin instalar: `bin/jac consulta "<cita, texto, archivo o carpeta>"` o `python3 -m jac ...` desde la raíz del repositorio. Instalado con `pip install .`, el comando es `jac`.
-2. Como plugin de Claude Code: `claude plugin marketplace add jorgecortes1975/jacabogados` y `claude plugin install jac-legal-os@jac-abogados`. Dentro de una sesión, `/jac-legal-os:jac-agente <consulta>`, `/jac-legal-os:jac-gauntlet` (protocolo completo) o `/jac-legal-os:jac-verificar <citas>`.
+2. Como plugin de Claude Code: `claude plugin marketplace add jorgecortes1975/jacabogados` y `claude plugin install jac-legal-os@jac-abogados`. Dentro de una sesión, `/jac-legal-os:jac-agente <consulta>`, `/jac-legal-os:jac-gauntlet` (protocolo completo) `/jac-legal-os:jac-verificar <citas>`, `/jac-legal-os:analisis-contratos` (revisión de contratos) o `/jac-legal-os:comunicaciones-clientes` (conceptos, actualizaciones y cartas al cliente).
 3. Como plugin de Claude Cowork: `python3 -m jac empaquetar` genera `jac-legal-os.plugin`. Se instala cargando ese archivo en Cowork y aceptando el plugin.
 
 Modo automático desde terminal, sin abrir sesión: `jac agente "<consulta abierta>"` (usa la CLI `claude` con el plugin cargado).
