@@ -81,17 +81,6 @@ Un agente autónomo que consulta automáticamente jurisprudencia, leyes, normas,
 
 Las fuentes sin conector local figuran en la configuración como referencia; no se consultan automáticamente. Lo que no tiene conector queda **pendiente de verificación**, nunca "verificado".
 
---------|-----------|--------|
-| **Corte Constitucional** | Jurisprudencia, sentencias, auto-acordos | ✓ Activo |
-| **Consejo de Estado** | Jurisprudencia, sentencias, decisiones | ✓ Activo |
-| **Corte Suprema de Justicia** | Jurisprudencia, sentencias, providencias | ✓ Activo |
-| **Legal Data Hunter** | 38M+ documentos, 230+ jurisdicciones | ✓ Activo |
-| **Diario Oficial** | Decretos, resoluciones, normas, edictos | ✓ Activo |
-| **SUIN** | Leyes, decretos, resoluciones normativas | ✓ Activo |
-| **Congreso de la República** | Proyectos de ley, leyes, actos legislativos | ✓ Activo |
-| **Superintendencia de Sociedades** | Jurisprudencia, circulares, resoluciones | ✓ Activo |
-| **DIAN** | Normas tributarias, conceptos, resoluciones | ✓ Activo |
-
 ---
 
 ## 💻 Comandos de Consulta
@@ -276,6 +265,32 @@ python3 -m gauntlet_jac validar-escrito escrito.docx --radicado <radicado> [--pr
 python3 -m gauntlet_jac inventario ./expediente
 python3 -m normas_col consultar "Ley 1437 de 2011"   # existencia, nunca vigencia
 ```
+
+---
+
+## 🛠️ Mejora del arnés (una vuelta, con datos ficticios)
+
+Cuando el abogado pida "mejora el arnés con esta tarea" para una tarea documental recurrente, usa la skill `mejora-arnes` (`.claude/skills/mejora-arnes/SKILL.md`). Esa skill no cambia contenido jurídico, no usa datos de clientes y no escribe en el proyecto sin aprobación del abogado.
+
+---
+
+## 🧩 Skills de análisis del despacho: cuándo usarlas
+
+Usa `analisis-empresarial-col-v2` cuando se pida un diagnóstico empresarial, un informe para socios o un análisis de rentabilidad de un cliente o del despacho.
+
+Usa `matriz-estrategica-col-v2` cuando se pida comparar alternativas, un mapa de riesgos o una recomendación de decisión jurídica o empresarial.
+
+Usa `plan-90-dias-col-v2` cuando se pida convertir un diagnóstico o una estrategia en un plan de ejecución de 30, 60 y 90 días.
+
+Estas tres skills no inventan cifras y marcan como POR CONFIRMAR lo que no se conoce. Toda norma o jurisprudencia que mencionen debe pasar por la verificación del protocolo JAC-GAUNTLET-ELITE.
+
+## 🧩 Skills de Spec Kit: cuándo usarlas
+
+Usa `speckit-checklist` cuando se pida una lista de verificación personalizada para la funcionalidad en curso.
+
+Usa `speckit-converge` cuando se pida comparar el código con la especificación, el plan y las tareas, y agregar a `tasks.md` el trabajo pendiente.
+
+Usa `speckit-taskstoissues` cuando se pida convertir las tareas de la funcionalidad en issues de GitHub ordenados por dependencia.
 
 ---
 
