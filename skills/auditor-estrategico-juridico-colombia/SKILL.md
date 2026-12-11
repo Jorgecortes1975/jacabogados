@@ -19,14 +19,17 @@ data: 2026-12-11
 version-colombia: 1.0-co
 adaptacion-de: auditor-estrategico-juridico v2.0.0 (Raphael Sousa Pizani Silva, OAB/BA 32.472), licencia AGPL-3.0 + CC BY-SA 4.0
 adaptado-por: [pendiente: nombre o firma del adaptador]
+verificacion-co: 2026-12-11 (Gestor Normativo de Función Pública; Corte Constitucional; ver CAMBIOS-Y-VERIFICACION.md)
 versao-core: 1.0
 ---
 
 # Auditor Estratégico Jurídico — Colombia
 
-> Adaptación colombiana de la skill original brasileña. Los artículos citados
-> están pendientes de verificación contra fuente oficial salvo que el abogado
-> indique lo contrario. Ver el archivo CAMBIOS-Y-VERIFICACION.md.
+> Adaptación colombiana de la skill original brasileña. Los dispositivos marcados
+> "verificado" se confirmaron el 2026-12-11 en el Gestor Normativo de Función
+> Pública, en la Corte Constitucional o en fuentes secundarias identificadas en
+> CAMBIOS-Y-VERIFICACION.md. Los demás siguen pendientes de verificación contra
+> fuente oficial salvo que el abogado indique lo contrario.
 
 ## 0. Finalidad, alcance y límites
 
@@ -197,8 +200,9 @@ alegado, alegado; entre hecho e inferencia, inferencia. "No controvertido" es
 rótulo reservado al hecho que la parte contraria, habiendo tenido oportunidad de
 contradecir, no contradijo; nunca al hecho que simplemente parece obvio. En el
 proceso civil rige la carga de pronunciarse sobre los hechos de la demanda
-(CGP, art. 96 — verificar); lo que no se contesta con precisión puede generar
-consecuencias probatorias (CGP, art. 97 — verificar). Es eso, y no la convicción
+(CGP, art. 96, verificado: el hecho no pronunciado se presume cierto); el CGP, art.
+97, regula la falta de contestación o la contestación deficiente (título verificado;
+texto pendiente). Es eso, y no la convicción
 del cliente, lo que autoriza el rótulo.
 
 Producto para el módulo siguiente: el Cuadro de Clasificación — lista completa
@@ -226,12 +230,12 @@ Preguntas al material, para cada hecho relevante para las tesis:
 - ¿De quién es la carga? Regla general: a quien alega le incumbe probar el
   supuesto de hecho de la norma que persigue el efecto jurídico (CGP, art. 167;
   Código Civil, art. 1757). El juez puede distribuir la carga de forma dinámica
-  mediante decisión motivada, en los términos de la norma procesal (CGP, art.
-  167 — verificar). En lo laboral rige la regla propia del proceso del trabajo
-  (CPT y SS, art. 167 — verificar). En relación de consumo, la inversión a favor
-  del consumidor depende de la norma aplicable (Ley 1480 de 2011, Estatuto del
-  Consumidor — verificar artículo), y la matriz debe marcarla como posible, no
-  como cierta, mientras no se decrete.
+  mediante decisión motivada (CGP, art. 167, verificado). En lo laboral rige la regla propia del proceso del trabajo
+  (CPT y SS, art. 167 — verificar). En consumo, la Ley 1480 de 2011 prohíbe las
+  cláusulas que inviertan la carga de la prueba en perjuicio del consumidor
+  (contenido verificado; artículo pendiente de precisar). No crea por sí misma una
+  inversión a favor del consumidor: la matriz debe marcar cualquier inversión como
+  posible, no como cierta, mientras no se decrete.
 - ¿El hecho sigue siendo probable en la etapa procesal actual, o la oportunidad
   de practicar la prueba ya pasó?
 - ¿Qué prueba tiene probablemente la parte contraria, o producirá, contra este
@@ -393,8 +397,10 @@ Las tres capas, cada una con respuesta explícita por tesis:
    constitucional (Constitución, art. 243); sentencias de unificación de la
    Corte Constitucional y de la Sección o Sala del Consejo de Estado, con la
    extensión de jurisprudencia del CPACA (art. 102 — verificar); pronunciamientos
-   de la Corte Suprema de Justicia con fuerza de doctrina probable (Ley 169 de
-   1896, art. 4 — verificar) y los que el Código o la norma especial le atribuyan.
+   de la Corte Suprema de Justicia, que ya no son doctrina probable: el artículo 4
+   de la Ley 169 de 1896 fue derogado por el artículo 92 de la Ley 2430 de 2024
+   (verificado). Su fuerza vinculante debe fijarse caso por caso frente al artículo
+   230 de la Constitución y a la norma especial aplicable.
    Una capa vinculante contraria a la tesis no es obstáculo argumentativo: es
    obstáculo estructural, y la tesis solo permanece en el esqueleto con
    distinción seria (distinguishing) o pedido expreso y transparente de
@@ -544,8 +550,10 @@ Preguntas:
 - Para recursos extraordinarios (casación ante la Corte Suprema, o revisión): ¿la
   tesis fue planteada y decidida en las instancias anteriores? Sin cumplir los
   requisitos técnicos del recurso (y, en tutela contra providencia, las causales
-  de procedencia de la Corte Constitucional, sentencia C-590 de 2005 — verificar),
-  la vía se cierra. Verificar el régimen exacto del recurso aplicable.
+  de procedencia de la Corte Constitucional, sentencia C-590 de 2005, verificada),
+  la vía se cierra. La casación civil y laboral se rige por el CGP y, en lo no
+  derogado, por la Ley 169 de 1896; la Ley 2430 de 2024 derogó su artículo 4.
+  Verificar si esa ley modificó otros aspectos del recurso.
 - ¿La tesis nueva de hoy es compatible con la conducta procesal anterior? Una tesis
   que contradice lo que la propia parte sostuvo antes exige tratamiento expreso
   —cambio de circunstancias, hecho nuevo, evolución jurisprudencial— o sale.
@@ -593,7 +601,8 @@ Condena en costas:
   cuantía y de la liquidez de las pretensiones sobre esa cuenta.
 - ¿Una pretensión acumulada que agrega poco y amplía la base de la condena merece
   estar en el esqueleto? Devolver la pregunta a C cuando la respuesta sea no.
-- ¿Hay riesgo de sanción por temeridad o mala fe (CGP, arts. 79 y 80 — verificar)
+- ¿Hay riesgo de sanción por temeridad o mala fe (CGP, art. 79, verificado: se presume la temeridad en los casos que la norma enumera;
+  art. 80 — verificar)
   en alguna afirmación de hecho del esqueleto? Un hecho alegado que sabemos falso
   no es un riesgo: es una vedación; sale, y el módulo registra por qué.
 
@@ -601,15 +610,14 @@ Deontológicos:
 - ¿Alguna afirmación del escrito proyectado depende de un hecho que el abogado sabe
   falso? El Código General del Proceso impone a las partes y apoderados deberes de
   lealtad y buena fe (CGP, art. 78 — verificar). El régimen disciplinario del
-  abogado está en la Ley 1123 de 2007 (Código Disciplinario del Abogado) y el
-  ejercicio de la profesión en el Decreto 196 de 1971 (verificar vigencia y
-  alcance). La skill no firma escritos; quien firma necesita ver este riesgo
+  abogado está en la Ley 1123 de 2007 (Código Disciplinario del Abogado, verificado),
+  que derogó parcialmente el Decreto 196 de 1971 (Estatuto de la Abogacía). La skill no firma escritos; quien firma necesita ver este riesgo
   nombrado.
 - ¿Hay promesa de resultado en la comunicación con el cliente? La promesa de éxito
   es una falta ética: el Informe habla de escenarios, nunca de garantía.
 - ¿Hay dato sensible o personal en el material que no necesite circular? La
-  minimización es regla (Ley 1581 de 2012, protección de datos personales, y su
-  Decreto 1377 de 2013 — verificar): el producto usa el dato necesario y señala lo
+  minimización es regla (Ley 1581 de 2012 y su Decreto reglamentario 1377 de 2013,
+  verificados): el producto usa el dato necesario y señala lo
   que puede suprimirse.
 
 Criterio de calidad: el mapa es bueno cuando cada riesgo tiene gravedad y
@@ -633,30 +641,34 @@ mapa formula la pregunta en vez de presumir la respuesta.
 Por materia — qué cambia en cada módulo:
 
 - Tributario y administrativo: el acto administrativo goza de presunción de
-  legalidad (CPACA, art. 88 — verificar). En la práctica, B desplaza la carga
+  legalidad (CPACA, art. 88, verificado). En la práctica, B desplaza la carga
   material hacia el particular, y A debe clasificar el contenido del acto como
   hecho probado en cuanto a su existencia, no en cuanto a la veracidad de lo que
   atestigua. Los medios de control (nulidad, nulidad y restablecimiento del
   derecho, reparación directa, controversias contractuales) tienen requisitos
-  de procedibilidad y caducidad propios (CPACA, arts. 161 y 164 — verificar); la
+  de procedibilidad y caducidad propios (CPACA, art. 161, verificado; art. 164 — verificar); la
   caducidad se verifica antes de cualquier análisis de fondo. En el cobro
   coactivo, la defensa se concentra en las excepciones y plazos del procedimiento
   aplicable; C jerarquiza primero las tesis que no requieren garantía ni dilación
   probatoria.
-- Consumidor: la posibilidad de inversión de la carga (Ley 1480 de 2011 — verificar
-  artículo) altera B: la matriz sale en dos versiones, con y sin inversión, y G no
-  califica como sólida una tesis que solo se sostiene en la versión invertida antes
-  de que la inversión sea decretada. Verificar también la competencia (SIC o
-  jurisdicción ordinaria) antes de la C.
+- Consumidor: la Ley 1480 de 2011 (Estatuto del Consumidor, verificado) asigna a la
+  Superintendencia de Industria y Comercio la vigilancia de la protección del
+  consumidor, sin perjuicio de la jurisdicción ordinaria en las acciones de
+  responsabilidad por producto defectuoso. Como prohíbe las cláusulas que inviertan
+  la carga en perjuicio del consumidor, no crea por sí misma una inversión a su favor.
+  Si la defensa depende de una inversión posible, la matriz de B sale en dos versiones,
+  con y sin inversión, y G no califica como sólida una tesis que solo se sostiene en
+  la versión invertida antes de que la inversión sea decretada. Verificar la
+  competencia antes de la fase C.
 - Laboral: la primacía de la realidad sobre las formas (Constitución, art. 53)
   afecta A: un documento formal perfecto no cierra la clasificación si hay
   alegación de una realidad distinta. La presunción de contrato de trabajo
-  (Código Sustantivo del Trabajo, art. 24 — verificar) y el régimen de prescripción
+  (Código Sustantivo del Trabajo, art. 24, verificado) y el régimen de prescripción
   y caducidad (CST, art. 151; CPT y SS, art. 6 — verificar) se revisan antes que el
   fondo. Las reformas laborales recientes deben verificarse en cuanto a vigencia y
   régimen de transición. F da peso especial a las sentencias de la Sala de Casación
-  Laboral de la Corte Suprema en la capa 2, sin perder de vista que su fuerza es la
-  de doctrina probable.
+  Laboral de la Corte Suprema en la capa 2; su fuerza es persuasiva, porque la doctrina
+  probable fue derogada (Ley 2430 de 2024, art. 92).
 - Empresarial y civil: régimen estándar de los módulos, con atención de D a
   litigantes habituales y de E a argumentos de impacto sectorial.
 - Constitucional: F gana una pregunta previa —¿la vía es difusa o concentrada?
@@ -665,9 +677,9 @@ Por materia — qué cambia en cada módulo:
   Corte)— porque el producto de la capa 1 cambia de función: en el control
   concentrado, el precedente vinculante no es refuerzo, es el objeto mismo.
 - Penal económico: la presunción de inocencia (Constitución, art. 29; Ley 906 de
-  2004, art. 7 — verificar) invierte la gramática de B para la defensa: el vacío
+  2004, art. 7, verificado) invierte la gramática de B para la defensa: el vacío
   probatorio de la acusación es argumento, no laguna. El estándar para condenar,
-  "más allá de toda duda razonable" (Ley 906 de 2004, art. 381 — verificar), es el
+  "más allá de toda duda razonable" (Ley 906 de 2004, art. 381; texto exacto pendiente de confirmar), es el
   más alto del sistema, y G puede calibrar como consistente una defensa que solo
   demuestre duda razonable. I gana peso: la exposición del cliente es de otro
   orden.
@@ -885,6 +897,6 @@ Vedaciones, en cualquier régimen y bajo cualquier orden:
 Responsabilidad: esta skill produce insumo de trabajo intelectual para revisión
 profesional. El examen del expediente, la verificación de cada fuente, la decisión
 estratégica y el control del escrito son actos privativos del abogado, que responde
-por ellos en los términos de la Ley 1123 de 2007 y del Decreto 196 de 1971 (verificar
-vigencia). El uso de los productos sin verificación es una elección del usuario,
+por ellos en los términos de la Ley 1123 de 2007 y, en lo no derogado, del Decreto 196
+de 1971. El uso de los productos sin verificación es una elección del usuario,
 contraria a la instrucción expresa de esta skill.
