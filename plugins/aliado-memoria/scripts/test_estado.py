@@ -96,8 +96,19 @@ class IntegracionConGenerador(BaseGenerador):
         generar(spec, self.salida)
         self.assertEqual(spec["estado"], "CONDITIONAL")
 
-    def test_sin_controles_se_conserva_el_comportamiento_anterior(self):
+    def test_sin_controles_se_acepta_conditional_declarado(self):
+        spec = self._spec(estado="CONDITIONAL")
+        generar(spec, self.salida)
+        self.assertEqual(spec["estado"], "CONDITIONAL")
+
+    def test_pass_sin_controles_es_error(self):
         spec = self._spec(estado="PASS")
+        with self.assertRaises(ValueError):
+            generar(spec, self.salida)
+        self.assertFalse(os.path.exists(self.salida))
+
+    def test_pass_con_controles_que_cumplen_se_acepta(self):
+        spec = self._spec(estado="PASS", controles=[ctl("C1", "critica", "cumple")])
         generar(spec, self.salida)
         self.assertEqual(spec["estado"], "PASS")
 
@@ -133,8 +144,26 @@ class ValidacionDeEspecificacion(BaseGenerador):
     def test_fecha_con_formato_invalido_es_error(self):
         self._falla(fecha_corte="10/12/2026")
 
+    def test_fecha_en_formato_compacto_es_error(self):
+        self._falla(fecha_corte="20260101")
+
+    def test_controles_que_no_son_lista_es_error(self):
+        self._falla(controles={"C1": "cumple"})
+
+    def test_control_que_no_es_objeto_es_error(self):
+        self._falla(controles=["C1"])
+
+    def test_bloque_que_no_es_objeto_es_error(self):
+        self._falla(bloques=["texto suelto"])
+
+    def test_item_que_no_es_texto_es_error(self):
+        self._falla(bloques=[{"tipo": "lista", "items": [5]}])
+
+    def test_encabezado_que_no_es_texto_es_error(self):
+        self._falla(bloques=[{"tipo": "tabla", "encabezados": [1, 2], "filas": [["a", "b"]]}])
+
     def test_encabezado_usa_la_identidad_institucional(self):
-        generar(self._spec(estado="PASS"), self.salida)
+        generar(self._spec(estado="CONDITIONAL"), self.salida)
         encabezado = Document(self.salida).sections[0].header.paragraphs[0].text
         self.assertTrue(encabezado.startswith(IDENTIDAD))
         self.assertEqual(IDENTIDAD, "ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S.")

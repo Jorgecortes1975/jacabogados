@@ -84,4 +84,4 @@ python3 scripts/test_estado.py
 
 ## Estado
 
-Versión 0.7.1. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Nombre institucional unificado en el plugin: ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Pendiente el almacén de memorias y la conexión con el expediente.
+Versión 0.7.2. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Nombre institucional unificado en el plugin: ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Pendiente el almacén de memorias y la conexión con el expediente.

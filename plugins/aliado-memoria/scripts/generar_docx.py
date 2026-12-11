@@ -24,11 +24,14 @@ tipos de bloque conocidos y filas de tabla con tantas celdas como encabezados.
 Si la especificación incluye "controles" (lista de {"id", "descripcion",
 "severidad": critica|mayor|menor, "resultado": cumple|no_cumple|no_verificado}),
 el estado se calcula con ellos. Un estado declarado distinto produce error.
+Sin controles, el estado declarado solo puede ser CONDITIONAL o BLOCKED:
+un PASS siempre debe estar respaldado por controles.
 
 No inventa contenido: solo da formato a lo que recibe.
 """
 import datetime
 import json
+import re
 import sys
 
 from docx import Document
@@ -44,6 +47,7 @@ RESULTADOS = {"cumple", "no_cumple", "no_verificado"}
 COLOR_PRIMARIO = RGBColor(0x1F, 0x3A, 0x5F)
 IDENTIDAD = "ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S."
 TIPOS_BLOQUE = {"h1", "h2", "p", "lista", "numerada", "tabla", "aviso", "salto"}
+FORMATO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def estado_desde_controles(controles):
@@ -53,9 +57,13 @@ def estado_desde_controles(controles):
     esté verificado deja el informe en BLOCKED. Un control mayor que no cumpla
     deja CONDITIONAL. Los controles menores no cambian el estado.
     """
+    if not isinstance(controles, list):
+        raise ValueError("controles debe ser una lista")
     if not controles:
         raise ValueError("controles vacío: sin controles no hay base para calcular el estado")
-    for c in controles:
+    for n, c in enumerate(controles, start=1):
+        if not isinstance(c, dict):
+            raise ValueError(f"control {n}: debe ser un objeto con id, descripcion, severidad y resultado")
         if c.get("severidad") not in SEVERIDADES:
             raise ValueError(f"severidad inválida en el control {c.get('id')}: {c.get('severidad')}")
         if c.get("resultado") not in RESULTADOS:
@@ -77,6 +85,8 @@ def validar_especificacion(spec):
     fecha = spec.get("fecha_corte")
     if fecha:
         try:
+            if not FORMATO_FECHA.fullmatch(fecha):
+                raise ValueError
             datetime.date.fromisoformat(fecha)
         except (TypeError, ValueError):
             raise ValueError(f"fecha_corte debe tener el formato AAAA-MM-DD: {fecha}") from None
@@ -84,17 +94,25 @@ def validar_especificacion(spec):
     if not isinstance(bloques, list):
         raise ValueError("bloques debe ser una lista")
     for n, b in enumerate(bloques, start=1):
+        if not isinstance(b, dict):
+            raise ValueError(f"bloque {n}: debe ser un objeto con el campo tipo")
         tipo = b.get("tipo", "p")
         if tipo not in TIPOS_BLOQUE:
             raise ValueError(f"bloque {n}: tipo no soportado: {tipo}")
         if tipo in {"h1", "h2", "p", "aviso"} and not isinstance(b.get("texto"), str):
             raise ValueError(f"bloque {n} ({tipo}): falta el campo texto")
-        if tipo in {"lista", "numerada"} and not isinstance(b.get("items"), list):
-            raise ValueError(f"bloque {n} ({tipo}): falta la lista items")
+        if tipo in {"lista", "numerada"}:
+            items = b.get("items")
+            if not isinstance(items, list):
+                raise ValueError(f"bloque {n} ({tipo}): falta la lista items")
+            if not all(isinstance(i, str) for i in items):
+                raise ValueError(f"bloque {n} ({tipo}): cada ítem debe ser texto")
         if tipo == "tabla":
             enc = b.get("encabezados")
             if not isinstance(enc, list) or not enc:
                 raise ValueError(f"bloque {n} (tabla): encabezados vacío o ausente")
+            if not all(isinstance(e, str) for e in enc):
+                raise ValueError(f"bloque {n} (tabla): cada encabezado debe ser texto")
             filas = b.get("filas", [])
             if not isinstance(filas, list):
                 raise ValueError(f"bloque {n} (tabla): filas debe ser una lista")
@@ -248,6 +266,10 @@ def generar(spec, salida):
     if spec.get("estado") and spec["estado"] not in ESTADOS:
         raise ValueError("estado debe ser PASS, CONDITIONAL o BLOCKED")
     controles = spec.get("controles")
+    if controles is None and spec.get("estado") == "PASS":
+        raise ValueError(
+            "un estado PASS exige controles que lo respalden; sin controles declare CONDITIONAL o BLOCKED"
+        )
     if controles is not None:
         calculado = estado_desde_controles(controles)
         if spec.get("estado") and spec["estado"] != calculado:

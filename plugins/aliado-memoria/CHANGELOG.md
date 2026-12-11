@@ -2,6 +2,15 @@
 
 Registra fecha, cambio, motivo, aprobación y versión anterior para poder revertir. No contiene datos de clientes.
 
+## 0.7.2: 2026-12-11
+- Cambio: scripts/generar_docx.py rechaza un estado PASS sin controles que lo respalden; sin controles solo se admiten CONDITIONAL o BLOCKED.
+- Cambio: la validación previa exige fecha_corte en formato AAAA-MM-DD estricto (antes aceptaba 20260101) y responde con un mensaje claro cuando controles no es una lista, un control o un bloque no es un objeto, o un ítem o encabezado no es texto.
+- Motivo: observaciones de la revisión del PR 58.
+- Pruebas: scripts/test_estado.py pasa de 21 a 29 pruebas, todas en verde.
+- Versión anterior: 0.7.1.
+- Aprobación: corrección autorizada por el abogado responsable el 11 de diciembre de 2026; revisión final pendiente.
+- Estado de prueba: generador probado con datos sintéticos; sin probar con expediente real.
+
 ## 0.7.1: 2026-12-10
 - Cambio: identidad institucional única, ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S., en el encabezado de los informes Word, el manifiesto del plugin y el README.
 - Cambio: scripts/generar_docx.py valida la especificación antes de escribir: formato de fecha_corte, tipos de bloque, campos obligatorios y filas de tabla con tantas celdas como encabezados. Antes, una fila más larga que los encabezados rompía la generación con un error interno.
