@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construye la plantilla institucional ALIADO_PEN07_IndemnizacionSustitutiva v1.0 (sin macros).
+"""Construye la plantilla institucional ALIADO_PEN07_IndemnizacionSustitutiva v1.1 (sin macros).
 
 ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S.
 
@@ -14,6 +14,11 @@ Correcciones de los hallazgos 1 a 3 de la auditoría:
      obtiene con DATE(YEAR(),MONTH(),1) y la búsqueda es exacta (MATCH tipo 0).
   3. Periodos anteriores a enero de 1967, o sin porcentaje verificado en la BASE DE DATOS,
      marcan ERROR y bloquean el resultado, en lugar de contarse con 0 % en el promedio.
+
+Versión 1.1 (16 de diciembre de 2026): incorpora el texto legal verificado del art. 37 de la
+Ley 100 de 1993 y del art. 9 de la Ley 797 de 2003 (edad, semanas mínimas y semana de 7 días),
+y marca PENDIENTE DE VERIFICACIÓN el incremento de semanas para mujeres del art. 9. No cambia
+ninguna fórmula ni ningún resultado de la versión 1.0.
 
 Uso: python3 construir_pen07_institucional.py <carpeta_salida>
 """
@@ -32,8 +37,13 @@ import construir_plantillas_institucionales as base  # noqa: E402
 import indemnizacion_sustitutiva as isv  # noqa: E402
 
 SERIE_IPC = os.path.join(DIR, "..", "datos", "ipc_dane_2003_2026.csv")
-NOMBRE = "ALIADO_PEN07_IndemnizacionSustitutiva_v1.0.xlsx"
-FECHA_VERIFICACION = dt.date(2026, 12, 11)
+NOMBRE = "ALIADO_PEN07_IndemnizacionSustitutiva_v1.1.xlsx"
+FECHA_VERIFICACION = dt.date(2026, 12, 16)
+FECHA_VERIFICACION_V10 = dt.date(2026, 12, 11)
+
+TEXTO_ART37 = ("Ley 100 de 1993, art. 37: \"Las personas que habiendo cumplido la edad para obtener la pensión de vejez no hayan cotizado el mínimo de semanas exigidas, y declaren su imposibilidad de continuar cotizando, tendrán derecho a recibir, en sustitución, una indemnización equivalente a un salario base de liquidación promedio semanal multiplicado por el número de semanas cotizadas; al resultado así obtenido se le aplica el promedio ponderado de los porcentajes sobre los cuales haya cotizado el afiliado.\"")
+TEXTO_ART9_PAR2 = ("Ley 797 de 2003, art. 9 (art. 33 de la Ley 100), parágrafo 2: \"se entiende por semana cotizada el periodo de siete (7) días calendario.\"")
+NOTA_MUJERES = ("Incremento de semanas del art. 9, numeral 2, inciso 2 (de 1.000 a 1.300 semanas en 2015) en relación con las mujeres: PENDIENTE DE VERIFICACIÓN. El texto del Gestor Normativo (consulta del 16-12-2026) no trae nota de inexequibilidad sobre ese inciso; la nota del proyecto basada en la Secretaría del Senado sí la registra, con efectos diferidos. Mientras no se verifique la providencia y su alcance, no se aplica ningún número de semanas distinto por sexo.")
 N_FILAS = 60
 FILA0 = 10
 E = "'2 DATOS DE ENTRADA'!"
@@ -74,12 +84,16 @@ def construir_pen07(ruta, ipc, caso=None):
     wb.remove(wb.active)
     base._hoja_portada(
         wb, "ALIADO_PEN07_IndemnizacionSustitutiva",
-        "Indemnización sustitutiva de la pensión de vejez (Ley 100 de 1993, art. 37)",
+        "Indemnización sustitutiva de la pensión de vejez (Ley 100 de 1993, art. 37). Versión 1.1",
         "PENDIENTE_ACTUALIZACION",
         "Salario base semanal × semanas cotizadas × promedio ponderado de los porcentajes de cotización, "
         "con días por resta de fechas, búsqueda exacta por mes y bloqueo de periodos sin porcentaje verificado.")
     base._hoja_manual(wb,
         [("Finalidad", ["Liquidar la indemnización sustitutiva de la pensión de vejez (Ley 100 de 1993, art. 37) a partir de la historia laboral por periodos."]),
+         ("Texto legal verificado (Gestor Normativo, 2026-12-16)", [TEXTO_ART37, TEXTO_ART9_PAR2,
+                          "Ley 797 de 2003, art. 9 (art. 33 de la Ley 100), numeral 1: 55 años mujer y 60 hombre; desde el 1 de enero de 2014, 57 y 62. "
+                          "Numeral 2: 1.000 semanas en cualquier tiempo; +50 en 2005 y +25 por año desde 2006 hasta 1.300 en 2015.",
+                          NOTA_MUJERES]),
          ("Requisitos previos", ["Historia laboral con fecha inicial, fecha final y salario mensual de cada periodo.",
                                  "Fecha de la reclamación (su mes fija el IPC final).",
                                  "Constancia de la edad cumplida y de la declaración de imposibilidad de seguir cotizando."]),
@@ -96,7 +110,8 @@ def construir_pen07(ruta, ipc, caso=None):
         ["Periodos anteriores a enero de 1967 o anteriores al 1 de abril de 1994 sin porcentaje verificado: el cálculo se bloquea. La regla para esos periodos está PENDIENTE de definición normativa (régimen del ISS, Decreto 3041 de 1966 y siguientes, no verificados).",
          "La serie IPC del repositorio cubre 2003-01 a 2026-07. Periodos que terminan antes de 2003 se bloquean hasta cargar una serie verificada del DANE.",
          "Mes de indexación: mes final de cada periodo, como en P6. Decisión PENDIENTE de unificación con el IBL (hallazgo 4 de la auditoría).",
-         "No modela semanas mínimas, régimen de transición ni regímenes especiales. No sustituye la revisión del abogado responsable."])
+         "No modela semanas mínimas, régimen de transición ni regímenes especiales. No sustituye la revisión del abogado responsable.",
+         NOTA_MUJERES])
 
     # ------------------------------------------------------------ parámetros
     p = wb.create_sheet("3 PARÁMETROS NORMATIVOS")
@@ -105,6 +120,12 @@ def construir_pen07(ruta, ipc, caso=None):
     p.append(["Días por mes (salario base semanal)", 30, "Convención de la plantilla P6 (salario mensual / 30 × 7)", "PENDIENTE de fuente normativa expresa"])
     p.append(["Primer mes con porcentaje admisible", dt.date(1967, 1, 1), "Inicio de la serie de porcentajes de P6 (hallazgo 3)", "Regla anterior a 1967 PENDIENTE"])
     p.append(["Vigencia del Sistema General de Pensiones", dt.date(1994, 4, 1), "Ley 100 de 1993, art. 151", "VERIFICADO (Gestor Normativo, 2026-12-11)"])
+    # Filas informativas (v1.1): no alimentan fórmulas. Las filas 2 a 5 conservan su posición.
+    v11 = "VERIFICADO (Gestor Normativo, 2026-12-16)"
+    p.append(["Edad de pensión de vejez desde 2014: mujer / hombre", "57 / 62", "Ley 797 de 2003, art. 9 (art. 33 Ley 100), num. 1", v11])
+    p.append(["Semanas mínimas: 1.000 con incremento hasta 1.300 en 2015", 1300, "Ley 797 de 2003, art. 9 (art. 33 Ley 100), num. 2", v11 + "; ver fila siguiente"])
+    p.append(["Incremento de semanas para mujeres (num. 2, inc. 2)", "No se aplica", "Ley 797 de 2003, art. 9; nota de inexequibilidad según el Senado, ausente en el Gestor Normativo", "PENDIENTE DE VERIFICACIÓN"])
+    p["D8"].fill = base.FILL_PEND
     p["B4"].number_format = "yyyy-mm"
     p["B5"].number_format = "yyyy-mm-dd"
     p["D3"].fill = base.FILL_PEND
@@ -277,12 +298,16 @@ def construir_pen07(ruta, ipc, caso=None):
                  "&TEXT('6 RESULTADOS'!B7,\"#,##0.00\")&\" por \"&TEXT('6 RESULTADOS'!B4,\"0.00\")&\" semanas, con porcentaje ponderado de \""
                  "&TEXT('6 RESULTADOS'!B6,\"0.0000\")&\" %.\",\"Expediente \"&'2 DATOS DE ENTRADA'!B3&\": liquidación BLOQUEADA o condiciones no acreditadas. Revise CONTROL DE CALIDAD.\")")
     inf["A5"] = "Advertencia: periodos anteriores a 1994 sin porcentaje verificado, IPC anterior a 2003 y mes de indexación quedan PENDIENTES."
+    inf["A6"] = "Advertencia: el incremento de semanas para mujeres del art. 9 de la Ley 797 de 2003 queda PENDIENTE DE VERIFICACIÓN; la plantilla no distingue por sexo."
     inf.column_dimensions["A"].width = 130
 
-    v = FECHA_VERIFICACION.isoformat()
+    v = FECHA_VERIFICACION_V10.isoformat()
+    v11 = FECHA_VERIFICACION.isoformat()
     base._hoja_fuentes(wb, [
-        ("Ley 100 de 1993, art. 37", "Fórmula de la indemnización sustitutiva y condiciones (edad, declaración de imposibilidad)", f"Verificado en texto ({v})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248"),
-        ("Ley 797 de 2003, art. 9, parágrafo 2", "Semana cotizada = 7 días calendario", f"Verificado en texto ({v})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7223"),
+        ("Ley 100 de 1993, art. 37", "Fórmula de la indemnización sustitutiva y condiciones (edad, declaración de imposibilidad). Texto literal en MANUAL DE USO", f"Verificado en texto ({v11}); el Gestor no registra modificación del artículo", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248"),
+        ("Ley 797 de 2003, art. 9, parágrafo 2", "Semana cotizada = 7 días calendario", f"Verificado en texto ({v11})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7223"),
+        ("Ley 797 de 2003, art. 9, numerales 1 y 2", "Edad (57 mujer y 62 hombre desde 2014) y semanas mínimas (hasta 1.300 en 2015). Informativo: no alimenta fórmulas", f"Verificado en texto ({v11})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7223"),
+        ("Ley 797 de 2003, art. 9, num. 2, inc. 2, respecto de las mujeres", "Posible inexequibilidad con efectos diferidos del incremento de semanas", "PENDIENTE DE VERIFICACIÓN: el Gestor no la anota; la nota del Senado sí. Providencia no identificada ni leída", "secretariasenado.gov.co/senado/basedoc/ley_0797_2003.html (no consultada en esta versión)"),
         ("Ley 100 de 1993, arts. 20 (original) y 151", "Tasas 1994 (8 % + 3,5 %), 1995 (9 % + 3,5 %), 1996 en adelante (10 % + 3,5 %); vigencia 1 de abril de 1994", f"Verificado en texto ({v})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248"),
         ("Ley 797 de 2003, art. 7", "13,5 %; +1 % en 2004; +0,5 % en 2005; +0,5 % en 2006", f"Verificado en texto ({v})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7223"),
         ("Decreto 4982 de 2007, art. 1", "16 % desde el 1 de enero de 2008", f"Verificado en texto ({v})", "funcionpublica.gov.co/eva/gestornormativo/norma.php?i=28144"),
@@ -293,6 +318,9 @@ def construir_pen07(ruta, ipc, caso=None):
     base._encabezado(ws_h, 1, ["Versión", "Fecha", "Cambio", "Responsable"])
     ws_h.append(["1.0", v, "Versión institucional nueva a partir de la auditoría de P6: días por resta de fechas, "
                  "búsqueda exacta por mes, bloqueo de periodos sin porcentaje verificado y controles del art. 37.",
+                 "ALIADO – equipo de automatización"])
+    ws_h.append(["1.1", v11, "Texto legal verificado del art. 37 (Ley 100) y del art. 9 (Ley 797) en MANUAL, PARÁMETROS y FUENTES; "
+                 "incremento de semanas para mujeres marcado PENDIENTE DE VERIFICACIÓN. Sin cambios en fórmulas ni resultados.",
                  "ALIADO – equipo de automatización"])
     for col, ancho in zip("ABCD", [10, 14, 100, 30]):
         ws_h.column_dimensions[col].width = ancho
