@@ -3,7 +3,7 @@
 
 ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S.
 
-Referencia en Python de la plantilla institucional ALIADO_PEN07_IndemnizacionSustitutiva v1.0.
+Referencia en Python de la plantilla institucional ALIADO_PEN07_IndemnizacionSustitutiva (v1.0 y v1.1, mismas fórmulas).
 Corrige los tres riesgos documentados en casos/auditoria_P6_indemnizacion_sustitutiva.md
 (sección 3, hallazgos 1, 2 y 3). No modifica la función indemnizacion_sustitutiva de
 calculos_pensionales.py, que se conserva como versión anterior (entrada por semanas).

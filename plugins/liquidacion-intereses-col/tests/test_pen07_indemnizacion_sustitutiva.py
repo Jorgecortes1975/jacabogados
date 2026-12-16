@@ -1,4 +1,4 @@
-"""Pruebas de la plantilla ALIADO_PEN07 v1.0 y de scripts/indemnizacion_sustitutiva.py.
+"""Pruebas de la plantilla ALIADO_PEN07 v1.1 y de scripts/indemnizacion_sustitutiva.py.
 
 ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S.
 
@@ -236,6 +236,41 @@ class LibroPEN07(unittest.TestCase):
         res = wb["6 RESULTADOS"]
         self.assertEqual(res["B8"].value, "NO ACREDITADAS")
         self.assertEqual(res["B9"].value, "REVISAR")
+
+
+class TextoLegalV11(unittest.TestCase):
+    """Versión 1.1: texto legal verificado y pendiente del incremento para mujeres (sin LibreOffice)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        ruta = pen07.construir_pen07(os.path.join(self.tmp, "v11.xlsx"), pen07.cargar_ipc())
+        self.wb = load_workbook(ruta)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_nombre_y_historial(self):
+        self.assertTrue(pen07.NOMBRE.endswith("_v1.1.xlsx"))
+        versiones = [r[0] for r in self.wb["10 HISTORIAL"].iter_rows(min_row=2, values_only=True)]
+        self.assertEqual(versiones, ["1.0", "1.1"])
+
+    def test_manual_trae_texto_literal_del_art37(self):
+        textos = [c.value for c in self.wb["1 MANUAL DE USO"]["A"] if c.value]
+        self.assertIn(pen07.TEXTO_ART37, textos)
+        self.assertIn("promedio ponderado de los porcentajes sobre los cuales haya cotizado el afiliado", pen07.TEXTO_ART37)
+
+    def test_incremento_mujeres_pendiente(self):
+        p = self.wb["3 PARÁMETROS NORMATIVOS"]
+        self.assertIn("mujeres", p["A8"].value)
+        self.assertEqual(p["D8"].value, "PENDIENTE DE VERIFICACIÓN")
+        fuentes = [r for r in self.wb["8 FUENTES OFICIALES"].iter_rows(min_row=2, values_only=True)]
+        self.assertTrue(any("mujeres" in r[0] and r[2].startswith("PENDIENTE DE VERIFICACIÓN") for r in fuentes))
+
+    def test_parametros_de_calculo_conservan_posicion(self):
+        p = self.wb["3 PARÁMETROS NORMATIVOS"]
+        self.assertEqual((p["B2"].value, p["B3"].value), (7, 30))
+        self.assertEqual(p["B4"].value.date(), D(1967, 1, 1))
+        self.assertEqual(p["B5"].value.date(), D(1994, 4, 1))
 
 
 if __name__ == "__main__":

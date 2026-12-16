@@ -54,3 +54,8 @@ Véase casos/auditoria_plantillas_pensionales.md, sección 5 (12 pendientes), in
 26. Ley 797 de 2003, art. 7, que modifica el art. 20 de la Ley 100 (norma.php?i=7223): la tasa continúa en 13,5 %; +1 % desde el 1 de enero de 2004; +0,5 % desde 2005 y +0,5 % en 2006; facultad de +1 % desde 2008.
 27. Decreto 4982 de 2007, art. 1 (norma.php?i=28144): tasa de 16 % desde el 1 de enero de 2008.
 PENDIENTES: porcentajes del régimen del ISS de 1967 a marzo de 1994 (Decreto 3041 de 1966 y siguientes, no consultados).
+
+## Releídas en el Gestor Normativo de Función Pública (consulta del 16 de diciembre de 2026): PEN07 v1.1
+
+27. Ley 100 de 1993, art. 37 (norma.php?i=5248): texto literal transcrito en biblioteca/plantillas/MANUAL_ALIADO_PEN07_IndemnizacionSustitutiva_v1.1.md, sección 2. Coincide con los ítems 21 y 23; sin nota de modificación.
+28. Ley 797 de 2003, art. 9 (norma.php?i=7223): numerales 1 (57 mujer y 62 hombre desde 2014) y 2 (1.000 semanas, hasta 1.300 en 2015) y parágrafo 2 (semana de 7 días). El Gestor registra la exequibilidad por la sentencia C-1037 de 2003 (parágrafo 3), la inexequibilidad parcial por la C-227 de 2004 y la exequibilidad condicionada por la C-989 de 2006 (parágrafo 4), y la exequibilidad por la C-228 de 2011. No anota inexequibilidad del incremento de semanas para mujeres. Discrepancia con el ítem 22 (Senado): PENDIENTE DE VERIFICACIÓN.

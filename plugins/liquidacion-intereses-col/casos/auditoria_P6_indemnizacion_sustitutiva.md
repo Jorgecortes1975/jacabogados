@@ -49,3 +49,9 @@ Los hallazgos 1, 2 y 3 quedan corregidos en la versión institucional nueva ALIA
 3. Hallazgo 3: periodos anteriores a 1967, o sin porcentaje verificado, bloquean el cálculo en lugar de diluir el promedio. La regla de fondo para esos periodos sigue PENDIENTE de definición normativa.
 4. Hallazgo 7: la plantilla nueva pide la edad cumplida y la declaración de imposibilidad (controles C11 y C12).
 Siguen abiertos los hallazgos 4, 5, 6 y 9 y los pendientes de la sección 4, numerales 1, 2 y 5.
+
+## 6. Versión 1.1 (16 de diciembre de 2026)
+
+ALIADO_PEN07_IndemnizacionSustitutiva v1.1 incorpora el texto literal del art. 37 de la Ley 100 de 1993 y del art. 9 de la Ley 797 de 2003, releídos en el Gestor Normativo de Función Pública el 16 de diciembre de 2026. No cambia fórmulas ni resultados.
+
+Hallazgo 9: se mantiene abierto con una precisión. El texto del Gestor Normativo del art. 9 no anota inexequibilidad sobre el incremento de semanas para mujeres; la nota del ítem 22 de casos/fuentes_verificadas.md, basada en la Secretaría del Senado, sí la registra. La discrepancia queda PENDIENTE DE VERIFICACIÓN hasta leer la providencia. La plantilla no aplica semanas distintas por sexo.
