@@ -169,7 +169,7 @@ RESULTADO:
   ✓ Clasificado a: JURÍDICO
   ✓ Sub-agentes: Investigador + Redactor + Validator
   ✓ Fuentes: 9 oficiales colombianas
-  ✓ Tiempo: 4.5 minutos promedio
+  ✓ Tiempo: no medido
   ✓ Precisión: no medida
 ```
 
@@ -225,7 +225,7 @@ Garantía: Información 100% verificable
 | Jurisdicciones | Colombia |
 | Uptime | no medido |
 | Disponibilidad | 24/7 |
-| Tiempo Respuesta | 4.5 min |
+| Tiempo Respuesta | no medido |
 | Carga Simultánea | no medida |
 
 ---

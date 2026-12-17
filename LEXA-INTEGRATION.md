@@ -43,7 +43,7 @@ Punto de entrada único que:
 - Despacha al agente correcto
 - Prioriza consultas urgentes
 - Enruta validaciones JAC
-- Tiempo de respuesta: < 100ms
+- Tiempo de respuesta: no medido
 
 **Canales de Entrada:**
 1. Telegram (@LEXABot-JAC)
@@ -70,7 +70,7 @@ Sub-agentes:
 
 Fuentes: 9 oficiales (Corte Const., Suprema, etc.)
 Precisión: no medida
-Tiempo: 4.5 min promedio
+Tiempo: no medido
 Validación: SÍ (múltiple)
 ```
 
@@ -255,7 +255,7 @@ NIVEL 3: Jorge Cortés (Propietario)
 | **Documentos Accesibles** | no medido |
 | **Jurisdicciones** | Colombia |
 | **Canales de Entrada** | 6 |
-| **Tiempo Respuesta Promedio** | 4.5 min |
+| **Tiempo Respuesta Promedio** | no medido |
 | **Uptime** | no medido |
 | **Disponibilidad** | 24/7 |
 | **Carga Simultánea** | no medida |
