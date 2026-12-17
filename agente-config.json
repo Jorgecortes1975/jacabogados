@@ -79,7 +79,7 @@
         "registroAuditoriaCompleto": true,
         "logeoTodosAccesos": true,
         "proteccionDatosPersonales": true,
-        "cumplimientoGDPR": true
+        "cumplimientoLey1581": true
       },
       "limites": {
         "maxCaracteresRespuesta": 50000,
@@ -117,11 +117,11 @@
     }
   },
   "metricas": {
-    "precisonRespuestas": "99.2%",
+    "precisonRespuestas": "no medida",
     "tiempoPromedioBusqueda": "4.5 minutos",
     "fuentesIntegradas": 9,
-    "documentosAccesibles": "38M+",
-    "jurisdiccionesInformacion": 230,
+    "documentosAccesibles": "no medido",
+    "jurisdiccionesInformacion": "Colombia",
     "actualizacionesDiarias": true
   },
   "configuracionLogging": {

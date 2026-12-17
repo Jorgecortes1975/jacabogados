@@ -259,12 +259,12 @@ MÉTRICAS DEL ECOSISTEMA:
 
 Agentes Activos:          6
 Sub-agentes Totales:      18
-Fuentes Integradas:       30+
-Documentos Accesibles:    38M+
-Jurisdicciones:           230+
+Fuentes Integradas:       no medido
+Documentos Accesibles:    no medido
+Jurisdicciones:           Colombia
 Canales de Entrada:       6
 Validadores:              6
-Precisión General:        99.2%
+Precisión General:        no medida
 
 ═════════════════════════════════════════════════════════════════════════════
 `);
@@ -372,8 +372,8 @@ ESTADÍSTICAS GLOBALES:
   Sub-agentes: 18
   Canales de entrada: ${capas.router.entradas.length}
   Validadores: 6
-  Fuentes integradas: 30+
-  Documentos accesibles: 38M+
+  Fuentes integradas: no medido
+  Documentos accesibles: no medido
 
 ════════════════════════════════════════════════════════════════════════════════
 `);
