@@ -71,7 +71,6 @@
             "corte-constitucional",
             "consejo-estado",
             "corte-suprema",
-            "legal-data-hunter",
             "diario-oficial",
             "suin-normativo",
             "congreso-republica",
@@ -119,8 +118,7 @@
             "email-drafter",
             "email-summarizer"
           ],
-          "voz_institucional": "voz-jac-bufete.md",
-          "estado": "operativo"
+          "voz_institucional": "voz-jac-bufete.md"
         },
         "tributario": {
           "nombre": "Agente Tributario y Fiscal",
@@ -142,11 +140,14 @@
           "fuentes_integradas": 3,
           "fuentes": [
             "dian-oficial",
-            "suin-normativo",
-            "legal-data-hunter"
+            "suin-normativo"
           ],
           "api_dian": true,
-          "integracion_erp": ["SAP", "Odoo", "contabilidad-local"]
+          "integracion_erp": [
+            "SAP",
+            "Odoo",
+            "contabilidad-local"
+          ]
         },
         "ambiental": {
           "nombre": "Agente Ambiental",
@@ -168,10 +169,13 @@
           "fuentes_integradas": 3,
           "fuentes": [
             "ministerio-ambiente",
-            "autoridades-ambientales",
-            "legal-data-hunter"
+            "autoridades-ambientales"
           ],
-          "regulaciones": ["ISO-14001", "CONPES", "Ramsar"]
+          "regulaciones": [
+            "ISO-14001",
+            "CONPES",
+            "Ramsar"
+          ]
         },
         "laboral": {
           "nombre": "Agente Laboral Avanzado",
@@ -195,8 +199,7 @@
             "ministerio-trabajo",
             "suin-normativo",
             "jurisprudencia-laboral",
-            "superintendencia-sociedades",
-            "legal-data-hunter"
+            "superintendencia-sociedades"
           ],
           "jurisprudencia_especializada": true
         }
@@ -235,7 +238,6 @@
       "nivel_2_sub_agente": "Validación especializada por sub-agente",
       "nivel_3_jorge": "Validación final por Jorge Cortés (propietario)",
       "contra_fuentes": [
-        "LexisNexis Colombia",
         "SUIN-Juriscol",
         "Jurisprudencia oficial",
         "Normativa vigente"

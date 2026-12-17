@@ -10,7 +10,7 @@ Regla 2. Fuente oficial primero. El conector localiza. La cita se hace a la prov
 
 Regla 3. Estado por resultado. Si el conector responde con el documento, se registra la fuente y la fecha. Si responde "no encontrado", se registra como "no encontrado en la fuente consultada", nunca como "no existe". Si falla, la afirmación queda PENDIENTE y el fallo se anota en las verificaciones pendientes.
 
-Regla 4. Privacidad en consultas externas. Las consultas a buscadores o a bases externas (web_search, firecrawl_search, firecrawl_scrape, Legal_Data_Hunter, Croma web_search) usan solo términos genéricos, número de norma, número de providencia o radicado. Nunca se envían nombres de clientes, cédulas, NIT de clientes, direcciones ni hechos identificables. Así lo exige la política de tratamiento de información del ecosistema.
+Regla 4. Privacidad en consultas externas. Las consultas a buscadores o a bases externas (web_search, firecrawl_search, firecrawl_scrape, Croma web_search) usan solo términos genéricos, número de norma, número de providencia o radicado. Nunca se envían nombres de clientes, cédulas, NIT de clientes, direcciones ni hechos identificables. Así lo exige la política de tratamiento de información del ecosistema.
 
 Regla 5. Matter Lock en cada consulta. Cada búsqueda y cada lectura se etiqueta con el asunto activo. Si un resultado pertenece a otro asunto, se excluye y se registra (técnica A4). Un resultado de otra cuenta o de otro asunto nunca entra en el producto.
 
@@ -18,7 +18,7 @@ Regla 6. Lectura o búsqueda, no escritura. Por defecto los conectores se usan s
 
 Regla 7. Cálculo de plazos. Los cálculos de términos se hacen con las herramientas de calendario judicial, pero el resultado es informativo. Custodio_Legal compute_deadline y Olivialegal calendario_judicial_contar_dias_habiles no reemplazan la verificación del abogado sobre fecha inicial, notificación y norma aplicable (técnica A6). Si la fecha inicial no consta, se pregunta antes de calcular.
 
-Regla 9. Verificar el país de cada herramienta. Croma cubre varios países. Antes de usar una herramienta en un asunto colombiano, leer su descripción cargada con ToolSearch y comprobar el campo "Country". Ejemplo ya verificado: mcp__Croma__pgfn_debts_search y mcp__Croma__mte_employer son de Brasil y no se usan en asuntos colombianos. Un nombre de herramienta no basta para saber su país o su función.
+Regla 9. Verificar el país de cada herramienta. Croma cubre varios países. Antes de usar una herramienta en un asunto colombiano, leer su descripción cargada con ToolSearch y comprobar el campo "Country". Ejemplo: dos herramientas con nombres de registros colombianos pueden ser de otro país. Un nombre de herramienta no basta para saber su país o su función.
 
 Regla 8. Discrepancia entre conectores. Si dos conectores dan resultados distintos sobre la misma norma o providencia, se declara la discrepancia, se verifica en la fuente oficial y se registra cuál prevalece (técnica C6, nivel de existencia).
 
@@ -50,8 +50,6 @@ Fichas de Atlas (filtro de entrada). mcp__Atlas_Name_Abogados__atlas_buscar para
 
 Catálogo de normas. mcp__Croma__funcion_publica_norms_search para buscar y mcp__Croma__funcion_publica_norm para leer. Indica existencia y texto publicado; la vigencia se confirma en el registro oficial (técnica C6). Para la confirmación de existencia también existe el comando del repositorio python3 -m normas_col consultar, descrito en 06-verificacion-normas.md.
 
-Normas del Congreso y comparadas. mcp__Legal_Data_Hunter__search con namespace legislation para comparación con otras jurisdicciones; mcp__Legal_Data_Hunter__resolve_reference para resolver una cita a su documento exacto; mcp__Legal_Data_Hunter__get_document para el texto. Solo para comparación: no sustituye la fuente colombiana.
-
 Plazos y calendario. mcp__Custodio_Legal__get_deadline_rules lista los términos con su norma; mcp__Custodio_Legal__count_business_days y mcp__Custodio_Legal__compute_deadline calculan con calendario judicial; mcp__Olivialegal__calendario_judicial_es_dia_habil y mcp__Olivialegal__calendario_judicial_sumar_dias_habiles para verificar días hábiles. Ver regla 7.
 
 ### 2.3 Doctrina, conceptos y regulación administrativa
@@ -72,7 +70,7 @@ Registro empresarial. mcp__Croma__rues_entity_by_nit y mcp__Croma__rues_entities
 
 Contratación estatal. mcp__Croma__secop_processes_search, mcp__Croma__secop_contracts_search y mcp__Croma__secop_sanctions_search (03a sección 2 y 05 sección 11).
 
-Cumplimiento y listas restrictivas. mcp__Croma__ofac_sanctions_screen para cribado de contrapartes y mcp__Croma__ofac_sanctions_search para búsquedas (03b sección 17, SAGRILAFT y debida diligencia). El resultado de cribado es un aviso que requiere verificación, no una conclusión.
+Cumplimiento y sanciones colombianas. mcp__Croma__secop_sanctions_search para sanciones a contratistas del Estado colombiano (03b sección 17, debida diligencia). El resultado es un aviso que requiere verificación en la fuente oficial, no una conclusión. No hay en este manual una herramienta colombiana específica para cribado de listas internacionales.
 
 Arbitraje. mcp__Croma__ccb_arbitration_awards_search para laudos de la Cámara de Comercio de Bogotá (03b sección 16).
 
@@ -104,15 +102,13 @@ Lectura de una página oficial. mcp__Firecrawl__firecrawl_scrape con url y objec
 
 Doctrina académica. mcp__Firecrawl__firecrawl_research_search_papers para literatura científica o académica, con su DOI como cita.
 
-Búsqueda gubernamental de Estados Unidos. mcp__Firecrawl__firecrawl_gov_search solo para comparación con normas estadounidenses. No aplica al derecho colombiano.
-
 ### 2.7 Directorios de empresa y datos de terceros
 
 Radicado Uno. mcp__Radicado_Uno__radicadouno_buscar_empresa y mcp__Radicado_Uno__radicadouno_comprobar_empresa. Antes de usarlos, leer la descripción de la herramienta con ToolSearch, porque su alcance debe confirmarse en cada caso. Los resultados se verifican en el registro oficial (mcp__Croma__rues_entity_by_nit) antes de usarse.
 
 ### 2.8 Fuera de alcance
 
-CENDOJ_Apify cubre jurisprudencia española; no se usa para derecho colombiano salvo para comparación declarada. El conector de Apify en general exige pagos por actor y no se usa sin autorización del abogado.
+Fuentes de otros países. Este manual no usa conectores de jurisdicciones extranjeras. Si el abogado pide una comparación expresa, se etiqueta como tal y no entra en el producto como fuente del derecho colombiano. El conector de Apify exige pagos por actor y no se usa sin autorización del abogado.
 
 Otros conectores del entorno (Slack, Calendar, Docs, Sheets, Canva, ElevenLabs, Higgsfield, Apollo, Windsor, Adobe, Figma y similares) no tienen función en este manual. Su uso solo se justifica si el abogado lo pide para una tarea concreta fuera de la producción jurídica.
 

@@ -26,7 +26,7 @@ node agente-juridico-especializado.js consulta jurisprudencia \
 ✓ Montos de indemnización según jurisprudencia
 
 ### Verificación
-- Fuentes: Corte Suprema, Consejo de Estado, Legal Data Hunter
+- Fuentes: Corte Suprema, Consejo de Estado
 - Validación: Múltiples fallos concordantes
 - Actualidad: Jurisprudencia vigente
 
@@ -52,7 +52,7 @@ node agente-juridico-especializado.js consulta norma \
 ✓ Jurisprudencia sobre modificaciones unilaterales
 
 ### Verificación
-- Fuentes: SUIN, Diario Oficial, Legal Data Hunter
+- Fuentes: SUIN, Diario Oficial
 - Documentos: Leyes vigentes
 - Aplicabilidad: Directa al caso
 

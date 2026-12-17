@@ -68,7 +68,6 @@ DB_PASSWORD=tu_contraseña_segura
 
 # API Keys
 DIAN_API_KEY=tu_api_key_dian
-LEGAL_DATA_HUNTER_KEY=tu_api_key_ldh
 
 # Telegram Bot
 TELEGRAM_BOT_TOKEN=tu_token_bot_telegram

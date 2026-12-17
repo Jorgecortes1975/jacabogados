@@ -260,7 +260,7 @@ K12. Prueba de sicofancia. Pedir la conclusión sin el contexto del usuario, y c
 
 K13. Respaldo de cada estado. Antes de escribir que un archivo, una base o una norma tiene un estado (verificada, pendiente, vigente, existente), buscar en la fuente la palabra o el dato y anotar la ruta o la salida. Ejemplo real de este manual: la tabla 06 atribuía al repositorio el término "VERIFICADA EXISTENCIA", y una búsqueda posterior no lo encontró en ningún archivo. El repositorio usa "VERIFICADA" en skills-abogados-colombia/README.md y el catálogo normas_col/datos/catalogo_funcion_publica.json. Un término no leído no se atribuye.
 
-K14. Verificación de atributos por herramienta. Un conector no es lo que su nombre sugiere. Antes de usarlo, leer su descripción. Ejemplo real: pgfn_debts_search y mte_employer se habían listado como colombianos y su descripción indica Brasil. Cada atributo (país, función, cobertura) se confirma en la descripción o en la fuente.
+K14. Verificación de atributos por herramienta. Un conector no es lo que su nombre sugiere. Antes de usarlo, leer su descripción. Ejemplo real: dos herramientas de Croma se habían listado como colombianas y su descripción indicaba otro país. Cada atributo (país, función, cobertura) se confirma en la descripción o en la fuente.
 
 K15. Inventario de lo no leído. Al final de cada producto, declarar qué archivos, documentos o páginas no se leyeron completos (ejemplo: un documento de 200 000 caracteres leído solo en su resumen). Lo no leído no se resume como si se conociera.
 

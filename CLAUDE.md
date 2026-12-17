@@ -72,7 +72,6 @@ Un agente autónomo que consulta automáticamente jurisprudencia, leyes, normas,
 | **Rama Judicial (relatoría unificada)** y **SAMAI** | Jurisprudencia y procesos | SOLO DIAGNÓSTICO: comprueban disponibilidad; la búsqueda no está automatizada |
 | **Consejo de Estado** | Jurisprudencia | NO (con Croma conectado, el agente puede consultarla) |
 | **Corte Suprema de Justicia** | Jurisprudencia | NO (con Croma conectado, el agente puede consultarla) |
-| **Legal Data Hunter** | Multijurisdiccional | NO local; disponible solo si el servidor MCP está conectado |
 | **Diario Oficial** | Decretos, resoluciones | NO |
 | **SUIN** | Leyes, decretos | NO (sustituido por el catálogo de normas) |
 | **Congreso de la República** | Proyectos de ley, leyes | NO |
@@ -85,7 +84,6 @@ Las fuentes sin conector local figuran en la configuración como referencia; no 
 | **Corte Constitucional** | Jurisprudencia, sentencias, auto-acordos | ✓ Activo |
 | **Consejo de Estado** | Jurisprudencia, sentencias, decisiones | ✓ Activo |
 | **Corte Suprema de Justicia** | Jurisprudencia, sentencias, providencias | ✓ Activo |
-| **Legal Data Hunter** | 38M+ documentos, 230+ jurisdicciones | ✓ Activo |
 | **Diario Oficial** | Decretos, resoluciones, normas, edictos | ✓ Activo |
 | **SUIN** | Leyes, decretos, resoluciones normativas | ✓ Activo |
 | **Congreso de la República** | Proyectos de ley, leyes, actos legislativos | ✓ Activo |
