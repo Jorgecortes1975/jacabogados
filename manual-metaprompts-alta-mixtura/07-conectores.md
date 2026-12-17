@@ -18,6 +18,8 @@ Regla 6. Lectura o búsqueda, no escritura. Por defecto los conectores se usan s
 
 Regla 7. Cálculo de plazos. Los cálculos de términos se hacen con las herramientas de calendario judicial, pero el resultado es informativo. Custodio_Legal compute_deadline y Olivialegal calendario_judicial_contar_dias_habiles no reemplazan la verificación del abogado sobre fecha inicial, notificación y norma aplicable (técnica A6). Si la fecha inicial no consta, se pregunta antes de calcular.
 
+Regla 9. Verificar el país de cada herramienta. Croma cubre varios países. Antes de usar una herramienta en un asunto colombiano, leer su descripción cargada con ToolSearch y comprobar el campo "Country". Ejemplo ya verificado: mcp__Croma__pgfn_debts_search y mcp__Croma__mte_employer son de Brasil y no se usan en asuntos colombianos. Un nombre de herramienta no basta para saber su país o su función.
+
 Regla 8. Discrepancia entre conectores. Si dos conectores dan resultados distintos sobre la misma norma o providencia, se declara la discrepancia, se verifica en la fuente oficial y se registra cuál prevalece (técnica C6, nivel de existencia).
 
 ## 2. Conectores por tipo de tarea
@@ -74,9 +76,7 @@ Cumplimiento y listas restrictivas. mcp__Croma__ofac_sanctions_screen para criba
 
 Arbitraje. mcp__Croma__ccb_arbitration_awards_search para laudos de la Cámara de Comercio de Bogotá (03b sección 16).
 
-Deudas y cumplimiento tributario de la contraparte. mcp__Croma__pgfn_debts_search solo cuando el abogado lo pida y con base en un NIT o cédula propios del encargo.
-
-Seguridad social. mcp__Croma__ruaf_affiliations para afiliaciones (03a sección 5). mcp__Croma__mte_employer para datos de empleador.
+Seguridad social. mcp__Croma__ruaf_affiliations para afiliaciones (03a sección 5).
 
 Inmobiliario y catastro. mcp__Croma__igac_property para predios por número predial (03b sección 14). Solo con el número predial del encargo.
 

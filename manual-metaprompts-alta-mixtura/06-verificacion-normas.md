@@ -1,73 +1,73 @@
 # 06. Verificación de normas y procedimiento de confirmación
 
-Este archivo consolida las normas citadas en los meta-prompts del manual, su estado de verificación y el procedimiento para confirmarlas. Ningún estado de este archivo es una verificación nueva: son los estados que el repositorio y las skills del ecosistema registran. Lo que no figura como verificado queda PENDIENTE.
+Este archivo consolida las normas citadas en el manual, su estado de verificación según las fuentes del repositorio, y el procedimiento para confirmar lo que falta. Los estados aquí son los que registran archivos concretos del repositorio, citados en la sección 1. Ninguna verificación nueva se hizo para redactar este archivo.
 
-## 1. Convención de estados
+## 1. Fuentes de los estados
 
-VERIFICADA EXISTENCIA: el repositorio registra que la norma existe con ese número, año y título. No dice nada sobre su texto, su vigencia ni sus modificaciones.
+Fuente A. Catálogo local de Función Pública: normas_col/datos/catalogo_funcion_publica.json. Declara "verificado_el" 2026-10-12 y que se obtuvo vía Croma, no consultado directamente desde el entorno. Acredita existencia y datos de expedición. Su advertencia dice expresamente que no acredita vigencia y que la ausencia de una norma no prueba que no exista.
 
-PENDIENTE: no hay confirmación de existencia, texto o vigencia en una fuente oficial consultada. El estado PENDIENTE no significa que la norma no exista.
+Fuente B. skills-abogados-colombia/README.md, sección de estado de verificación, fechada el 2 de noviembre de 2026. Lista las normas verificadas por existencia y las pendientes.
 
-VIGENCIA VERIFICADA: el estado solo puede asignarse después de consultar una fuente oficial en una fecha determinada, con su enlace y la fecha de consulta, y de comprobar que no hay derogatoria, modificación o condicionamiento vigente que la afecte. Ninguna norma de este manual tiene hoy ese estado.
+Las dos fuentes no coinciden del todo. La Ley 80 de 1993 figura en el catálogo y no en la fuente B. Cuando hay discrepancia, este archivo la declara y no la resuelve por su cuenta.
 
-TEXTO VERIFICADO: el artículo citado se cotejó literalmente con la fuente oficial. Ninguna norma de este manual tiene hoy ese estado, salvo que se indique lo contrario en la tabla.
+## 2. Convención de estados
 
-## 2. Tabla de normas del manual
+VERIFICADA (existencia): la norma figura en el catálogo local o en la fuente B como existente. No acredita texto ni vigencia.
 
-Estado registrado en el repositorio: las normas marcadas como VERIFICADA EXISTENCIA se registran en las skills del ecosistema con existencia confirmada. Las demás están PENDIENTE.
+PENDIENTE: la norma no figura en las fuentes del repositorio o no está confirmada. No significa que no exista.
 
-Código General del Proceso, Ley 1564 de 2012: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+VIGENCIA VERIFICADA: solo se asigna tras consultar una fuente oficial en una fecha determinada, con enlace y fecha de consulta, y comprobar que no hay derogatorias o condicionamientos que la afecten. Ninguna norma del manual tiene hoy este estado.
 
-Código de Procedimiento Administrativo y de lo Contencioso Administrativo, Ley 1437 de 2011: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+TEXTO VERIFICADO: el artículo se cotejó literalmente con la fuente oficial. Ninguna norma del manual tiene hoy este estado.
 
-Código de Procedimiento Penal, Ley 906 de 2004: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+## 3. Tabla de normas del manual
 
-Código Penal, Ley 599 de 2000: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+Verificadas por existencia (fuentes A y B): Ley 1755 de 2015, derecho de petición; Ley 1564 de 2012, Código General del Proceso; Ley 1437 de 2011, CPACA; Ley 906 de 2004, Código de Procedimiento Penal; Ley 599 de 2000, Código Penal; Decreto 2591 de 1991, tutela; Ley 1480 de 2011, Estatuto del Consumidor; Ley 1581 de 2012, habeas data y protección de datos.
 
-Decreto 2591 de 1991, reglamentario de la acción de tutela: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+Verificada por existencia solo en la fuente A: Ley 80 de 1993, Estatuto General de Contratación. El catálogo la registra con fecha de expedición 1993-10-28 y varias modificaciones posteriores, entre ellas la Ley 2294 de 2023 y la Ley 2195 de 2022. Estas modificaciones están registradas en el catálogo y no se han confirmado en el texto oficial.
 
-Ley 1755 de 2015, derecho de petición: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+Pendiente (no figura en el catálogo o no confirmada): Ley 1266 de 2008; Ley 527 de 1999; Ley 1116 de 2006; Ley 1258 de 2008; Ley 472 de 1998 (la fuente B la lista como pendiente); Ley 1474 de 2011; Ley 1778 de 2016; Ley 1751 de 2015; Ley 1563 de 2012; Ley 2220 de 2022; Ley 675 de 2001; Ley 1098 de 2006; Ley 99 de 1993; Ley 1333 de 2009; Ley 142 de 1994; Ley 1150 de 2007; Ley 712 de 2001 y Ley 2213 de 2022 (la fuente B las lista como pendientes); Código Civil, Código de Comercio y Código Procesal del Trabajo (la fuente B los lista como pendientes); Código Sustantivo del Trabajo, Estatuto Tributario, Decisión Andina 486 de 2000 y Decisión Andina 351 de 1993.
 
-Ley 1581 de 2012, protección de datos personales: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+Ley 50 de 1990. Se cita en 03a solo porque la skill analisis-contratos la menciona con un fragmento del artículo 1 que dice estar verificado en SUIN. Ese dato no se confirmó en esta sesión. Su estado es PENDIENTE hasta que se cotejen el texto y la fuente.
 
-Ley 1480 de 2011, Estatuto del Consumidor: VERIFICADA EXISTENCIA. Texto: PENDIENTE. Vigencia: PENDIENTE.
+## 4. Alertas que cambian el uso de una norma
 
-Ley 50 de 1990: existencia verificada en las skills del repositorio. Un fragmento del artículo 1 consta en la fuente consultada según esas skills. El resto del texto y la vigencia de sus artículos: PENDIENTE.
+Ley 1564 de 2012 (CGP). El catálogo registra "Derogado parcialmente Ley 2220 de 2022" y "Modificado por Ley 2113 de 2021", entre otras modificaciones. Antes de citar cualquier artículo del CGP debe confirmarse en fuente oficial si fue alterado por la Ley 2220 de 2022.
 
-Las siguientes normas están citadas en el manual y figuran como PENDIENTE de existencia, texto y vigencia: Ley 1266 de 2008 (habeas data financiero), Ley 527 de 1999 (mensajes de datos y firma digital), Ley 1116 de 2006 (insolvencia empresarial), Ley 1258 de 2008 (sociedad por acciones simplificada), Ley 472 de 1998 (acciones populares y de grupo), Ley 1474 de 2011 (estatuto anticorrupción), Ley 1778 de 2016 (responsabilidad de personas jurídicas por corrupción transnacional), Ley 1751 de 2015 (derecho fundamental a la salud), Ley 1563 de 2012 (arbitraje), Ley 2220 de 2022, Ley 675 de 2001 (propiedad horizontal), Ley 1098 de 2006 (Código de la Infancia y la Adolescencia), Ley 99 de 1993 (medio ambiente), Ley 1333 de 2009 (procedimiento sancionatorio ambiental), Ley 142 de 1994 (servicios públicos domiciliarios), Ley 80 de 1993 (Estatuto General de Contratación de la Administración Pública), Ley 1150 de 2007, Estatuto Tributario, Código Sustantivo del Trabajo, Código de Comercio, Decisión Andina 486 de 2000 (régimen común de propiedad industrial) y Decisión Andina 351 de 1993 (derechos de autor).
+Ley 1437 de 2011 (CPACA). El catálogo registra modificaciones por la Ley 2220 de 2022, la Ley 2195 de 2022 y la Ley 2080 de 2021. Esta última declara que modifica el CPACA, pero la ficha del CPACA no la lista. Por eso la lista de modificaciones no es completa.
 
-Esta lista no es exhaustiva. Cualquier norma que se agregue al manual entra en estado PENDIENTE hasta su confirmación.
+Ley 2502 de 2025. La fuente B advierte que el original la presentaba como vigente con sanciones desde julio de 2026, y que no pudo confirmarlo. Si un documento la cita, queda PENDIENTE sin excepción.
 
-## 3. Procedimiento de confirmación
+## 5. Procedimiento de confirmación
 
-Paso 1. Existencia. Consultar la norma en el sistema normativo oficial (SUIN-Juriscol, Función Pública o Diario Oficial) con su número, año y título. Anotar el enlace y la fecha de consulta. Si no aparece, marcar "no encontrada en la fuente consultada", nunca "no existe".
+Paso 1. Existencia. Consultar la norma en SUIN-Juriscol, Función Pública o Diario Oficial con número, año y título. Anotar enlace y fecha de consulta. Si no aparece, marcar "no encontrada en la fuente consultada", nunca "no existe".
 
-Paso 2. Texto. Copiar el artículo citado literalmente desde la fuente. Si la fuente presenta texto con modificaciones, copiar el texto vigente y anotar las modificaciones con su norma modificatoria.
+Paso 2. Texto. Copiar el artículo literalmente desde la fuente oficial. Si el texto está modificado, copiar el vigente y anotar la norma modificatoria.
 
-Paso 3. Vigencia. Revisar si hay derogatorias, modificaciones, condicionamientos (sentencias de constitucionalidad que declaren exequibilidad condicionada, inexequibilidad o nulidad) y el régimen de transición aplicable a la fecha del hecho.
+Paso 3. Vigencia. Revisar derogatorias, modificaciones, condicionamientos por sentencias de constitucionalidad y régimen de transición aplicable a la fecha del hecho.
 
-Paso 4. Uso. Verificar que la providencia citada, si la hay, dice lo que se le atribuye y que la regla extraída es ratio decidendi y no obiter dictum (técnica C6 y H2 de 02-tecnicas.md).
+Paso 4. Uso. Si se cita una providencia que fundamenta la norma, verificar que la regla es ratio decidendi y no obiter (técnicas C6 y H2 de 02-tecnicas.md).
 
-Paso 5. Registro. Actualizar la tabla de este archivo con el nuevo estado, la fuente, la fecha de consulta y el responsable de la verificación.
+Paso 5. Registro. Actualizar la tabla con el nuevo estado, la fuente, la fecha de consulta y el responsable.
 
-## 4. Herramientas del repositorio
+## 6. Herramientas del repositorio
 
-Existencia de una norma: python3 -m normas_col consultar "Ley 1437 de 2011". Esta herramienta responde solo sobre existencia, nunca sobre vigencia. Su resultado caduca a los 30 días y debe reconfirmarse.
+Existencia y datos de una norma: python3 -m normas_col consultar "Ley 1437 de 2011". Responde solo sobre existencia. El módulo verificar.py y el archivo de confirmaciones registran vigencias confirmadas manualmente con caducidad de 30 días.
 
-Control de calidad de citas en un escrito: python3 -m gauntlet_jac validar-escrito escrito.docx --radicado <radicado>. Es un control automático y no sustituye la revisión del abogado.
+Control de citas en un escrito: python3 -m gauntlet_jac validar-escrito escrito.docx --radicado <radicado>. Es un control automático y no sustituye la revisión del abogado.
 
-Inventario documental de un expediente: python3 -m gauntlet_jac inventario ./expediente.
+Inventario de expediente: python3 -m gauntlet_jac inventario ./expediente.
 
 Plantilla de prueba del motor: bin/jac prueba, con escrito sintético y errores sembrados.
 
-Las herramientas consultan fuentes externas solo cuando la red del entorno lo permite. Si una consulta falla, la norma queda PENDIENTE y el fallo se registra.
+Si una consulta falla o la red no responde, la norma queda PENDIENTE y el fallo se registra.
 
-## 5. Reglas de uso en un documento
+## 7. Reglas de uso en un documento
 
-Ninguna norma se cita en un escrito con su estado PENDIENTE sin marca visible. Forma aceptada: "Ley 1564 de 2012, artículo [X] [PENDIENTE DE VERIFICACIÓN DEL TEXTO Y DE LA VIGENCIA]".
+Toda norma PENDIENTE lleva marca visible en el texto: "Ley X de Y, artículo [Z] [PENDIENTE DE VERIFICACIÓN DEL TEXTO Y DE LA VIGENCIA]".
 
 Ninguna norma se presenta como vigente sin el estado VIGENCIA VERIFICADA, con fuente y fecha.
 
-Las normas del repositorio con estado VERIFICADA EXISTENCIA se citan indicando que solo se verificó su existencia cuando el texto del artículo no se ha cotejado.
+Una norma VERIFICADA (existencia) se cita indicando que solo se verificó su existencia, salvo que el texto del artículo se haya cotejado.
 
-Si una norma cambia de estado en el futuro, se actualizan este archivo, los meta-prompts que la citan y el registro de cambios del README.
+Si una fuente cambia, se actualizan este archivo, los meta-prompts que la citan y el registro de cambios del README.

@@ -2,7 +2,7 @@
 
 Conectores y técnicas de esta parte. Constitucional: Croma corte_constitucional_rulings_search, Croma corte_suprema_rulings_search, Croma pjud_*; técnicas B6, H2, C6. Administrativo y contratación: Croma samai_rulings_search, Croma consejo_estado_rulings_search, Croma secop_processes_search, Croma secop_sanctions_search, Atlas atlas_buscar; técnicas G1, H6, C6. Penal y anticorrupción: Croma pjud_criminal_court_rulings_search, Croma rama_judicial_audiencias_hearings, Custodio get_matter; técnicas A2, A4, K4. Tributario y aduanero: Croma dian_doctrina_search, Croma dian_doctrina_document, Olivialegal derecho_buscar; técnicas H7, I8, C6. Laboral y seguridad social: Croma pjud_labor_court_rulings_search, Croma ruaf_affiliations, Croma mte_employer, Custodio get_deadline_rules; técnicas A6, H7. Familia y sucesiones: Croma pjud_family_court_rulings_search, Olivialegal derecho_buscar; técnicas H8, D2. Todas las herramientas se cargan con ToolSearch y siguen las reglas de 07-conectores.md.
 
-Convención de estados. VERIFICADA EXISTENCIA significa que el repositorio (skills-abogados-colombia y el catálogo normas_col) confirma que la norma existe; no confirma su texto ni su vigencia. PENDIENTE significa que no está confirmada en el repositorio. Ninguna norma pasa a "verificada" sin consulta en fuente oficial, con fecha y responsable. Los números de artículo se citan solo cuando se confirman en fuente oficial.
+Convención de estados. VERIFICADA (existencia) significa que el repositorio (skills-abogados-colombia y el catálogo normas_col) confirma que la norma existe; no confirma su texto ni su vigencia. PENDIENTE significa que no está confirmada en el repositorio. Ninguna norma pasa a "verificada" sin consulta en fuente oficial, con fecha y responsable. Los números de artículo se citan solo cuando se confirman en fuente oficial.
 
 Convención de meta-prompts. Cada subrama trae su meta-prompt de trabajo. Se usan junto con el motor maestro (01-motor-maestro.md). Las variables entre corchetes deben sustituirse antes de ejecutar.
 
@@ -10,7 +10,7 @@ Convención de meta-prompts. Cada subrama trae su meta-prompt de trabajo. Se usa
 
 Alcance: protección de derechos fundamentales, control de constitucionalidad, acciones públicas y su relación con los demás órdenes.
 
-Normas de partida: Constitución Política de 1991 (PENDIENTE de texto de artículos); Decreto 2591 de 1991, tutela (VERIFICADA EXISTENCIA); Ley 1755 de 2015, derecho de petición (VERIFICADA EXISTENCIA); acciones populares y de grupo, Ley 472 de 1998 (PENDIENTE). Jurisprudencia constitucional: toda sentencia citada requiere número, año, magistrado ponente y verificación en relatoría oficial.
+Normas de partida: Constitución Política de 1991 (PENDIENTE de texto de artículos); Decreto 2591 de 1991, tutela (VERIFICADA (existencia)); Ley 1755 de 2015, derecho de petición (VERIFICADA (existencia)); acciones populares y de grupo, Ley 472 de 1998 (PENDIENTE). Jurisprudencia constitucional: toda sentencia citada requiere número, año, magistrado ponente y verificación en relatoría oficial.
 
 Riesgos típicos: tutela contra providencia judicial sin cumplir requisitos de procedencia excepcional; subsidiariedad no justificada; hechos superados sin análisis; legitimación del agente oficioso no acreditada; juramento de no duplicidad omitido.
 
@@ -30,7 +30,7 @@ Subramas y meta-prompts.
 
 Alcance: actos administrativos, responsabilidad del Estado, contencioso administrativo, servicios públicos, sanciones administrativas y contratación pública.
 
-Normas de partida: Ley 1437 de 2011, CPACA (VERIFICADA EXISTENCIA); Ley 80 de 1993 y Ley 1150 de 2007, contratación estatal (PENDIENTE); Ley 1474 de 2011, Estatuto Anticorrupción (PENDIENTE); decretos reglamentarios de contratación (PENDIENTE).
+Normas de partida: Ley 1437 de 2011, CPACA (VERIFICADA (existencia)); Ley 80 de 1993 y Ley 1150 de 2007, contratación estatal (PENDIENTE); Ley 1474 de 2011, Estatuto Anticorrupción (PENDIENTE); decretos reglamentarios de contratación (PENDIENTE).
 
 Riesgos típicos: caducidad de la acción sin cómputo verificado; falta de agotamiento de la vía administrativa; acto no susceptible de control por no ser definitivo; contrato adicionado sin justificación; cláusulas exorbitantes sin análisis de equilibrio económico.
 
@@ -52,7 +52,7 @@ Subramas y meta-prompts.
 
 Alcance: delitos, imputación, defensa técnica, víctimas, preacuerdos, extinción de la acción, responsabilidad penal de personas jurídicas y compliance penal.
 
-Normas de partida: Ley 599 de 2000, Código Penal (VERIFICADA EXISTENCIA); Ley 906 de 2004, Código de Procedimiento Penal (VERIFICADA EXISTENCIA); Ley 1474 de 2011 (PENDIENTE); Ley 1778 de 2016, responsabilidad de personas jurídicas por corrupción transnacional (PENDIENTE). Cualquier tipo penal se cita con su artículo solo cuando el texto esté confirmado.
+Normas de partida: Ley 599 de 2000, Código Penal (VERIFICADA (existencia)); Ley 906 de 2004, Código de Procedimiento Penal (VERIFICADA (existencia)); Ley 1474 de 2011 (PENDIENTE); Ley 1778 de 2016, responsabilidad de personas jurídicas por corrupción transnacional (PENDIENTE). Cualquier tipo penal se cita con su artículo solo cuando el texto esté confirmado.
 
 Riesgos típicos: cadena de custodia rota; nulidad por violación de garantías; prueba ilícita; error en el juicio de tipicidad; imputación sin soporte fáctico; términos de prescripción mal calculados.
 
@@ -116,7 +116,7 @@ Subramas y meta-prompts.
 
 Alcance: matrimonio y unión marital, alimentos, custodia y régimen de visitas, filiación, sucesiones y liquidación de sociedades conyugales o patrimoniales.
 
-Normas de partida: Código Civil (PENDIENTE de texto consolidado en materia sucesoral y familiar); Código General del Proceso, Ley 1564 de 2012 (VERIFICADA EXISTENCIA) para el trámite de sucesiones y procesos de familia; Ley 1098 de 2006, Código de Infancia y Adolescencia (PENDIENTE). Regla transversal: el interés superior del menor y el trato respetuoso de las personas implicadas.
+Normas de partida: Código Civil (PENDIENTE de texto consolidado en materia sucesoral y familiar); Código General del Proceso, Ley 1564 de 2012 (VERIFICADA (existencia)) para el trámite de sucesiones y procesos de familia; Ley 1098 de 2006, Código de Infancia y Adolescencia (PENDIENTE). Regla transversal: el interés superior del menor y el trato respetuoso de las personas implicadas.
 
 Riesgos típicos: heredero no identificado en la sucesión; inventario incompleto; avalúo sin fecha de corte; alimentos sin soporte de necesidad y capacidad; custodia sin evaluación del interés superior; liquidación de sociedad patrimonial sin fecha de inicio verificada.
 

@@ -2,13 +2,13 @@
 
 Conectores y técnicas de esta parte. Civil: Croma corte_suprema_rulings_search, Croma pjud_civil_court_rulings_search; técnicas B6, D8. Comercial y societario: Croma rues_entity_by_nit, Croma supersociedades_company, Croma supersociedades_relatoria_documents_search; técnicas I2, I3. Bancario y seguros: Croma superfinanciera_doctrine_search, Croma superfinanciera_regulations_search; técnicas I4, I9. Consumidor y competencia: Croma sic_relatoria_rulings_search; técnicas B11, H1. Datos y tecnología: Croma sic_sentencias_rulings_search; técnicas C13, K11. Propiedad intelectual: Croma sic_ip_trademarks_search, Croma sic_ip_patents_search; técnicas A9, C6. Ambiental, minero-energético y servicios públicos: Croma samai_rulings_search, Croma consejo_estado_rulings_search; técnicas H3, G6. Inmobiliario: Croma igac_property, Croma rues_entity_by_nit; técnicas A8, I6. Salud: Croma invima_registrations_search, Croma pjud_civil_court_rulings_search; técnicas H3, K7. Arbitraje: Croma ccb_arbitration_awards_search; técnicas B13, G7. Internacional y compliance: Croma ofac_sanctions_screen (solo como aviso), Croma ofac_sanctions_search, Legal_Data_Hunter search (comparado); técnicas I9, G9, K1. Todas las herramientas se cargan con ToolSearch y siguen las reglas de 07-conectores.md.
 
-Convención de estados. Idéntica a 03a: VERIFICADA EXISTENCIA significa que el repositorio confirma la existencia de la norma, no su texto ni su vigencia. PENDIENTE significa no confirmada. Ningún artículo se cita sin confirmación en fuente oficial.
+Convención de estados. Idéntica a 03a: VERIFICADA (existencia) significa que el repositorio confirma la existencia de la norma, no su texto ni su vigencia. PENDIENTE significa no confirmada. Ningún artículo se cita sin confirmación en fuente oficial.
 
 ## 7. Derecho civil
 
 Alcance: obligaciones, contratos, responsabilidad civil contractual y extracontractual, derechos reales, posesión, prescripción y procesal civil.
 
-Normas de partida: Código Civil (PENDIENTE de texto consolidado); Código General del Proceso, Ley 1564 de 2012 (VERIFICADA EXISTENCIA); Ley 1480 de 2011 para relaciones de consumo (VERIFICADA EXISTENCIA).
+Normas de partida: Código Civil (PENDIENTE de texto consolidado); Código General del Proceso, Ley 1564 de 2012 (VERIFICADA (existencia)); Ley 1480 de 2011 para relaciones de consumo (VERIFICADA (existencia)).
 
 Riesgos típicos: prescripción mal computada; nulidad absoluta invocada como relativa; responsabilidad solidaria sin fundamento; contrato sin prueba de solemnidad; pretensión indemnizatoria sin cuantificación ni juramento estimatorio.
 
@@ -56,7 +56,7 @@ Subramas y meta-prompts.
 
 Alcance: contratos bancarios, operaciones de crédito, captación, reclamaciones frente a entidades vigiladas, seguros y reclamación de siniestros.
 
-Normas de partida: Estatuto Orgánico del Sistema Financiero (PENDIENTE); Código de Comercio sobre seguros (PENDIENTE); normas de la Superintendencia Financiera (PENDIENTE de versión vigente); Ley 1480 de 2011 para consumidores financieros (VERIFICADA EXISTENCIA, artículos PENDIENTE).
+Normas de partida: Estatuto Orgánico del Sistema Financiero (PENDIENTE); Código de Comercio sobre seguros (PENDIENTE); normas de la Superintendencia Financiera (PENDIENTE de versión vigente); Ley 1480 de 2011 para consumidores financieros (VERIFICADA (existencia), artículos PENDIENTE).
 
 Riesgos típicos: reclamación sin agotar el requisito previo ante la entidad; cobro de intereses no verificados; cláusula de seguros con exclusión no destacada; cesión de crédito sin notificación; vencimiento de término de objeción de la aseguradora.
 
@@ -70,7 +70,7 @@ Subramas y meta-prompts.
 
 Alcance: relaciones de consumo, garantías, cláusulas abusivas, publicidad engañosa, prácticas restrictivas de la competencia y competencia desleal.
 
-Normas de partida: Ley 1480 de 2011, Estatuto del Consumidor (VERIFICADA EXISTENCIA, artículos PENDIENTE); Decreto 2153 de 1992 y normas de la Superintendencia de Industria y Comercio sobre competencia (PENDIENTE); Ley 256 de 1996 sobre competencia desleal (PENDIENTE).
+Normas de partida: Ley 1480 de 2011, Estatuto del Consumidor (VERIFICADA (existencia), artículos PENDIENTE); Decreto 2153 de 1992 y normas de la Superintendencia de Industria y Comercio sobre competencia (PENDIENTE); Ley 256 de 1996 sobre competencia desleal (PENDIENTE).
 
 Riesgos típicos: cláusula abusiva en contrato de adhesión; garantía incumplida sin trámite; publicidad que no soporta sus afirmaciones; concentración sin notificación; acuerdo colusorio no documentado.
 
@@ -88,7 +88,7 @@ Subramas y meta-prompts.
 
 Alcance: tratamiento de datos personales, habeas data financiero, transferencias internacionales, comercio electrónico, firma digital, uso de sistemas de inteligencia artificial en procesos jurídicos y corporativos.
 
-Normas de partida: Ley 1581 de 2012, protección de datos personales (VERIFICADA EXISTENCIA; artículos PENDIENTE); Ley 1266 de 2008, habeas data financiero (PENDIENTE); Ley 527 de 1999, comercio electrónico (PENDIENTE); decretos reglamentarios de la Ley 1581 (PENDIENTE); guías de la Superintendencia de Industria y Comercio (PENDIENTE de versión vigente).
+Normas de partida: Ley 1581 de 2012, protección de datos personales (VERIFICADA (existencia); artículos PENDIENTE); Ley 1266 de 2008, habeas data financiero (PENDIENTE); Ley 527 de 1999, comercio electrónico (PENDIENTE); decretos reglamentarios de la Ley 1581 (PENDIENTE); guías de la Superintendencia de Industria y Comercio (PENDIENTE de versión vigente).
 
 Riesgos típicos: tratamiento sin autorización o finalidad documentada; encargado sin contrato de transmisión; transferencia internacional sin garantía; política de tratamiento desactualizada; datos sensibles sin base reforzada; uso de datos de clientes en herramientas de IA sin acuerdo de confidencialidad.
 
@@ -170,7 +170,7 @@ Subramas y meta-prompts.
 
 Alcance: pactos arbitrales, conciliación extrajudicial, mediación, negociación previa y requisitos de procedibilidad.
 
-Normas de partida: Ley 1563 de 2012, arbitraje (PENDIENTE); Ley 2220 de 2022, conciliación (PENDIENTE); Ley 1564 de 2012 para la conciliación judicial (VERIFICADA EXISTENCIA, artículos PENDIENTE); normas de procedibilidad vigentes a la fecha (PENDIENTE).
+Normas de partida: Ley 1563 de 2012, arbitraje (PENDIENTE); Ley 2220 de 2022, conciliación (PENDIENTE); Ley 1564 de 2012 para la conciliación judicial (VERIFICADA (existencia), artículos PENDIENTE); normas de procedibilidad vigentes a la fecha (PENDIENTE).
 
 Riesgos típicos: cláusula arbitral patológica (mal redactada); conciliación sin acta o sin requisito; requisito de procedibilidad omitido con sanción de inadmisión.
 
@@ -184,7 +184,7 @@ Subramas y meta-prompts.
 
 Alcance: ley aplicable a contratos internacionales, jurisdicción, reconocimiento de sentencias extranjeras, cumplimiento transfronterizo, sanciones y debida diligencia.
 
-Normas de partida: normas de derecho internacional privado colombiano (PENDIENTE de fuente); Código General del Proceso para exequátur y reconocimiento (VERIFICADA EXISTENCIA, artículos PENDIENTE); Ley 1778 de 2016 (PENDIENTE); normas de la Superintendencia de Sociedades sobre sistemas de riesgo (PENDIENTE de versión vigente).
+Normas de partida: normas de derecho internacional privado colombiano (PENDIENTE de fuente); Código General del Proceso para exequátur y reconocimiento (VERIFICADA (existencia), artículos PENDIENTE); Ley 1778 de 2016 (PENDIENTE); normas de la Superintendencia de Sociedades sobre sistemas de riesgo (PENDIENTE de versión vigente).
 
 Riesgos típicos: ley aplicable no pactada; cláusula de jurisdicción incompatible con la ejecución; sanción internacional no verificada en contraparte; debida diligencia de terceros omitida.
 

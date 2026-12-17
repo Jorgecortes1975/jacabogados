@@ -16,7 +16,7 @@ ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Derecho colombiano. Uso interno. Nin
 
 05-escritos-corporativos.md. Documentos para empresa: estatutos, actas, poderes, compraventa de participaciones, acuerdo de accionistas, contratos de servicios, distribución, confidencialidad, term sheet, políticas, respuesta a requerimientos, opiniones legales, memorandos al órgano de dirección, matriz de riesgos, plan de crisis y comunicados. Cada documento con su meta-prompt.
 
-06-verificacion-normas.md. Tabla consolidada de normas con su estado (VERIFICADA EXISTENCIA o PENDIENTE), procedimiento de confirmación en fuentes oficiales y herramientas del repositorio.
+06-verificacion-normas.md. Tabla consolidada de normas con su estado (VERIFICADA (existencia) o PENDIENTE), procedimiento de confirmación en fuentes oficiales y herramientas del repositorio.
 
 07-conectores.md. Conectores con sus herramientas exactas por tarea (jurisprudencia, normas, doctrina, empresa, expediente, búsqueda web), reglas de privacidad, Matter Lock y control de escrituras. Es el archivo que el motor y las partes invocan directamente.
 
@@ -38,7 +38,7 @@ PASS_AUTOMATICO: ningún control mecánico halló fallos. No equivale a PASS.
 
 PASS: se alcanza solo con la revisión final del abogado responsable.
 
-VERIFICADA EXISTENCIA: la norma existe con ese número y título según la fuente consultada. No se afirma su texto ni su vigencia.
+VERIFICADA (existencia): la norma existe con ese número y título según la fuente consultada. No se afirma su texto ni su vigencia.
 
 PENDIENTE: sin confirmación en fuente oficial. No significa que no exista.
 

@@ -258,6 +258,12 @@ K11. Límite de contexto y memoria. Un modelo puede mezclar información de dos 
 
 K12. Prueba de sicofancia. Pedir la conclusión sin el contexto del usuario, y comparar. Si la conclusión cambia solo porque el usuario prefiere otra, la respuesta depende de la preferencia y no de la prueba.
 
+K13. Respaldo de cada estado. Antes de escribir que un archivo, una base o una norma tiene un estado (verificada, pendiente, vigente, existente), buscar en la fuente la palabra o el dato y anotar la ruta o la salida. Ejemplo real de este manual: la tabla 06 atribuía al repositorio el término "VERIFICADA EXISTENCIA", y una búsqueda posterior no lo encontró en ningún archivo. El repositorio usa "VERIFICADA" en skills-abogados-colombia/README.md y el catálogo normas_col/datos/catalogo_funcion_publica.json. Un término no leído no se atribuye.
+
+K14. Verificación de atributos por herramienta. Un conector no es lo que su nombre sugiere. Antes de usarlo, leer su descripción. Ejemplo real: pgfn_debts_search y mte_employer se habían listado como colombianos y su descripción indica Brasil. Cada atributo (país, función, cobertura) se confirma en la descripción o en la fuente.
+
+K15. Inventario de lo no leído. Al final de cada producto, declarar qué archivos, documentos o páginas no se leyeron completos (ejemplo: un documento de 200 000 caracteres leído solo en su resumen). Lo no leído no se resume como si se conociera.
+
 ## M. Técnicas de construcción de meta-prompts
 
 Estas técnicas determinan la calidad de un meta-prompt. Un meta-prompt es una instrucción que produce una instrucción o un documento, así que debe fijar el rol, el alcance, la entrada, la salida, los controles y el modo de fallo.
@@ -294,6 +300,6 @@ L4. Separación entre texto para el cliente y nota interna. La nota interna cont
 
 ## Índice rápido de técnicas
 
-Análisis: A1 a A9. Argumentación: B1 a B14. Validación: C1 a C14. Redacción: D1 a D14. Anti-vicios: E (doce vicios y sus pruebas, incluidos la precisión falsa, la deriva de entidades y la sicofancia). Salida: F1 a F5 y L1 a L4. Estrategia de decisión y corporativo: G1 a G9 e I1 a I9. Estrategia: G1 a G9. Alta corte: H1 a H8. Corporativo y financiero: I1 a I9 (ya indicado arriba, se conserva el orden). Control de IA: K1 a K12. Meta-prompts: M1 a M10.
+Análisis: A1 a A9. Argumentación: B1 a B14. Validación: C1 a C14. Redacción: D1 a D14. Anti-vicios: E (doce vicios y sus pruebas, incluidos la precisión falsa, la deriva de entidades y la sicofancia). Salida: F1 a F5 y L1 a L4. Estrategia de decisión y corporativo: G1 a G9 e I1 a I9. Estrategia: G1 a G9. Alta corte: H1 a H8. Corporativo y financiero: I1 a I9 (ya indicado arriba, se conserva el orden). Control de IA: K1 a K15. Meta-prompts: M1 a M10.
 
 Nota de estilo para el uso de esta biblioteca: en los documentos finales no se citan los códigos de técnica al lector externo. Los códigos son para el equipo y para la trazabilidad interna del control de calidad.
