@@ -45,7 +45,7 @@
         "inteligencia": {
           "clasificacion": "ML-basada",
           "precision": "no medida",
-          "tiempo_respuesta": "< 100ms"
+          "tiempo_respuesta": "no medido"
         }
       },
       "nivel_3_agentes_especializados": {
@@ -79,7 +79,7 @@
           ],
           "precision": "no medida",
           "validacion_jac": true,
-          "tiempo_respuesta_promedio": "4.5 minutos"
+          "tiempo_respuesta_promedio": "no medido"
         },
         "mercantil": {
           "nombre": "Agente Mercantil y Corporativo",
@@ -247,6 +247,7 @@
       "auditoria_completa": true
     },
     "metricas": {
+      "estado_verificado": "valores declarados; sin medición ni implementación verificada en este repositorio",
       "precision_general": "no medida",
       "fuentes_integradas_total": "no medido",
       "documentos_accesibles": "no medido",
@@ -254,11 +255,12 @@
       "agentes_activos": 6,
       "sub_agentes_totales": 18,
       "canales_entrada": 6,
-      "tiempo_respuesta_promedio": "4.5 minutos",
+      "tiempo_respuesta_promedio": "no medido",
       "uptime": "no medido",
       "disponibilidad": "24/7"
     },
     "escalabilidad": {
+      "estado_verificado": "declarado, sin implementación verificada en este repositorio",
       "arquitectura": "microservicios",
       "contenedores": "docker",
       "orquestacion": "kubernetes",
@@ -270,6 +272,7 @@
       "carga_simultanea": "no medida"
     },
     "seguridad": {
+      "estado_verificado": "declarado, sin implementación verificada en este repositorio",
       "encriptacion": "AES-256",
       "autenticacion": "OAuth 2.0 + JWT",
       "autorizacion": "RBAC",
@@ -296,8 +299,8 @@
         "pendiente_api": "meta-whatsapp-business"
       },
       "erp": {
-        "sap": "conectado",
-        "odoo": "conectado",
+        "sap": "no implementado",
+        "odoo": "no implementado",
         "locales": "configurable"
       },
       "gestora_documental": {
@@ -306,6 +309,7 @@
       }
     },
     "monitoreo": {
+      "estado_verificado": "declarado, sin implementación verificada en este repositorio",
       "dashboard_url": "http://localhost:3000",
       "logs": "elk-stack",
       "metricas": "prometheus",
@@ -314,6 +318,7 @@
       "uptime_monitoring": "24/7"
     },
     "configuracion_automatica": {
+      "estado_verificado": "declarado, sin implementación verificada en este repositorio",
       "setup_inicial": "automatizado",
       "provision_agentes": "terraform",
       "orquestacion": "ansible",

@@ -25,7 +25,7 @@
             "corte-suprema"
           ],
           "validacion": true,
-          "tiempoRespuesta": "2-5 minutos"
+          "tiempoRespuesta": "no medido"
         },
         "consulta-normas": {
           "descripcion": "Consulta leyes, decretos y resoluciones vigentes",
@@ -34,25 +34,25 @@
             "diario-oficial"
           ],
           "validacion": true,
-          "tiempoRespuesta": "1-3 minutos"
+          "tiempoRespuesta": "no medido"
         },
         "analisis-caso": {
           "descripcion": "Analiza un caso contra jurisprudencia oficial",
           "fuentes": "todas",
           "validacion": true,
-          "tiempoRespuesta": "5-10 minutos"
+          "tiempoRespuesta": "no medido"
         },
         "verificacion-datos": {
           "descripcion": "Verifica información legal contra múltiples fuentes",
           "fuentes": "todas",
           "validacion": true,
-          "tiempoRespuesta": "3-5 minutos"
+          "tiempoRespuesta": "no medido"
         },
         "generacion-reportes": {
           "descripcion": "Genera reportes jurídicos documentados y citable",
           "fuentes": "todas",
           "validacion": true,
-          "tiempoRespuesta": "10-15 minutos"
+          "tiempoRespuesta": "no medido"
         }
       },
       "verificacionDatos": {
@@ -79,7 +79,7 @@
         "registroAuditoriaCompleto": true,
         "logeoTodosAccesos": true,
         "proteccionDatosPersonales": true,
-        "cumplimientoLey1581": true
+        "cumplimientoLey1581": "no verificado"
       },
       "limites": {
         "maxCaracteresRespuesta": 50000,
@@ -118,7 +118,7 @@
   },
   "metricas": {
     "precisonRespuestas": "no medida",
-    "tiempoPromedioBusqueda": "4.5 minutos",
+    "tiempoPromedioBusqueda": "no medido",
     "fuentesIntegradas": 9,
     "documentosAccesibles": "no medido",
     "jurisdiccionesInformacion": "Colombia",
