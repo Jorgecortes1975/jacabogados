@@ -79,7 +79,7 @@ class LEXASuperRouter {
             ruta: '~/agents/tributario/',
             funciones: ['impuestos', 'DIAN', 'compliance-tributario'],
             sub_agentes: ['analista-impuestos', 'redactor-tributario', 'validator-dian'],
-            fuentes: ['DIAN', 'suin-normativo', 'legal-data-hunter'],
+            fuentes: ['DIAN', 'suin-normativo'],
             estado: 'nuevo'
           },
           ambiental: {
@@ -110,7 +110,7 @@ class LEXASuperRouter {
       validacion: {
         enabled: true,
         requiereJACValidation: true,
-        contra_fuentes: ['SUIN', 'LexisNexis', 'Juriscol', 'Legal Data Hunter'],
+        contra_fuentes: ['SUIN', 'Juriscol'],
         firma_digital: true
       }
     };
@@ -209,7 +209,7 @@ ARQUITECTURA DE 3 CAPAS:
 │ • Validator JAC  │ • Investigador   │ • Summarizer     │ • Validator DIAN   │ • Validator      │ • Validator      │
 │                  │                  │                  │                    │                  │                  │
 │ Fuentes: 9       │ Fuentes: 4       │ Generador        │ Fuentes: DIAN      │ Fuentes: 3       │ Fuentes: 5       │
-│ oficiales        │ oficiales        │ automático       │ · SUIN · LDH       │ oficiales        │ oficiales        │
+│ oficiales        │ oficiales        │ automático       │ · SUIN            │ oficiales        │ oficiales        │
 └──────────────────┴──────────────────┴──────────────────┴────────────────────┴──────────────────┴──────────────────┘
 
 FLUJO DE MENSAJES:

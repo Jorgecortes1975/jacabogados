@@ -153,7 +153,7 @@ Configuración completa del ecosistema:
 | escritos, tutelas, laboral | **JURÍDICO** | 9 oficiales |
 | contratos, SAS, comercial | **MERCANTIL** | 4 oficiales |
 | correos, reportes | **EMAIL** | Generador propio |
-| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN + LDH |
+| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN |
 | ambiental, licencias | **AMBIENTAL** | Autoridades ambientales |
 | laboral, nómina | **LABORAL** | 5 oficiales |
 
@@ -180,7 +180,7 @@ $ node lexa-super-router.js procesar "¿Qué obligaciones fiscales tengo como SA
 RESULTADO:
   ✓ Clasificado a: TRIBUTARIO
   ✓ Sub-agentes: Analista + Redactor + Validator DIAN
-  ✓ Fuentes: DIAN + SUIN + Legal Data Hunter
+  ✓ Fuentes: DIAN + SUIN
   ✓ API DIAN: Integrada
 ```
 

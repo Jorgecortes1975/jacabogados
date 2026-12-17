@@ -120,7 +120,7 @@ Sub-agentes:
   • Redactor tributario
   • Validator DIAN
 
-Fuentes: DIAN · SUIN · Legal Data Hunter
+Fuentes: DIAN · SUIN
 API DIAN: Integrada
 ```
 
@@ -166,7 +166,7 @@ Fuentes: 5 oficiales
 | escritos, tutelas, laboral | **JURÍDICO** | 9 oficiales |
 | contratos, SAS, comercial | **MERCANTIL** | 4 oficiales |
 | correos, reportes | **EMAIL** | Generador propio |
-| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN + LDH |
+| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN |
 | ambiental, licencias | **AMBIENTAL** | Autoridades ambientales |
 | laboral, nómina, conflictos | **LABORAL** | 5 oficiales |
 | `[REQUIERE VALIDACIÓN JAC]` | **JURÍDICO + JAC-VALIDATOR** | Todas las fuentes |
@@ -238,7 +238,7 @@ NIVEL 3: Jorge Cortés (Propietario)
 
 **Garantías:**
 ✓ Validación múltiple obligatoria
-✓ Contra fuentes oficiales (LexisNexis, SUIN, etc.)
+✓ Contra fuentes oficiales (SUIN, etc.)
 ✓ Firma digital integrada
 ✓ Auditoría completa e inmutable
 

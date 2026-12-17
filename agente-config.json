@@ -22,8 +22,7 @@
           "fuentes": [
             "corte-constitucional",
             "consejo-estado",
-            "corte-suprema",
-            "legal-data-hunter"
+            "corte-suprema"
           ],
           "validacion": true,
           "tiempoRespuesta": "2-5 minutos"
@@ -32,8 +31,7 @@
           "descripcion": "Consulta leyes, decretos y resoluciones vigentes",
           "fuentes": [
             "suin-normativo",
-            "diario-oficial",
-            "legal-data-hunter"
+            "diario-oficial"
           ],
           "validacion": true,
           "tiempoRespuesta": "1-3 minutos"
@@ -69,7 +67,6 @@
         "corte-constitucional",
         "consejo-estado",
         "corte-suprema",
-        "legal-data-hunter",
         "diario-oficial",
         "suin-normativo",
         "congreso-republica",
@@ -112,7 +109,11 @@
       "tiempoEstimado": "15-30 minutos",
       "fuentes": 5,
       "validacion": "exhaustiva",
-      "incluye": ["jurisprudencia", "normativa", "análisis"]
+      "incluye": [
+        "jurisprudencia",
+        "normativa",
+        "análisis"
+      ]
     }
   },
   "metricas": {
