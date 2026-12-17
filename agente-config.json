@@ -22,8 +22,7 @@
           "fuentes": [
             "corte-constitucional",
             "consejo-estado",
-            "corte-suprema",
-            "legal-data-hunter"
+            "corte-suprema"
           ],
           "validacion": true,
           "tiempoRespuesta": "2-5 minutos"
@@ -32,8 +31,7 @@
           "descripcion": "Consulta leyes, decretos y resoluciones vigentes",
           "fuentes": [
             "suin-normativo",
-            "diario-oficial",
-            "legal-data-hunter"
+            "diario-oficial"
           ],
           "validacion": true,
           "tiempoRespuesta": "1-3 minutos"
@@ -69,7 +67,6 @@
         "corte-constitucional",
         "consejo-estado",
         "corte-suprema",
-        "legal-data-hunter",
         "diario-oficial",
         "suin-normativo",
         "congreso-republica",
@@ -82,7 +79,7 @@
         "registroAuditoriaCompleto": true,
         "logeoTodosAccesos": true,
         "proteccionDatosPersonales": true,
-        "cumplimientoGDPR": true
+        "cumplimientoLey1581": true
       },
       "limites": {
         "maxCaracteresRespuesta": 50000,
@@ -112,15 +109,19 @@
       "tiempoEstimado": "15-30 minutos",
       "fuentes": 5,
       "validacion": "exhaustiva",
-      "incluye": ["jurisprudencia", "normativa", "análisis"]
+      "incluye": [
+        "jurisprudencia",
+        "normativa",
+        "análisis"
+      ]
     }
   },
   "metricas": {
-    "precisonRespuestas": "99.2%",
+    "precisonRespuestas": "no medida",
     "tiempoPromedioBusqueda": "4.5 minutos",
     "fuentesIntegradas": 9,
-    "documentosAccesibles": "38M+",
-    "jurisdiccionesInformacion": 230,
+    "documentosAccesibles": "no medido",
+    "jurisdiccionesInformacion": "Colombia",
     "actualizacionesDiarias": true
   },
   "configuracionLogging": {

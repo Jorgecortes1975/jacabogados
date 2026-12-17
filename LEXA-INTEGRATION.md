@@ -39,7 +39,7 @@ Sistema de **entrada única con 6 agentes especializados** que operan de forma a
 ### **CAPA 2: Super Router**
 Punto de entrada único que:
 - Recibe mensajes de 6 canales diferentes
-- Clasifica automáticamente (99.2% precisión)
+- Clasifica automáticamente (precisión no medida)
 - Despacha al agente correcto
 - Prioriza consultas urgentes
 - Enruta validaciones JAC
@@ -69,7 +69,7 @@ Sub-agentes:
   • JAC Validator (validación final)
 
 Fuentes: 9 oficiales (Corte Const., Suprema, etc.)
-Precisión: 99.2%
+Precisión: no medida
 Tiempo: 4.5 min promedio
 Validación: SÍ (múltiple)
 ```
@@ -120,7 +120,7 @@ Sub-agentes:
   • Redactor tributario
   • Validator DIAN
 
-Fuentes: DIAN · SUIN · Legal Data Hunter
+Fuentes: DIAN · SUIN
 API DIAN: Integrada
 ```
 
@@ -166,7 +166,7 @@ Fuentes: 5 oficiales
 | escritos, tutelas, laboral | **JURÍDICO** | 9 oficiales |
 | contratos, SAS, comercial | **MERCANTIL** | 4 oficiales |
 | correos, reportes | **EMAIL** | Generador propio |
-| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN + LDH |
+| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN |
 | ambiental, licencias | **AMBIENTAL** | Autoridades ambientales |
 | laboral, nómina, conflictos | **LABORAL** | 5 oficiales |
 | `[REQUIERE VALIDACIÓN JAC]` | **JURÍDICO + JAC-VALIDATOR** | Todas las fuentes |
@@ -238,7 +238,7 @@ NIVEL 3: Jorge Cortés (Propietario)
 
 **Garantías:**
 ✓ Validación múltiple obligatoria
-✓ Contra fuentes oficiales (LexisNexis, SUIN, etc.)
+✓ Contra fuentes oficiales (SUIN, etc.)
 ✓ Firma digital integrada
 ✓ Auditoría completa e inmutable
 
@@ -248,17 +248,17 @@ NIVEL 3: Jorge Cortés (Propietario)
 
 | Métrica | Valor |
 |---------|-------|
-| **Precisión General** | 99.2% |
+| **Precisión General** | no medida |
 | **Agentes Activos** | 6 |
 | **Sub-agentes Totales** | 18 |
-| **Fuentes Integradas** | 30+ |
-| **Documentos Accesibles** | 38M+ |
-| **Jurisdicciones** | 230+ |
+| **Fuentes Integradas** | no medido |
+| **Documentos Accesibles** | no medido |
+| **Jurisdicciones** | Colombia |
 | **Canales de Entrada** | 6 |
 | **Tiempo Respuesta Promedio** | 4.5 min |
-| **Uptime** | 99.9% |
+| **Uptime** | no medido |
 | **Disponibilidad** | 24/7 |
-| **Carga Simultánea** | 10,000+ usuarios |
+| **Carga Simultánea** | no medida |
 
 ---
 
@@ -286,7 +286,7 @@ El ecosistema LEXA v2.0 se configura automáticamente con:
 ✓ Encriptación AES-256
 ✓ Autenticación OAuth 2.0 + JWT
 ✓ Autorización RBAC
-✓ GDPR + Habeas Data
+✓ Ley 1581 de 2012 (Habeas Data)
 ✓ Hashicorp Vault para secretos
 ✓ ELK Stack para logs de seguridad
 ✓ Pentesting trimestral
@@ -396,7 +396,7 @@ Redis (caching)
     ↓
 RabbitMQ (cola de mensajes)
     ↓
-Soporta: 10,000+ usuarios simultáneos
+Soporta: carga simultánea no medida
 ```
 
 ---
@@ -442,10 +442,10 @@ Soporta: 10,000+ usuarios simultáneos
 ## ✨ Ventajas Competitivas
 
 ✅ **Entrada Única** para 6 servicios diferentes
-✅ **Clasificación Automática** (99.2% precisión)
+✅ **Clasificación Automática** (precisión no medida)
 ✅ **Validación Múltiple** contra fuentes oficiales
-✅ **Disponibilidad 24/7** con 99.9% uptime
-✅ **Escalabilidad** para 10,000+ usuarios
+✅ **Disponibilidad 24/7** (uptime no medido)
+✅ **Escalabilidad** (carga simultánea no medida)
 ✅ **Seguridad** nivel empresarial
 ✅ **Integración** con ERPs y portales
 ✅ **Auditoría Completa** de todas las operaciones

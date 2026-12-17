@@ -58,15 +58,6 @@ class AgentJuridicoEspecializado {
         contenido: ['jurisprudencia', 'sentencias', 'providencias'],
         verificado: true,
       },
-      'legal-data-hunter': {
-        type: 'mcp',
-        servidor: 'legal-data-hunter',
-        fuente: 'Legal Data Hunter - Base de datos multijurisdiccional',
-        contenido: ['jurisprudencia', 'leyes', 'normas', 'decretos', 'resoluciones'],
-        jurisdicciones: 230,
-        documentos: '38M+',
-        verificado: true,
-      },
       'diario-oficial': {
         type: 'http',
         url: 'https://www.diariooficial.gov.co',
@@ -138,12 +129,12 @@ class AgentJuridicoEspecializado {
       capacidades: {
         'busqueda-jurisprudencia': {
           descripcion: 'Busca sentencias en bases de datos oficiales',
-          fuentes: ['corte-constitucional', 'consejo-estado', 'corte-suprema', 'legal-data-hunter'],
+          fuentes: ['corte-constitucional', 'consejo-estado', 'corte-suprema'],
           validacion: true
         },
         'consulta-normas': {
           descripcion: 'Consulta leyes, decretos y resoluciones',
-          fuentes: ['suin-normativo', 'diario-oficial', 'legal-data-hunter'],
+          fuentes: ['suin-normativo', 'diario-oficial'],
           validacion: true
         },
         'analisis-caso': {
@@ -274,7 +265,6 @@ FUENTES INTEGRADAS: ${Object.keys(this.config.transports).length}
   • Corte Constitucional
   • Corte Suprema de Justicia
   • Consejo de Estado
-  • Legal Data Hunter (230+ jurisdicciones, 38M+ documentos)
   • Diario Oficial
   • SUIN (Sistema Único de Información Normativa)
   • Y más...

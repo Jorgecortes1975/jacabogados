@@ -41,7 +41,7 @@ Un **ecosistema autónomo** de agentes especializados que integra:
 - ✅ **Agente Laboral** para conflictos laborales
 - ✅ **Agente Email** para comunicaciones
 
-**Todo en una sola entrada**, clasificación automática (99.2%), validación JAC integrada, y operación continua.
+**Todo en una sola entrada**, clasificación automática (precisión no medida), validación JAC integrada, y operación continua.
 
 ---
 
@@ -153,7 +153,7 @@ Configuración completa del ecosistema:
 | escritos, tutelas, laboral | **JURÍDICO** | 9 oficiales |
 | contratos, SAS, comercial | **MERCANTIL** | 4 oficiales |
 | correos, reportes | **EMAIL** | Generador propio |
-| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN + LDH |
+| impuestos, DIAN, tributario | **TRIBUTARIO** | DIAN + SUIN |
 | ambiental, licencias | **AMBIENTAL** | Autoridades ambientales |
 | laboral, nómina | **LABORAL** | 5 oficiales |
 
@@ -170,7 +170,7 @@ RESULTADO:
   ✓ Sub-agentes: Investigador + Redactor + Validator
   ✓ Fuentes: 9 oficiales colombianas
   ✓ Tiempo: 4.5 minutos promedio
-  ✓ Precisión: 99.2%
+  ✓ Precisión: no medida
 ```
 
 ### **Ejemplo 2: Consulta Tributaria**
@@ -180,7 +180,7 @@ $ node lexa-super-router.js procesar "¿Qué obligaciones fiscales tengo como SA
 RESULTADO:
   ✓ Clasificado a: TRIBUTARIO
   ✓ Sub-agentes: Analista + Redactor + Validator DIAN
-  ✓ Fuentes: DIAN + SUIN + Legal Data Hunter
+  ✓ Fuentes: DIAN + SUIN
   ✓ API DIAN: Integrada
 ```
 
@@ -217,16 +217,16 @@ Garantía: Información 100% verificable
 
 | Métrica | Valor |
 |---------|-------|
-| Precisión | 99.2% |
+| Precisión | no medida |
 | Agentes | 6 |
 | Sub-agentes | 18 |
-| Fuentes Integradas | 30+ |
-| Documentos Accesibles | 38M+ |
-| Jurisdicciones | 230+ |
-| Uptime | 99.9% |
+| Fuentes Integradas | no medido |
+| Documentos Accesibles | no medido |
+| Jurisdicciones | Colombia |
+| Uptime | no medido |
 | Disponibilidad | 24/7 |
 | Tiempo Respuesta | 4.5 min |
-| Carga Simultánea | 10,000+ usuarios |
+| Carga Simultánea | no medida |
 
 ---
 
@@ -259,7 +259,7 @@ El sistema se configura automáticamente con:
 
 ✓ Encriptación AES-256
 ✓ Autenticación OAuth 2.0 + JWT
-✓ GDPR + Habeas Data compliance
+✓ Ley 1581 de 2012 (Habeas Data) compliance
 ✓ Auditoría completa e inmutable
 ✓ Firma digital integrada
 ✓ Pentesting trimestral
@@ -327,10 +327,10 @@ node agente-juridico-especializado.js fuentes
 ## 🏆 Ventajas Competitivas
 
 ✓ **Entrada Única** para 6 servicios diferentes
-✓ **Clasificación Automática** (99.2% precisión)
+✓ **Clasificación Automática** (precisión no medida)
 ✓ **Validación Múltiple** contra fuentes oficiales
 ✓ **Operación 24/7** sin intervención humana
-✓ **Escalabilidad** para 10,000+ usuarios
+✓ **Escalabilidad** (carga simultánea no medida)
 ✓ **Seguridad** nivel empresarial
 ✓ **Integración** con ERP y portales
 ✓ **Auditoría Completa** de todas las operaciones

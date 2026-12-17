@@ -44,7 +44,7 @@
         "estado": "habilitado",
         "inteligencia": {
           "clasificacion": "ML-basada",
-          "precision": "99.2%",
+          "precision": "no medida",
           "tiempo_respuesta": "< 100ms"
         }
       },
@@ -71,14 +71,13 @@
             "corte-constitucional",
             "consejo-estado",
             "corte-suprema",
-            "legal-data-hunter",
             "diario-oficial",
             "suin-normativo",
             "congreso-republica",
             "superintendencia-sociedades",
             "ministerio-interior"
           ],
-          "precision": "99.2%",
+          "precision": "no medida",
           "validacion_jac": true,
           "tiempo_respuesta_promedio": "4.5 minutos"
         },
@@ -119,8 +118,7 @@
             "email-drafter",
             "email-summarizer"
           ],
-          "voz_institucional": "voz-jac-bufete.md",
-          "estado": "operativo"
+          "voz_institucional": "voz-jac-bufete.md"
         },
         "tributario": {
           "nombre": "Agente Tributario y Fiscal",
@@ -142,11 +140,14 @@
           "fuentes_integradas": 3,
           "fuentes": [
             "dian-oficial",
-            "suin-normativo",
-            "legal-data-hunter"
+            "suin-normativo"
           ],
           "api_dian": true,
-          "integracion_erp": ["SAP", "Odoo", "contabilidad-local"]
+          "integracion_erp": [
+            "SAP",
+            "Odoo",
+            "contabilidad-local"
+          ]
         },
         "ambiental": {
           "nombre": "Agente Ambiental",
@@ -168,10 +169,13 @@
           "fuentes_integradas": 3,
           "fuentes": [
             "ministerio-ambiente",
-            "autoridades-ambientales",
-            "legal-data-hunter"
+            "autoridades-ambientales"
           ],
-          "regulaciones": ["ISO-14001", "CONPES", "Ramsar"]
+          "regulaciones": [
+            "ISO-14001",
+            "CONPES",
+            "Ramsar"
+          ]
         },
         "laboral": {
           "nombre": "Agente Laboral Avanzado",
@@ -195,8 +199,7 @@
             "ministerio-trabajo",
             "suin-normativo",
             "jurisprudencia-laboral",
-            "superintendencia-sociedades",
-            "legal-data-hunter"
+            "superintendencia-sociedades"
           ],
           "jurisprudencia_especializada": true
         }
@@ -235,7 +238,6 @@
       "nivel_2_sub_agente": "Validación especializada por sub-agente",
       "nivel_3_jorge": "Validación final por Jorge Cortés (propietario)",
       "contra_fuentes": [
-        "LexisNexis Colombia",
         "SUIN-Juriscol",
         "Jurisprudencia oficial",
         "Normativa vigente"
@@ -245,15 +247,15 @@
       "auditoria_completa": true
     },
     "metricas": {
-      "precision_general": "99.2%",
-      "fuentes_integradas_total": "30+",
-      "documentos_accesibles": "38M+",
-      "jurisdicciones": "230+",
+      "precision_general": "no medida",
+      "fuentes_integradas_total": "no medido",
+      "documentos_accesibles": "no medido",
+      "jurisdicciones": "Colombia",
       "agentes_activos": 6,
       "sub_agentes_totales": 18,
       "canales_entrada": 6,
       "tiempo_respuesta_promedio": "4.5 minutos",
-      "uptime": "99.9%",
+      "uptime": "no medido",
       "disponibilidad": "24/7"
     },
     "escalabilidad": {
@@ -265,13 +267,13 @@
       "cola_mensajes": "rabbitmq",
       "escalado_horizontal": true,
       "escalado_vertical": true,
-      "carga_simultanea": "10,000+ usuarios"
+      "carga_simultanea": "no medida"
     },
     "seguridad": {
       "encriptacion": "AES-256",
       "autenticacion": "OAuth 2.0 + JWT",
       "autorizacion": "RBAC",
-      "datos_personales": "GDPR + HABEAS DATA",
+      "datos_personales": "Ley 1581 de 2012 (Habeas Data)",
       "secretos": "hashicorp-vault",
       "logs_seguridad": "ELK-stack",
       "pentesting": "trimestral",

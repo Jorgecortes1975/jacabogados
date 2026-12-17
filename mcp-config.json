@@ -37,24 +37,6 @@
       "createdAt": "2026-08-02T15:41:15.624Z",
       "oficial": true
     },
-    "legal-data-hunter": {
-      "type": "mcp",
-      "servidor": "legal-data-hunter",
-      "fuente": "Legal Data Hunter - Base de datos multijurisdiccional",
-      "contenido": [
-        "jurisprudencia",
-        "leyes",
-        "normas",
-        "decretos",
-        "resoluciones"
-      ],
-      "jurisdicciones": 230,
-      "documentos": "38M+",
-      "verificado": true,
-      "enabled": true,
-      "createdAt": "2026-08-02T15:41:15.624Z",
-      "oficial": true
-    },
     "diario-oficial": {
       "type": "http",
       "url": "https://www.diariooficial.gov.co",
@@ -189,7 +171,6 @@
         "corte-constitucional",
         "consejo-estado",
         "corte-suprema",
-        "legal-data-hunter",
         "diario-oficial",
         "suin-normativo",
         "congreso-republica",
@@ -202,8 +183,7 @@
           "fuentes": [
             "corte-constitucional",
             "consejo-estado",
-            "corte-suprema",
-            "legal-data-hunter"
+            "corte-suprema"
           ],
           "validacion": true
         },
@@ -211,8 +191,7 @@
           "descripcion": "Consulta leyes, decretos y resoluciones",
           "fuentes": [
             "suin-normativo",
-            "diario-oficial",
-            "legal-data-hunter"
+            "diario-oficial"
           ],
           "validacion": true
         },
@@ -328,8 +307,7 @@
           ],
           "fuentes": [
             "DIAN",
-            "suin-normativo",
-            "legal-data-hunter"
+            "suin-normativo"
           ],
           "estado": "nuevo"
         },
@@ -379,9 +357,7 @@
       "requiereJACValidation": true,
       "contra_fuentes": [
         "SUIN",
-        "LexisNexis",
-        "Juriscol",
-        "Legal Data Hunter"
+        "Juriscol"
       ],
       "firma_digital": true
     }

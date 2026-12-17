@@ -6,7 +6,7 @@
 Ninguna funcionalidad puede presentar como cierta una norma, sentencia, cifra o dato jurídico que
 no provenga de una fuente oficial verificable. Toda respuesta jurídica generada por el sistema debe
 poder rastrearse hasta al menos una de las 9 fuentes oficiales integradas (Corte Constitucional,
-Consejo de Estado, Corte Suprema, Legal Data Hunter, Diario Oficial, SUIN, Congreso, Superintendencia
+Consejo de Estado, Corte Suprema, Diario Oficial, SUIN, Congreso, Superintendencia
 de Sociedades, DIAN). Si una fuente no está disponible o el dato no puede verificarse, el sistema
 debe decirlo explícitamente en vez de completar con una suposición.
 
