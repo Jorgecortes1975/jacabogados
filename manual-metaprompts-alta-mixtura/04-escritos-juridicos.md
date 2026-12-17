@@ -1,5 +1,7 @@
 # 04. Escritos jurídicos: judiciales, administrativos y de asesoría
 
+Conectores y técnicas por escrito. Demanda, contestación y excepciones: Custodio get_matter, Custodio get_timeline, Croma pjud_civil_court_rulings_search; técnicas A1, A3, C1, C7. Tutela: Croma corte_constitucional_rulings_search, Croma corte_constitucional_ruling; técnicas B6, H4, C11. Derecho de petición: Croma funcion_publica_norm; técnicas D3, K2. Recursos: Croma pjud_*_rulings_search o Croma consejo_estado_rulings_search, Custodio get_deadline_rules; técnicas A6, C6. Alegato de conclusión: Custodio get_timeline, Olivialegal documentos_leer; técnicas C4, C7. Concepto jurídico: Croma funcion_publica_norm, Croma dian_doctrina_search cuando aplique; técnicas H6, D10. Revisión o casación: Croma corte_suprema_rulings_search, Croma consejo_estado_rulings_search; técnicas H2, C6. Medida cautelar: Croma samai_rulings_search, Croma pjud_civil_court_rulings_search; técnicas G2, K4. Todas las herramientas se cargan con ToolSearch y siguen las reglas de 07-conectores.md.
+
 Cada escrito trae: finalidad, requisitos de forma que deben verificarse, estructura, control específico y meta-prompt. Los requisitos formales y los términos quedan PENDIENTE hasta confirmar su fuente en la norma vigente. Los meta-prompts se ejecutan con el motor maestro (01).
 
 ## 1. Demanda civil o general

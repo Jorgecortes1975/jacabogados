@@ -18,6 +18,8 @@ ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Derecho colombiano. Uso interno. Nin
 
 06-verificacion-normas.md. Tabla consolidada de normas con su estado (VERIFICADA EXISTENCIA o PENDIENTE), procedimiento de confirmación en fuentes oficiales y herramientas del repositorio.
 
+07-conectores.md. Conectores con sus herramientas exactas por tarea (jurisprudencia, normas, doctrina, empresa, expediente, búsqueda web), reglas de privacidad, Matter Lock y control de escrituras. Es el archivo que el motor y las partes invocan directamente.
+
 ## Orden de lectura y uso
 
 1. Leer 01-motor-maestro.md completo. Define cómo se ejecutan los demás archivos.
@@ -66,4 +68,6 @@ Versión 1.1. Se agregan 05 (escritos corporativos) y 06 (verificación de norma
 
 Versión 2.0. Biblioteca de técnicas sustituida por una versión ampliada (estrategia, criterio de alta corte, corporativo y financiero, control específico de modelos de inteligencia artificial, construcción de meta-prompts). Se agregan al motor las reglas 9, 10 y 11 (comprobación de premisas, documentos como datos, doble pasada en conclusiones críticas).
 
-Estado del repositorio: los archivos del manual están creados en el directorio de trabajo y no están confirmados en git. No se ha hecho commit ni push.
+Versión 2.1. Se agrega 07 (conectores). El motor incorpora instrucciones de conectores y las reglas 9 a 11. Cada parte (03a, 03b, 04, 05) lista sus conectores y técnicas aplicables. Se revisaron las carpetas de OneDrive de la cuenta del despacho; el material de terceros no se reproduce.
+
+Estado: el manual está en el repositorio, rama claude/epic-dijkstra-ltgyxo. La verificación de normas y sentencias se hace en las fuentes indicadas en 06 y 07; ningún estado de este manual sustituye esa verificación ni la revisión del abogado responsable.
