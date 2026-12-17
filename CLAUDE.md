@@ -4,13 +4,12 @@
 
 ## 🎯 Visión General
 
-Sistema completo que integra:
-- 9 fuentes oficiales colombianas registradas; **conector real** para la Corte Constitucional y un catálogo verificado de normas (ver tabla de estado)
-- ✅ **Agente jurídico automatizado** para investigación autónoma
-- **Verificación de datos** contra las fuentes con conector real (no contra todas)
-- **Diseñado contra alucinaciones**: no se declara verificada una cita que ninguna fuente confirmó, y lo no verificable se informa como pendiente
-- ✅ **Jurisprudencia verificada** de cortes colombianas
-- ✅ **Leyes y normas actualizadas**
+Estado real del sistema (verificado en el repositorio):
+- Registra 9 fuentes oficiales colombianas, pero solo tiene conector local para la Corte Constitucional (metadatos y relatoría) y un catálogo de 13 normas que confirma existencia, no vigencia ni texto.
+- El agente automatizado es un prototipo: los comandos de análisis y reporte requieren el agente Claude y no producen una investigación autónoma completa.
+- La verificación se limita a las fuentes con conector real. Una cita sin confirmación queda PENDIENTE DE VERIFICACIÓN, nunca verificada.
+- El diseño busca no declarar verificada una cita que ninguna fuente confirmó. Ese comportamiento no está medido con casos reales; ver la sección de garantías.
+- No hay jurisprudencia ni normas "actualizadas" en el sentido de vigencia comprobada: el sistema no determina vigencia.
 
 ---
 
@@ -33,45 +32,37 @@ node agente-juridico-especializado.js help
 
 ### ¿Qué es?
 
-Un agente autónomo que consulta automáticamente jurisprudencia, leyes, normas, decretos y resoluciones de fuentes oficiales colombianas verificadas.
+Un prototipo de agente que busca jurisprudencia y normas en fuentes oficiales colombianas. Solo algunas tienen conector local; el resto queda pendiente de verificación.
 
 ### Capacidades
 
 1. **Búsqueda de Jurisprudencia**
-   - Sentencias de Corte Constitucional
-   - Decisiones de Corte Suprema
-   - Providencias de Consejo de Estado
+   - Sentencias de la Corte Constitucional: con conector local (existencia y metadatos)
+   - Corte Suprema y Consejo de Estado: sin conector local; solo con el conector Croma, y el agente no las consulta por defecto
 
 2. **Consulta de Normas**
-   - Leyes vigentes
-   - Decretos presidenciales
-   - Resoluciones ministeriales
-   - Via SUIN (Sistema Único de Información Normativa)
+   - Catálogo de 13 normas: existencia y fecha, nunca vigencia ni texto
+   - SUIN: sin conector local (sustituido por el catálogo)
 
 3. **Análisis de Casos**
-   - Compara tu caso con jurisprudencia oficial
-   - Identifica precedentes relevantes
-   - Genera análisis fundamentado
+   - Requiere al agente Claude; el comando local no compara el caso con jurisprudencia verificada
 
 4. **Verificación de Datos**
-   - Valida información contra múltiples fuentes
-   - Evita alucinaciones
-   - Garantiza información verificada
+   - Contrasta una cita solo con las fuentes con conector real; lo demás queda pendiente
+   - Su alcance es limitado: no verifica hechos, pruebas, términos ni cálculos
 
 5. **Generación de Reportes**
-   - Reportes jurídicos documentados
-   - Citas verificables
-   - Análisis profesional
+   - Requiere al agente Claude; el resultado debe ser revisado por el abogado responsable
 
-### Fuentes Integradas (9 Instituciones Oficiales)
+### Fuentes registradas (9 instituciones; con conector local solo las marcadas)
 
 | Fuente | Contenido | Conector local (estado real, verificado 2026-10-12) |
 |--------|-----------|--------|
 | **Corte Constitucional** | Jurisprudencia, sentencias | SÍ: Socrata (metadatos) y relatoría (existencia), con tolerancia a fuentes caídas |
 | **Normas (Función Pública, Gestor Normativo)** | Leyes y decretos | PARCIAL: catálogo de 13 normas; existencia y fecha, nunca vigencia |
 | **Rama Judicial (relatoría unificada)** y **SAMAI** | Jurisprudencia y procesos | SOLO DIAGNÓSTICO: comprueban disponibilidad; la búsqueda no está automatizada |
-| **Consejo de Estado** | Jurisprudencia | NO (con Croma conectado, el agente puede consultarla) |
-| **Corte Suprema de Justicia** | Jurisprudencia | NO (con Croma conectado, el agente puede consultarla) |
+| **Consejo de Estado** | Jurisprudencia | NO local; el agente no la consulta por defecto (el conector Croma, si está conectado, sí puede consultarla) |
+| **Corte Suprema de Justicia** | Jurisprudencia | NO local; el agente no la consulta por defecto (el conector Croma, si está conectado, sí puede consultarla) |
 | **Diario Oficial** | Decretos, resoluciones | NO |
 | **SUIN** | Leyes, decretos | NO (sustituido por el catálogo de normas) |
 | **Congreso de la República** | Proyectos de ley, leyes | NO |
@@ -79,16 +70,6 @@ Un agente autónomo que consulta automáticamente jurisprudencia, leyes, normas,
 | **DIAN** | Normas tributarias, conceptos | NO |
 
 Las fuentes sin conector local figuran en la configuración como referencia; no se consultan automáticamente. Lo que no tiene conector queda **pendiente de verificación**, nunca "verificado".
-
---------|-----------|--------|
-| **Corte Constitucional** | Jurisprudencia, sentencias, auto-acordos | ✓ Activo |
-| **Consejo de Estado** | Jurisprudencia, sentencias, decisiones | ✓ Activo |
-| **Corte Suprema de Justicia** | Jurisprudencia, sentencias, providencias | ✓ Activo |
-| **Diario Oficial** | Decretos, resoluciones, normas, edictos | ✓ Activo |
-| **SUIN** | Leyes, decretos, resoluciones normativas | ✓ Activo |
-| **Congreso de la República** | Proyectos de ley, leyes, actos legislativos | ✓ Activo |
-| **Superintendencia de Sociedades** | Jurisprudencia, circulares, resoluciones | ✓ Activo |
-| **DIAN** | Normas tributarias, conceptos, resoluciones | ✓ Activo |
 
 ---
 
@@ -102,7 +83,7 @@ node agente-juridico-especializado.js consulta <tipo> "<pregunta>"
 
 ### Tipos de Consulta
 
-> Estado real: `jurisprudencia`, `norma`, `verificar` y `validar-escrito` ejecutan consultas reales (Corte Constitucional y catálogo de normas). `analisis` y `reporte` requieren el agente (Claude): use `bin/jac consulta "<entrada>"` o `/jac-legal-os:jac-agente`. Los resultados descritos como "Retorna" más abajo son el objetivo de diseño, no lo que cada comando imprime hoy.
+> Estado real: `jurisprudencia`, `norma`, `verificar` y `validar-escrito` ejecutan consultas reales (Corte Constitucional y catálogo de normas). `analisis` y `reporte` requieren el agente (Claude): use `bin/jac consulta "<entrada>"` o `/jac-legal-os:jac-agente`. Los resultados descritos como "Retorna" más abajo son el objetivo de diseño, no lo que cada comando imprime hoy. Cualquier resultado debe revisarlo el abogado responsable antes de usarse.
 
 #### 1. **Jurisprudencia** - Buscar sentencias oficiales
 
@@ -174,7 +155,7 @@ node agente-juridico-especializado.js consulta reporte \
 
 ## 🛡️ Garantías de diseño y su alcance real
 
-### Qué se garantiza (probado con pruebas automáticas)
+### Qué se pretende garantizar (comprobable con las pruebas del repositorio; no medido con casos reales)
 
 - No se declara **verificada** una cita que ninguna fuente confirmó.
 - Una fuente caída deja la cita **pendiente**; nunca se presume que no existe.
@@ -359,9 +340,9 @@ node agente-juridico-especializado.js consulta reporte \
 ## 📞 Soporte
 
 **Rama:** `claude/colombia-legal-prospects-gask4u`  
-**Sistema:** Agente Jurídico Especializado JAC  
+**Sistema:** Agente Jurídico Especializado JAC (prototipo)  
 **Versión:** 1.0  
-**Última actualización:** 2026-08-02
+**Última actualización:** 2026-12-17 (corrección de estado: fuentes con y sin conector)
 
 ---
 
