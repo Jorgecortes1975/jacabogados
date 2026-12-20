@@ -5,7 +5,11 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const CONECTORES = {
-  'corte-constitucional': 'SÍ (Socrata + relatoría)',
+  'corte-constitucional': 'SÍ (Socrata + relatoría; alternativa Croma: corte_constitucional_rulings_search)',
+  'consejo-estado': 'VÍA CROMA (consejo_estado_rulings_search), solo si la sesión tiene Croma; ver jac/datos/FUENTES-CROMA.md',
+  'corte-suprema': 'VÍA CROMA (corte_suprema_rulings_search), solo si la sesión tiene Croma; ver jac/datos/FUENTES-CROMA.md',
+  'superintendencia-sociedades': 'VÍA CROMA (supersociedades_relatoria_documents_search), solo si la sesión tiene Croma',
+  'dian': 'VÍA CROMA (dian_doctrina_search), inestable; solo si la sesión tiene Croma',
   'socrata-corte-constitucional': 'SÍ (metadatos)',
   'relatoria-corte-constitucional': 'SÍ (existencia)',
   'rama-judicial-relatoria': 'SOLO DIAGNÓSTICO',
