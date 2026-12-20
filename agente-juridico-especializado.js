@@ -17,7 +17,7 @@ const CONECTORES = {
   'suin-normativo': 'PARCIAL (catálogo de 13 normas del Gestor Normativo)',
 };
 
-const CONFIG_FILE = path.join(process.cwd(), 'mcp-config.json');
+const CONFIG_FILE = process.env.JAC_MCP_CONFIG || path.join(process.cwd(), 'mcp-config.json');
 
 class AgentJuridicoEspecializado {
   constructor() {
@@ -34,7 +34,12 @@ class AgentJuridicoEspecializado {
   }
 
   saveConfig() {
-    fs.writeFileSync(CONFIG_FILE, JSON.stringify(this.config, null, 2));
+    // Escribe solo si el contenido cambió: los comandos de lectura no deben reescribir el archivo.
+    const contenido = JSON.stringify(this.config, null, 2) + '\n';
+    if (fs.existsSync(CONFIG_FILE) && fs.readFileSync(CONFIG_FILE, 'utf8') === contenido) {
+      return;
+    }
+    fs.writeFileSync(CONFIG_FILE, contenido);
   }
 
   inicializarTransportes() {
@@ -165,7 +170,7 @@ class AgentJuridicoEspecializado {
       },
       modo: 'automatizado',
       activado: true,
-      createdAt: new Date().toISOString()
+      createdAt: this.config.agents?.['juridico-especializado']?.createdAt || new Date().toISOString()
     };
 
     this.config.agents = this.config.agents || {};
