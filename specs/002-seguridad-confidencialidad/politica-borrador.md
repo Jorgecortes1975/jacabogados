@@ -1,6 +1,6 @@
 # Política de seguridad y confidencialidad de la información del despacho
 
-Estado: BORRADOR. Pendiente de revisión y autorización del abogado responsable del despacho. No es un documento aprobado ni vigente hasta que lo autorice ese abogado.
+Estado: APROBADA el 2026-12-20 por instrucción expresa del usuario, en su calidad de abogado del despacho, conforme a su solicitud de aprobación. Pendiente solo el nombre y los datos de contacto del responsable del tratamiento (punto 2).
 
 Alcance. Esta política rige el uso de la información de clientes, expedientes y terceros en los sistemas de inteligencia artificial y herramientas del ecosistema JAC, incluidas las consultas a fuentes externas.
 
@@ -28,4 +28,4 @@ Alcance. Esta política rige el uso de la información de clientes, expedientes 
 
 9. Cambios. Cualquier modificación de la regla de envío externo requiere revisión del abogado responsable y validación previa de la regla antes de implementarla.
 
-10. Fecha de vigencia. Pendiente. Se fijará cuando el abogado responsable autorice la política.
+10. Fecha de vigencia. Desde el 2026-12-20, fecha de la aprobación registrada en el encabezado.
