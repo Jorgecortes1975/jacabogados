@@ -42,6 +42,29 @@ def _informe(texto: str, args) -> int:
     return {"PASS_AUTOMATICO": 0, "CONDITIONAL": 1, "BLOCKED": 2}[inf["estado"]]
 
 
+def _registro_consultas() -> Path:
+    return Path(os.environ.get("JAC_REGISTRO") or (Path.home() / ".jac" / "registro_consultas.jsonl"))
+
+
+def _guardia_externa(texto: str, args, herramienta: str):
+    """Spec 002 (FR-001 a FR-003): clasifica antes de cualquier envío a una fuente externa.
+
+    Devuelve (codigo_salida, texto_a_enviar). codigo_salida es None si se puede seguir.
+    """
+    from .privacidad import clasificar, minimizar_termino, registrar_consulta
+    c = clasificar(texto)
+    if not c.permite_envio_externo() and not getattr(args, "autorizo_envio", False):
+        print("BLOQUEADO (spec 002): el texto contiene "
+              + ", ".join(c.hallazgos) + f" (nivel: {c.nivel}).\n"
+              "No se envía a fuentes externas sin autorización explícita del abogado responsable.\n"
+              "Quite los datos personales de la consulta o repita el comando con --autorizo-envio "
+              "si el responsable lo autorizó.", file=sys.stderr)
+        return 5, texto
+    limpio = minimizar_termino(texto)
+    registrar_consulta(_registro_consultas(), fuente="jac", herramienta=herramienta, termino=limpio)
+    return None, limpio
+
+
 def cmd_consulta(args) -> int:
     ruta = enrutar(args.entrada)
     if ruta == "inventario":
@@ -51,10 +74,16 @@ def cmd_consulta(args) -> int:
         from gauntlet_jac import cli as g
         return g.main(["validar-escrito", args.entrada] + (["--sin-red"] if args.sin_red else []))
     if ruta == "verificar_citas":
-        return _informe(args.entrada, args)
+        codigo, texto = _guardia_externa(args.entrada, args, "verificar_citas")
+        if codigo is not None:
+            return codigo
+        return _informe(texto, args)
     if ruta == "buscar_jurisprudencia":
+        codigo, texto = _guardia_externa(args.entrada, args, "buscar_jurisprudencia")
+        if codigo is not None:
+            return codigo
         from jurisprudencia_col import cli as j
-        return j.main(["buscar", args.entrada])
+        return j.main(["buscar", texto])
     print(SIN_ANALISIS)
     return 4
 
@@ -62,14 +91,21 @@ def cmd_consulta(args) -> int:
 def cmd_sentencia(args) -> int:
     from jurisprudencia_col import cli as j
     from jurisprudencia_col.citas import parsear_cita
-    if parsear_cita(args.texto):
-        return _informe(args.texto, args)
-    return j.main(["buscar", args.texto])
+    herramienta = "verificar_citas" if parsear_cita(args.texto) else "buscar_jurisprudencia"
+    codigo, texto = _guardia_externa(args.texto, args, herramienta)
+    if codigo is not None:
+        return codigo
+    if parsear_cita(texto):
+        return _informe(texto, args)
+    return j.main(["buscar", texto])
 
 
 def cmd_norma(args) -> int:
     from normas_col import cli as n
-    return n.main(["consultar", args.cita] + (["--en-vivo"] if args.en_vivo else []))
+    codigo, texto = _guardia_externa(args.cita, args, "norma")
+    if codigo is not None:
+        return codigo
+    return n.main(["consultar", texto] + (["--en-vivo"] if args.en_vivo else []))
 
 
 def cmd_validar(args) -> int:
@@ -166,8 +202,11 @@ def cmd_agente(args) -> int:
     if not claude:
         print("No se encontró la CLI `claude`. Instale Claude Code o use /jac-legal-os:jac-agente dentro de una sesión.", file=sys.stderr)
         return 3
+    codigo, consulta = _guardia_externa(args.consulta, args, "agente")
+    if codigo is not None:
+        return codigo
     prompt = ("Atiende esta consulta jurídica colombiana siguiendo el skill jac-agente del plugin jac-legal-os: "
-              + args.consulta)
+              + consulta)
     cmd = [claude, "-p", prompt, "--plugin-dir", str(RAIZ), "--max-turns", str(args.max_turnos),
            "--allowedTools", "Bash(python3 -m jac:*)", "Read", "Glob", "Grep", "WebFetch", "WebSearch"]
     if args.modelo:
@@ -185,9 +224,11 @@ def main(argv=None) -> int:
         sp.add_argument("--sin-red", action="store_true", help="no consultar fuentes en red")
         sp.add_argument("--json", action="store_true", help="salida JSON")
         sp.add_argument("--en-vivo", action="store_true", help="confirmar normas contra su página oficial")
+        sp.add_argument("--autorizo-envio", action="store_true",
+                        help="el abogado responsable autoriza enviar a fuentes externas un texto con datos personales (spec 002)")
     c = s.add_parser("consulta", help="enruta solo: cita, texto, archivo o carpeta"); c.add_argument("entrada"); comun(c); c.set_defaults(f=cmd_consulta)
     t = s.add_parser("sentencia", help="verifica una cita (T-008/20) o busca jurisprudencia"); t.add_argument("texto"); comun(t); t.set_defaults(f=cmd_sentencia)
-    n = s.add_parser("norma", help="verifica una norma (Ley 1437 de 2011)"); n.add_argument("cita"); n.add_argument("--en-vivo", action="store_true"); n.set_defaults(f=cmd_norma)
+    n = s.add_parser("norma", help="verifica una norma (Ley 1437 de 2011)"); n.add_argument("cita"); n.add_argument("--en-vivo", action="store_true"); n.add_argument("--autorizo-envio", action="store_true", help="autorización del abogado responsable (spec 002)"); n.set_defaults(f=cmd_norma)
     v = s.add_parser("validar", help="control Gauntlet de un escrito (.txt .md .docx)"); v.add_argument("resto", nargs=argparse.REMAINDER); v.set_defaults(f=cmd_validar)
     i = s.add_parser("inventario", help="inventario documental de una carpeta"); i.add_argument("carpeta"); i.set_defaults(f=cmd_inventario)
     s.add_parser("fuentes", help="diagnóstico de las fuentes oficiales").set_defaults(f=cmd_fuentes)
@@ -196,7 +237,8 @@ def main(argv=None) -> int:
     q = s.add_parser("prueba", help="prueba de aceptación reproducible"); q.add_argument("--red", action="store_true", help="incluye citas reales en las fuentes oficiales"); q.add_argument("--json", help="guarda la evidencia en este archivo"); q.set_defaults(f=cmd_prueba)
     e = s.add_parser("empaquetar", help="crea el archivo .plugin para Cowork"); e.add_argument("--salida", default="jac-legal-os.plugin"); e.add_argument("--cowork-md", metavar="CARPETA", help="genera el paquete de archivos .md para Cowork"); e.add_argument("--instalador", metavar="ARCHIVO.py", help="genera un único .py autocontenido con el agente completo"); e.set_defaults(f=cmd_empaquetar)
     a = s.add_parser("agente", help="modo automático: Claude atiende una consulta abierta con estas herramientas")
-    a.add_argument("consulta"); a.add_argument("--modelo"); a.add_argument("--max-turnos", type=int, default=30); a.set_defaults(f=cmd_agente)
+    a.add_argument("consulta"); a.add_argument("--modelo"); a.add_argument("--max-turnos", type=int, default=30)
+    a.add_argument("--autorizo-envio", action="store_true", help="autorización del abogado responsable (spec 002)"); a.set_defaults(f=cmd_agente)
     args = p.parse_args(argv)
     if not args.cmd:
         p.print_help()
