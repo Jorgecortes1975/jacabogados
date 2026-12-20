@@ -292,6 +292,11 @@ el principio III de la constitución.
 
 ---
 
+## 🧭 Competencias y fuentes desbloqueadas
+
+- Competencias del Foro Económico Mundial (Future of Jobs 2025) aplicadas al ecosistema y brechas priorizadas: `jac/datos/COMPETENCIAS-WEF-2025.md`. Es un marco de competencias, no un estándar de calidad jurídica.
+- Fuentes alternativas vía Croma, con estado probado: `jac/datos/FUENTES-CROMA.md`.
+
 ## 📖 Ejemplos de Uso Práctico
 
 ### Caso 1: Consulta Rápida de Jurisprudencia
