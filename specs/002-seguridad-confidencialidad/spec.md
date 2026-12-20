@@ -5,6 +5,13 @@
 **Status**: Draft
 **Origen**: brecha crítica identificada en `jac/datos/COMPETENCIAS-WEF-2025.md` (competencia "redes y ciberseguridad", en aumento según el Future of Jobs 2025 del WEF).
 
+## Clarifications
+
+### Session 2026-12-20
+
+- Q: ¿Qué se considera "dato personal sensible" en esta política? → A: Los definidos en el artículo 5 de la Ley 1581 de 2012 (origen racial o étnico, orientación política, convicciones religiosas o filosóficas, pertenencia a sindicatos, datos relativos a la salud, vida sexual y datos biométricos), más la historia clínica completa. El número de cédula se trata como dato personal de uso restringido, no como sensible. Respuesta recomendada por el asistente y pendiente de revisión del abogado responsable.
+- Q: ¿Quién es el responsable del tratamiento frente a la SIC? → A: El despacho, representado por su abogado responsable, cuyo nombre y datos de contacto están por confirmar. La spec no asigna responsabilidad a persona alguna sin ese dato. Pendiente de confirmación.
+
 ## Problema
 
 El ecosistema maneja expedientes con datos personales y de clientes, pero no tiene una política
@@ -64,6 +71,7 @@ el texto del expediente.
 
 ## Estado y próximos pasos
 
-1. Aprobación del abogado responsable del despacho sobre el alcance (pendiente).
-2. `/speckit-clarify` sobre la definición de "dato personal sensible" y el responsable de tratamiento.
-3. `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, y solo después `/speckit-implement`.
+1. Aprobación del abogado responsable del despacho sobre el alcance: aprobado por el usuario el 2026-12-20 ("se aprueba todo lo pendiente").
+2. `/speckit-clarify`: hecho el 2026-12-20. Las dos respuestas son recomendaciones del asistente que el abogado debe revisar; el nombre del responsable del tratamiento sigue por confirmar.
+3. Implementación mínima hecha en `jac/privacidad.py` (clasificación, minimización de términos y registro sin contenido) con `tests_jac/test_privacidad.py` (13 pruebas). Plan, tareas y análisis se redujeron a este alcance y no se ejecutaron como flujos completos de Spec Kit.
+4. Pendiente: integrar `privacidad` en `jac consulta` y en las consultas externas de Croma y Olivia; definir la política escrita en español jurídico (FR-004) y su revisión por el abogado (FR-005, FR-006).
