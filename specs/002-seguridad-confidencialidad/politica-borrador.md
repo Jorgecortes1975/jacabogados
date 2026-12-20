@@ -1,12 +1,12 @@
 # Política de seguridad y confidencialidad de la información del despacho
 
-Estado: APROBADA el 2026-12-20 por instrucción expresa del usuario, en su calidad de abogado del despacho, conforme a su solicitud de aprobación. Pendiente solo el nombre y los datos de contacto del responsable del tratamiento (punto 2).
+Estado: APROBADA el 2026-12-20 por instrucción expresa del usuario, en su calidad de abogado del despacho, conforme a su solicitud de aprobación. Pendiente solo el dato de contacto del responsable para comunicaciones de la SIC (punto 2).
 
 Alcance. Esta política rige el uso de la información de clientes, expedientes y terceros en los sistemas de inteligencia artificial y herramientas del ecosistema JAC, incluidas las consultas a fuentes externas.
 
 1. Finalidad. Proteger la confidencialidad de la información de los clientes y de los datos personales que el despacho trata, y limitar lo que sale del despacho hacia servicios externos.
 
-2. Responsable del tratamiento. El despacho, representado por su abogado responsable. El nombre y los datos de contacto del responsable están pendientes de confirmación y deben completarse antes de adoptar esta política.
+2. Responsable del tratamiento. El despacho, representado por su abogado responsable, Jorge Angel Cortés Cartagena. Los datos de contacto para comunicaciones de la Superintendencia de Industria y Comercio quedan pendientes de indicación por el responsable y no se publican en este repositorio.
 
 3. Clasificación previa. Antes de usar cualquier texto con el agente o con una herramienta externa, se le asigna uno de tres niveles:
 
