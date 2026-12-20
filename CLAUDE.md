@@ -292,6 +292,11 @@ el principio III de la constitución.
 
 ---
 
+## 🧭 Competencias y fuentes desbloqueadas
+
+- Competencias del Foro Económico Mundial (Future of Jobs 2025) aplicadas al ecosistema y brechas priorizadas: `jac/datos/COMPETENCIAS-WEF-2025.md`. Es un marco de competencias, no un estándar de calidad jurídica.
+- Fuentes alternativas vía Croma, con estado probado: `jac/datos/FUENTES-CROMA.md`.
+
 ## 📖 Ejemplos de Uso Práctico
 
 ### Caso 1: Consulta Rápida de Jurisprudencia
@@ -339,10 +344,11 @@ node agente-juridico-especializado.js consulta reporte \
 
 ## 📞 Soporte
 
-**Rama:** `claude/colombia-legal-prospects-gask4u`  
+**Rama base:** `claude/colombia-legal-prospects-gask4u`  
+**Rama de trabajo vigente:** `claude/great-faraday-jvqvq8` (PR #69, borrador)  
 **Sistema:** Agente Jurídico Especializado JAC (prototipo)  
 **Versión:** 1.0  
-**Última actualización:** 2026-12-17 (corrección de estado: fuentes con y sin conector)
+**Última actualización:** 2026-12-20 (corrección de rama de trabajo; estado de fuentes verificado en vivo: Socrata, relatoría CC, Rama Judicial y SAMAI responden; Función Pública con error TLS)
 
 ---
 

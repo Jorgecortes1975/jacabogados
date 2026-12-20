@@ -5,7 +5,11 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const CONECTORES = {
-  'corte-constitucional': 'SÍ (Socrata + relatoría)',
+  'corte-constitucional': 'SÍ (Socrata + relatoría; alternativa Croma: corte_constitucional_rulings_search)',
+  'consejo-estado': 'VÍA CROMA (consejo_estado_rulings_search), solo si la sesión tiene Croma; ver jac/datos/FUENTES-CROMA.md',
+  'corte-suprema': 'VÍA CROMA (corte_suprema_rulings_search), solo si la sesión tiene Croma; ver jac/datos/FUENTES-CROMA.md',
+  'superintendencia-sociedades': 'VÍA CROMA (supersociedades_relatoria_documents_search), solo si la sesión tiene Croma',
+  'dian': 'VÍA CROMA (dian_doctrina_search), inestable; solo si la sesión tiene Croma',
   'socrata-corte-constitucional': 'SÍ (metadatos)',
   'relatoria-corte-constitucional': 'SÍ (existencia)',
   'rama-judicial-relatoria': 'SOLO DIAGNÓSTICO',
@@ -13,7 +17,7 @@ const CONECTORES = {
   'suin-normativo': 'PARCIAL (catálogo de 13 normas del Gestor Normativo)',
 };
 
-const CONFIG_FILE = path.join(process.cwd(), 'mcp-config.json');
+const CONFIG_FILE = process.env.JAC_MCP_CONFIG || path.join(process.cwd(), 'mcp-config.json');
 
 class AgentJuridicoEspecializado {
   constructor() {
@@ -30,7 +34,12 @@ class AgentJuridicoEspecializado {
   }
 
   saveConfig() {
-    fs.writeFileSync(CONFIG_FILE, JSON.stringify(this.config, null, 2));
+    // Escribe solo si el contenido cambió: los comandos de lectura no deben reescribir el archivo.
+    const contenido = JSON.stringify(this.config, null, 2) + '\n';
+    if (fs.existsSync(CONFIG_FILE) && fs.readFileSync(CONFIG_FILE, 'utf8') === contenido) {
+      return;
+    }
+    fs.writeFileSync(CONFIG_FILE, contenido);
   }
 
   inicializarTransportes() {
@@ -161,7 +170,7 @@ class AgentJuridicoEspecializado {
       },
       modo: 'automatizado',
       activado: true,
-      createdAt: new Date().toISOString()
+      createdAt: this.config.agents?.['juridico-especializado']?.createdAt || new Date().toISOString()
     };
 
     this.config.agents = this.config.agents || {};
@@ -172,7 +181,7 @@ class AgentJuridicoEspecializado {
   }
 
   listarFuentesOficiales() {
-    console.log('\n📋 FUENTES OFICIALES COLOMBIANAS REGISTRADAS (con su conector real):');
+    console.log('\n📋 FUENTES OFICIALES COLOMBIANAS REGISTRADAS (solo las marcadas con conector local se consultan; el resto es referencia):');
     console.log('═'.repeat(80));
 
     const fuentes = Object.entries(this.config.transports)
@@ -212,11 +221,11 @@ class AgentJuridicoEspecializado {
     });
 
     console.log('\n🛡️ Protección contra alucinaciones:');
-    console.log(`  • Verificación de datos: ${agente.verificacionDatos.enabled ? '✓ ACTIVA' : '✗ INACTIVA'}`);
-    console.log(`  • Múltiples fuentes requeridas: ${agente.verificacionDatos.requiereMultiplesFuentes ? '✓ SÍ' : '✗ NO'}`);
-    console.log(`  • Validar contra fuentes oficiales: ${agente.verificacionDatos.validarContraOficial ? '✓ SÍ' : '✗ NO'}`);
+    console.log(`  • Verificación de datos: ${agente.verificacionDatos.enabled ? 'CONFIGURADA' : 'NO CONFIGURADA'} (solo contra fuentes con conector local; lo demás queda PENDIENTE DE VERIFICACIÓN)`);
+    console.log(`  • Múltiples fuentes requeridas (configuración; en la práctica solo Corte Constitucional tiene conector local): ${agente.verificacionDatos.requiereMultiplesFuentes ? 'SÍ' : 'NO'}`);
+    console.log(`  • Validar contra fuentes oficiales (solo las que tienen conector local): ${agente.verificacionDatos.validarContraOficial ? 'SÍ' : 'NO'}`);
 
-    console.log('\n✨ Agente listo para consultas jurídicas autónomas');
+    console.log('\nAgente configurado. Las consultas verificar, norma y jurisprudencia ejecutan controles con fuentes reales; el análisis abierto lo realiza Claude (use `consulta analisis` o `jac agente`).');
     console.log('═'.repeat(80));
   }
 
@@ -253,21 +262,16 @@ EJEMPLOS:
 5. Generar reporte completo:
    node agente-juridico-especializado.js consulta reporte "Análisis completo sobre derechos de trabajadores en Colombia"
 
-GARANTÍAS DEL AGENTE:
-  ✓ Datos verificados de fuentes oficiales colombianas
-  ✓ Sin alucinaciones - validación múltiple
-  ✓ Jurisprudencia oficial (Corte Constitucional, Suprema, Consejo de Estado)
-  ✓ Leyes actualizadas (SUIN, Diario Oficial)
-  ✓ Análisis basado en fuentes verificadas
-  ✓ Reportes documentados y citable
+GARANTÍAS DEL AGENTE (alcance real):
+  ✓ Una cita solo queda VERIFICADA si una fuente con conector local la confirma
+  ✓ Sin confirmación, la cita queda PENDIENTE DE VERIFICACIÓN (nunca "verificada")
+  ✓ Existir no es estar vigente: la vigencia no se determina
+  ✗ No verifica hechos, pruebas, términos ni cálculos
+  ✗ Corte Suprema, Consejo de Estado, Diario Oficial, Congreso, Supersociedades y DIAN no tienen conector local
 
-FUENTES INTEGRADAS: ${Object.keys(this.config.transports).length}
-  • Corte Constitucional
-  • Corte Suprema de Justicia
-  • Consejo de Estado
-  • Diario Oficial
-  • SUIN (Sistema Único de Información Normativa)
-  • Y más...
+FUENTES REGISTRADAS: ${Object.values(this.config.transports).filter(c => c.oficial).length}
+  Con conector local: Corte Constitucional (metadatos y relatoría); normas (catálogo de 13, parcial)
+  Ejecute 'fuentes' para ver el detalle de cada una.
 
 `;
     console.log(comandoEjemplo);
