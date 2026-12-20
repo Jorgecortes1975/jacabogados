@@ -197,6 +197,21 @@ def cmd_doctor(args) -> int:
     return 0 if ok else 1
 
 
+REGLAS_AGENTE = (
+    "Reglas de trabajo (guía de uso de Claude, adaptada al despacho): "
+    "1) Si falta un dato para hacerlo bien, pregunta antes de empezar y hazlo de una en una, nunca varias preguntas juntas. "
+    "2) Si una corrección no avanza tras dos intentos, no sigas corrigiendo en bucle: resume en un solo mensaje lo que se pide, lo decidido y lo que no sirve, y propón empezar de nuevo. "
+    "3) Antes de entregar, comprueba la lista: todas las citas verificadas o marcadas PENDIENTE DE VERIFICACIÓN, cada norma con su vigencia no determinada si no se confirmó, y ninguna cita inventada. Dime qué corregiste. "
+    "4) No envíes datos personales a fuentes externas sin autorización explícita del abogado responsable."
+)
+
+
+def _prompt_agente(consulta: str) -> str:
+    """Prompt que recibe Claude en modo automático: consulta + reglas de trabajo del despacho."""
+    return ("Atiende esta consulta jurídica colombiana siguiendo el skill jac-agente del plugin jac-legal-os: "
+            + consulta + "\n\n" + REGLAS_AGENTE)
+
+
 def cmd_agente(args) -> int:
     claude = shutil.which("claude")
     if not claude:
@@ -205,8 +220,7 @@ def cmd_agente(args) -> int:
     codigo, consulta = _guardia_externa(args.consulta, args, "agente")
     if codigo is not None:
         return codigo
-    prompt = ("Atiende esta consulta jurídica colombiana siguiendo el skill jac-agente del plugin jac-legal-os: "
-              + consulta)
+    prompt = _prompt_agente(consulta)
     cmd = [claude, "-p", prompt, "--plugin-dir", str(RAIZ), "--max-turns", str(args.max_turnos),
            "--allowedTools", "Bash(python3 -m jac:*)", "Read", "Glob", "Grep", "WebFetch", "WebSearch"]
     if args.modelo:
