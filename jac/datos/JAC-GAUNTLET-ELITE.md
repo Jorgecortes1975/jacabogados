@@ -103,3 +103,9 @@ Trabaja en ciclo: produce, revisa, corrige y revalida; no me entregues la primer
 ## 10. Principio final
 
 La calidad no se presume: se comprueba. El Gauntlet ahorra las vueltas de corrección, no la última mirada: el abogado responsable sigue siendo el último filtro.
+
+## 11. Extensión v7.0
+Aplicar `skills/jac-elite-v7/SKILL.md` como capa transversal para extracción, control de afirmaciones, investigación de autoridades, riesgos corporativos y seguridad. Ejecutar las pruebas disponibles y registrar evidencia real; los criterios nuevos se encuentran en `jac/datos/JAC-ELITE-V7-EVALUACIONES.md`. No confundir pruebas definidas con pruebas ejecutadas.
+
+## 12. Control de identidad institucional
+ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. es la adscripción institucional única de los componentes propios. JAC queda como identificador técnico. Revisar identidad en encabezados, entregables y registros; conservar partes, terceros y autorías reales. Bloquear atribución errónea; no atribuir propiedad de herramientas externas.

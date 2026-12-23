@@ -54,3 +54,9 @@ Español formal, jurídico y directo, sin asteriscos ni guiones como viñetas, c
 8. Conclusión operativa.
 
 Cierre con el estado de verificación (qué se comprobó con herramientas, qué quedó pendiente) y recuerde que el abogado responsable es el último filtro.
+
+## Capa transversal JAC Elite v7.0
+Antes de tareas materiales aplicar `../jac-elite-v7/SKILL.md` (desde la raíz del repositorio: `skills/jac-elite-v7/SKILL.md`), para inventario y extracción multimodal, validación de afirmaciones, investigación temporal, redacción, due diligence, seguridad y revisión adversarial. Si el archivo no está disponible, declarar el límite y aplicar las reglas existentes. Criterios de evaluación: `jac/datos/JAC-ELITE-V7-EVALUACIONES.md`. No simular ejecución ni alterar el alcance de los conectores.
+
+### Adscripción institucional
+Este skill y sus comandos JAC se vinculan exclusivamente a ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S.; JAC es un alias técnico de compatibilidad. No alterar partes, terceros, autorías ni licencias. Aplicar la identidad y control de liberación del protocolo v7.0.
