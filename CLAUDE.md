@@ -347,3 +347,7 @@ node agente-juridico-especializado.js consulta reporte \
 ---
 
 **JAC - Abogados Asociados | Sistema de Investigación Jurídica Automatizada**
+
+
+## JAC Elite v7.0: inteligencia jurídica y corporativa
+En encargos materiales, aplicar también `skills/jac-elite-v7/SKILL.md` y los criterios `jac/datos/JAC-ELITE-V7-EVALUACIONES.md`. Complementan Gauntlet, no crean agentes paralelos ni amplían por sí solos conectores o capacidad de vigencia. El nivel avanzado es de diseño; verificar ejecución y limitaciones. No afirmar una aprobación profesional a partir de un PASS automático.
