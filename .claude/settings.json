@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "jac-abogados": {
+      "source": {
+        "source": "github",
+        "repo": "Jorgecortes1975/jacabogados"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "jac-legal-os@jac-abogados": true
+  }
+}
