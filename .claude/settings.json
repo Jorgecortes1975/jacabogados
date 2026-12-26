@@ -9,5 +9,19 @@
   },
   "enabledPlugins": {
     "jac-legal-os@jac-abogados": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/bloquear-datos.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }
