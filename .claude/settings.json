@@ -1,0 +1,49 @@
+{
+  "extraKnownMarketplaces": {
+    "jac-abogados": {
+      "source": {
+        "source": "github",
+        "repo": "Jorgecortes1975/jacabogados"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "jac-legal-os@jac-abogados": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/bloquear-datos.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/probar-codigo.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/probar-codigo.py\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
