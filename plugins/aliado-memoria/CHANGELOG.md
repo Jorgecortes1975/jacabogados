@@ -2,6 +2,14 @@
 
 Registra fecha, cambio, motivo, aprobación y versión anterior para poder revertir. No contiene datos de clientes.
 
+## 0.8.0: 2026-12-29
+- Cambio: skill nueva aliado-prompts, con instrucción base y diez prompts para pensar, decidir y ejecutar.
+- Cambio: aliado-contenido 0.6 incorpora veinte plantillas de gancho en references/ganchos.md y exige que la pieza cumpla lo que el gancho anuncia.
+- Motivo: material de redes entregado por el abogado responsable, reescrito y mejorado.
+- Versión anterior: 0.7.2.
+- Aprobación: actualización solicitada por el abogado responsable; revisión final pendiente.
+- Estado de prueba: sin probar.
+
 ## 0.7.2: 2026-12-11
 - Cambio: scripts/generar_docx.py rechaza un estado PASS sin controles que lo respalden; sin controles solo se admiten CONDITIONAL o BLOCKED.
 - Cambio: la validación previa exige fecha_corte en formato AAAA-MM-DD estricto (antes aceptaba 20260101) y responde con un mensaje claro cuando controles no es una lista, un control o un bloque no es un objeto, o un ítem o encabezado no es texto.
