@@ -175,7 +175,11 @@
         "suin-normativo",
         "congreso-republica",
         "superintendencia-sociedades",
-        "dian"
+        "dian",
+        "socrata-corte-constitucional",
+        "relatoria-corte-constitucional",
+        "rama-judicial-relatoria",
+        "samai"
       ],
       "capacidades": {
         "busqueda-jurisprudencia": {
