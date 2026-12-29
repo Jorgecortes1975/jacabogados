@@ -33,6 +33,7 @@ Cada skill busca primero la skill existente del ecosistema y añade la capa de A
 | aliado-redaccion | Concepto, memorando, informe al cliente y nota de decisión con firmeza calibrada |
 | aliado-validacion | Compuerta PASS, CONDITIONAL o BLOCKED para cualquier salida |
 | aliado-contenido | Piezas de contenido público con gancho, argumento y control de publicidad |
+| aliado-prompts | Diez prompts listos para copiar: pensar, decidir, planear, aprender y analizar |
 
 ## Comandos
 
@@ -84,4 +85,4 @@ python3 scripts/test_estado.py
 
 ## Estado
 
-Versión 0.7.2. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Nombre institucional unificado en el plugin: ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Pendiente el almacén de memorias y la conexión con el expediente.
+Versión 0.8.0. Nunca probado con un expediente real. Todos los skills están sin probar con un caso real. Nombre institucional unificado en el plugin: ALIADO – CONSULTORÍA Y GOBERNANZA S.A.S. Pendiente el almacén de memorias y la conexión con el expediente.

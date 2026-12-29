@@ -5,7 +5,7 @@ description: "Genera contenido público de ALIADO usando las skills de LinkedIn,
 
 # Aliado Contenido
 
-Versión 0.5. Estado de prueba: sin probar.
+Versión 0.6. Estado de prueba: sin probar.
 
 ## Regla de integración
 
@@ -19,7 +19,7 @@ Elegir la skill del canal y no escribir un método nuevo.
 6. Capa ALIADO:
    a. Leer solo la memoria DESPACHO con aliado-memoria. Nunca CLIENTE ni ASUNTO, ni siquiera anonimizados si permiten identificar al cliente.
    b. Cada dato tiene fuente y fecha, y su nivel según aliado-confianza. Lo no verificado no se publica.
-   c. Dos variantes de gancho para elegir.
+   c. Dos variantes de gancho para elegir, partiendo de references/ganchos.md.
 7. Cierre: aliado-validacion. Sin estado PASS, no se entrega.
 
 ## Reglas
@@ -27,6 +27,7 @@ Elegir la skill del canal y no escribir un método nuevo.
 1. Ninguna promesa de resultados ni temor indebido.
 2. Ningún caso real sin anonimización completa y aprobación del abogado.
 3. Nada se publica ni se programa sin aprobación.
+4. El gancho no promete más de lo que la pieza demuestra. La publicidad se revisa frente a la Ley 1123 de 2007 y la aplica el abogado responsable.
 
 ## Control de salida
 

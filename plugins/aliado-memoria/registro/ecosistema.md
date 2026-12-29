@@ -62,6 +62,7 @@ Leyenda de la relación con la memoria:
 |---|---|---|
 | aliado-linkedin-contenido | Publicaciones de LinkedIn | LEE DESPACHO |
 | estrategia-contenido | Pilares y calendario editorial | LEE DESPACHO |
+| aliado-prompts | Prompts para pensar, decidir y ejecutar | NO |
 | reescritura-voz-bufete | Reescritura con voz del despacho | LEE DESPACHO |
 | dream100 | Investigación de contenido del nicho | NO |
 | humanizar-la-escritura | Pulido de texto | NO |
