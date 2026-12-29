@@ -10,9 +10,14 @@
 
 | Categoría | Cantidad | Estado |
 |-----------|----------|--------|
-| **Operativos Completos** | 16 | ✅ 300+ líneas, funcionales |
-| **Stubs / Incompletos** | 15 | ❌ 28-75 líneas, NO funcionales |
-| **TOTAL SKILLS** | 31 | 48% operativo, 52% pendiente |
+| **Operativos Completos** | 19 | ✅ 300+ líneas, funcionales (3 stubs completados) |
+| **Stubs / Incompletos** | 12 | ❌ 28-75 líneas, NO funcionales (12 pendientes) |
+| **TOTAL SKILLS** | 31 | 61% operativo, 39% pendiente |
+
+**PROGRESO ESTA SESIÓN**:
+- LAB-013 (laboral-seguridad-social): 30 → 430 líneas ✅
+- CON-012 (contractual-redaccion): 30 → 440 líneas ✅
+- SOC-014 (societario-corporativo): 30 → 435 líneas ✅
 
 ---
 
