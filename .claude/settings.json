@@ -43,8 +43,9 @@
       "auditor_redaccion",
       "socio_director"
     ],
-    "total": 41,
-    "status": "Instalación en progreso"
+    "total": 5,
+    "pending": 36,
+    "status": "5 core operativos | 36 pendientes de crear"
   },
 
   "skills": {

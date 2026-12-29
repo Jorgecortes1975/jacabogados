@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "description": "Pre-commit validation hooks para JAC Ecosystem",
+  "hooks": [
+    {
+      "name": "pre-commit-acta-check",
+      "description": "Valida que todo cambio a skills cumpla ACTA 15-punto mínimo",
+      "event": "git:pre-commit",
+      "condition": {
+        "paths": [".claude/skills/**/*.md"],
+        "excludePaths": ["SKILL.md.bak", "*.tmp"]
+      },
+      "action": "validate",
+      "validator": "acta-15-punto",
+      "severity": "error",
+      "message": "Skill no cumple ACTA 15-punto mínimo. Verifica: 1) Nombre 2) Descripción 3) Alcance 4) Asuntos 5) Entrada 6) Fuentes 7) Tareas 8) Formato 9) Verificación 10) Riesgos 11) Errores prohibidos 12) Criterio aprobación 13) Responsable 14) Entregable 15) Cierre"
+    },
+    {
+      "name": "pre-commit-anti-hallucination",
+      "description": "Detecta afirmaciones sin verificación en documentos jurídicos",
+      "event": "git:pre-commit",
+      "condition": {
+        "paths": [".claude/skills/**/*.md", "REPORTE-*.md", "*.md"],
+        "contentMatches": ["según la jurisprudencia", "estudios muestran", "se conoce que", "se dice que"]
+      },
+      "action": "flag",
+      "severity": "warning",
+      "message": "⚠️ Detectada afirmación sin cita verificable. Agrega inline citation con URL oficial o marca como s/d (sin definición)"
+    },
+    {
+      "name": "pre-commit-skills-consistency",
+      "description": "Verifica estructura 16-component en todos los skills",
+      "event": "git:pre-commit",
+      "condition": {
+        "paths": [".claude/skills/**/SKILL.md"]
+      },
+      "action": "validate",
+      "validator": "16-component-structure",
+      "severity": "warning",
+      "message": "Skill no sigue protocolo 16-component estándar. Revisa: Nombre | Misión | Alcance | Asuntos | Entrada | Fuentes | Tareas | Formato | Verificación | Riesgos | Errores Prohibidos | Criterio Aprobación | Responsable | Entregable | Cierre | Integración"
+    },
+    {
+      "name": "post-commit-status-update",
+      "description": "Actualiza ESTADO-SKILLS-ACTUAL.md después de cada commit",
+      "event": "git:post-commit",
+      "condition": {
+        "paths": [".claude/skills/**/*.md", ".claude/agents/**/*.md"]
+      },
+      "action": "sync",
+      "target": "ESTADO-SKILLS-ACTUAL.md",
+      "syncFields": ["skills.total", "agents.total", "last_updated"],
+      "severity": "info"
+    },
+    {
+      "name": "session-start-load-state",
+      "description": "Carga estado actual de skills al iniciar sesión",
+      "event": "session:start",
+      "action": "load",
+      "source": "ESTADO-SKILLS-ACTUAL.md",
+      "target": "context.state",
+      "severity": "info"
+    }
+  ],
+  "guardias": {
+    "acta-15-punto": {
+      "type": "structure_validation",
+      "rules": [
+        "Must have: nombre, mision, alcance, asuntos, entrada, fuentes, tareas, formato, verificacion, riesgos, errores_prohibidos, criterio_aprobacion, responsable, entregable, cierre",
+        "No speculation without inline citations",
+        "All legal references MUST have URLs",
+        "Confidence matrix required: ALTA/MEDIA/BAJA"
+      ],
+      "failureAction": "block_commit"
+    },
+    "16-component-structure": {
+      "type": "schema_validation",
+      "minimumScore": 0.8,
+      "failureAction": "warn_only"
+    }
+  },
+  "disabled": false,
+  "lastUpdated": "2026-12-29T00:00:00Z",
+  "owner": "jorgeacortesc38@gmail.com"
+}

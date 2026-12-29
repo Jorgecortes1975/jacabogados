@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "description": "MCP Servers configuration para JAC Ecosystem",
+  "servers": [
+    {
+      "name": "notebooklm-mcp",
+      "enabled": false,
+      "status": "requires_setup",
+      "description": "NotebookLM for legal research synthesis",
+      "purpose": "Generar resúmenes ejecutivos de jurisprudencia colombiana",
+      "authentication": "oauth2",
+      "scope": ["read", "write"],
+      "whenReady": "Permitirá generar soundScapes y resúmenes de REPORTE-LEXIUS"
+    },
+    {
+      "name": "google-drive-mcp",
+      "enabled": false,
+      "status": "requires_setup",
+      "description": "Google Drive connector for document storage",
+      "purpose": "Almacenar expedientes digitales, templates, jurisprudencia",
+      "authentication": "oauth2",
+      "scope": ["drive.file"],
+      "whenReady": "Lectura/escritura de documentos en carpeta /JAC-DATA"
+    },
+    {
+      "name": "gmail-mcp",
+      "enabled": false,
+      "status": "requires_setup",
+      "description": "Gmail connector for client communication",
+      "purpose": "Lectura de consultas, envío de reportes",
+      "authentication": "oauth2",
+      "scope": ["gmail.readonly", "gmail.send"],
+      "whenReady": "Monitoreo automático de correos de clientes"
+    },
+    {
+      "name": "google-calendar-mcp",
+      "enabled": false,
+      "status": "requires_setup",
+      "description": "Google Calendar for deadline tracking",
+      "purpose": "Sincronizar vencimientos de términos procesales",
+      "authentication": "oauth2",
+      "scope": ["calendar"],
+      "whenReady": "Alertas automáticas de plazos procesales"
+    }
+  ],
+  "integration": {
+    "lexius": {
+      "connector": "legal-data-lexius",
+      "mcp_servers_required": [],
+      "status": "operational",
+      "credentials": "managed_via_.env.local"
+    },
+    "reporting": {
+      "connector": "redaccion-informes-juridicos",
+      "mcp_servers_required": ["notebooklm-mcp"],
+      "status": "partial",
+      "note": "Funciona sin NotebookLM, genera mejores resúmenes con él"
+    }
+  },
+  "setup_instructions": {
+    "step_1": "Configurar OAuth2 en claude.ai connector settings",
+    "step_2": "Autorizar scopes en Google Cloud Console",
+    "step_3": "Habilitar servers en .mcp.json (enabled: true)",
+    "step_4": "Reiniciar sesión para cargar MCP servers",
+    "step_5": "Verificar conexión con: /check-mcp-status"
+  },
+  "lastUpdated": "2026-12-29T00:00:00Z",
+  "owner": "jorgeacortesc38@gmail.com"
+}
